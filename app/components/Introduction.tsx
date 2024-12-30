@@ -11,7 +11,7 @@ export default function Introduction() {
       <CardContent>
         <p className="text-xl">Developer</p>
         <p className="mt-4">
-          Welcome to my portfolio! I'm passionate about creating AI mathematician.
+          Welcome to my portfolio! I&apos;m passionate about creating AI mathematician.
         </p>
         <Button variant="outline" className="mt-4" asChild>
           <a href="https://note.com/sugakuyaro" target="_blank" rel="noopener noreferrer">
