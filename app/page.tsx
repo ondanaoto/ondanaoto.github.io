@@ -4,7 +4,7 @@ import Projects from './components/Projects'
 import Skills from './components/Skills'
 
 export const metadata: Metadata = {
-  title: 'My Portfolio',
+  title: 'Naoto Onda',
   description: 'Welcome to my personal portfolio showcasing my projects and skills.',
 }
 
