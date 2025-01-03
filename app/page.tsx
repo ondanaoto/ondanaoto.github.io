@@ -1,10 +1,10 @@
 import { Metadata } from 'next'
-import Introduction from './components/Introduction'
-import Projects from './components/Projects'
-import Skills from './components/Skills'
+import Introduction from '@/app/components/Introduction'
+import Projects from '@/app/components/Projects'
+import Skills from '@/app/components/Skills'
 
 export const metadata: Metadata = {
-  title: 'Naoto Onda',
+  title: 'Portfolio',
   description: 'Welcome to my personal portfolio showcasing my projects and skills.',
 }
 
