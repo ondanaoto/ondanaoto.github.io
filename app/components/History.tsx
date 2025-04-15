@@ -27,10 +27,16 @@ const history = [
       "AutoResプロジェクトに参加。Lean4を用いた自動定理証明システムの開発に従事。",
   },
   {
-    date: "2023.10~",
+    date: "2023.10~2024.07",
     title: "Freelance",
     description:
-      "フリーランスとして活動開始。Lean4を用いた自動定理証明システムの開発を続ける。",
+      "フリーランスとして活動開始。動画広告制作や、Go/TypeScript/Dockerを用いたシステム開発を行う。",
+  },
+  {
+    date: "2024.08~",
+    title: "OMRON SINIC X Corporation",
+    description:
+      "OMRON SINIC X株式会社に入社。Lean4を用いた自動定理証明システムの開発を続ける。",
   },
 ];
 export default function History() {
