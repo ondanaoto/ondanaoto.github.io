@@ -1,6 +1,6 @@
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card"
-import { Button } from "./ui/button"
-import { ExternalLink } from 'lucide-react'
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Button } from "./ui/button";
+import { ExternalLink } from "lucide-react";
 
 export default function Introduction() {
   return (
@@ -11,15 +11,19 @@ export default function Introduction() {
       <CardContent>
         <p className="text-xl">Developer</p>
         <p className="mt-4">
-          Welcome to my portfolio! I&apos;m passionate about creating AI mathematician.
+          Welcome to my portfolio! I&apos;m passionate about creating AI
+          mathematician.
         </p>
         <Button variant="outline" className="mt-4" asChild>
-          <a href="https://note.com/sugakuyaro" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://note.com/sugakuyaro"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Read my articles on note <ExternalLink className="ml-2 h-4 w-4" />
           </a>
         </Button>
       </CardContent>
     </Card>
-  )
+  );
 }
-

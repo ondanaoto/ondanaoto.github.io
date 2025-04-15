@@ -1,12 +1,19 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "./ui/card";
 
 const projects = [
   {
     title: "Automated Theorem Proving",
-    description: "A Lean-based automated theorem proving system for Machine Learning.",
-    link: "https://www.autores.one/"
-  }
-]
+    description:
+      "A Lean-based automated theorem proving system for Machine Learning.",
+    link: "https://www.autores.one/",
+  },
+];
 
 export default function Projects() {
   return (
@@ -20,7 +27,10 @@ export default function Projects() {
             </CardHeader>
             <CardContent>
               <CardDescription>{project.description}</CardDescription>
-              <a href={project.link} className="text-primary hover:underline mt-2 inline-block">
+              <a
+                href={project.link}
+                className="text-primary hover:underline mt-2 inline-block"
+              >
                 View Project
               </a>
             </CardContent>
@@ -28,6 +38,5 @@ export default function Projects() {
         ))}
       </div>
     </section>
-  )
+  );
 }
-

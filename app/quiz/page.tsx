@@ -1,29 +1,35 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Button } from "@/app/components/ui/button"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/app/components/ui/card"
-import { RadioGroup, RadioGroupItem } from "@/app/components/ui/radio-group"
-import { Label } from "@/app/components/ui/label"
+import { useState } from "react";
+import { Button } from "@/app/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/app/components/ui/card";
+import { RadioGroup, RadioGroupItem } from "@/app/components/ui/radio-group";
+import { Label } from "@/app/components/ui/label";
 
 // Sample quiz data
 const quizData = {
   question: "What is the capital of Japan?",
   options: ["Tokyo", "Kyoto", "Osaka", "Yokohama"],
-  correctAnswer: "Tokyo"
-}
+  correctAnswer: "Tokyo",
+};
 
 export default function QuizInterface() {
-  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null)
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [isCorrect, setIsCorrect] = useState(false)
+  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isCorrect, setIsCorrect] = useState(false);
 
   const handleSubmit = () => {
     if (selectedAnswer) {
-      setIsSubmitted(true)
-      setIsCorrect(selectedAnswer === quizData.correctAnswer)
+      setIsSubmitted(true);
+      setIsCorrect(selectedAnswer === quizData.correctAnswer);
     }
-  }
+  };
 
   return (
     <Card className="w-full max-w-md mx-auto">
@@ -46,16 +52,22 @@ export default function QuizInterface() {
         </RadioGroup>
       </CardContent>
       <CardFooter className="flex flex-col items-start space-y-4">
-        <Button onClick={handleSubmit} disabled={!selectedAnswer || isSubmitted}>
+        <Button
+          onClick={handleSubmit}
+          disabled={!selectedAnswer || isSubmitted}
+        >
           submit
         </Button>
         {isSubmitted && (
-          <p className={`text-lg font-semibold ${isCorrect ? "text-green-600" : "text-red-600"}`}>
-            {isCorrect ? "Accurate!" : "Inaccurate. The answer is " + quizData.correctAnswer + "."}
+          <p
+            className={`text-lg font-semibold ${isCorrect ? "text-green-600" : "text-red-600"}`}
+          >
+            {isCorrect
+              ? "Accurate!"
+              : "Inaccurate. The answer is " + quizData.correctAnswer + "."}
           </p>
         )}
       </CardFooter>
     </Card>
-  )
+  );
 }
-
