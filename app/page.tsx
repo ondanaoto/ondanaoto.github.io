@@ -1,12 +1,14 @@
-import { Metadata } from 'next'
-import Introduction from '@/app/components/Introduction'
-import Projects from '@/app/components/Projects'
-import Skills from '@/app/components/Skills'
+import { Metadata } from "next";
+import Introduction from "@/app/components/Introduction";
+import Projects from "@/app/components/Projects";
+import Skills from "@/app/components/Skills";
+import History from "./components/History";
 
 export const metadata: Metadata = {
-  title: 'Portfolio',
-  description: 'Welcome to my personal portfolio showcasing my projects and skills.',
-}
+  title: "Portfolio",
+  description:
+    "Welcome to my personal portfolio showcasing my projects and skills.",
+};
 
 export default function Page() {
   return (
@@ -15,8 +17,8 @@ export default function Page() {
         <Introduction />
         <Projects />
         <Skills />
+        <History />
       </main>
     </div>
-  )
+  );
 }
-
