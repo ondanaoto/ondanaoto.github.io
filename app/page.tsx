@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 import Introduction from "@/app/components/Introduction";
-import Projects from "@/app/components/Projects";
 import Skills from "@/app/components/Skills";
-import History from "./components/History";
+import History from "@/app/components/History";
+import Publication from "@/app/components/Publication";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -17,6 +17,7 @@ export default function Page() {
         <Introduction />
         <Skills />
         <History />
+        <Publication />
       </main>
     </div>
   );
