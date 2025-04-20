@@ -20,7 +20,25 @@ export default function Introduction() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Read my articles on note <ExternalLink className="ml-2 h-4 w-4" />
+            Note <ExternalLink className="ml-2 h-4 w-4" />
+          </a>
+        </Button>
+        <Button variant="outline" className="mt-4" asChild>
+          <a
+            href="https://github.com/ondanaoto"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub <ExternalLink className="ml-2 h-4 w-4" />
+          </a>
+        </Button>
+        <Button variant="outline" className="mt-4" asChild>
+          <a
+            href="https://x.com/sugakuyaro"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            X <ExternalLink className="ml-2 h-4 w-4" />
           </a>
         </Button>
       </CardContent>
