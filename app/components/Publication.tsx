@@ -3,19 +3,53 @@ import HistoryItem from "./ui/history-item";
 
 const publications = [
   {
-    date: "2020",
-    title: "Publication: Sample Publication Title",
-    description: "Description of the sample publication goes here.",
+    date: "2024.08",
+    title: "Automated Theorem Proving by HyperTree Proof Search with Retrieval-Augmented Tactic Generator",
+    description: "SLACS2024",
+    link: "https://sites.google.com/view/slacs-2024",
+    dateWidth: "3rem",
   },
   {
-    date: "2021",
-    title: "Lecture: Sample Lecture Title",
-    description: "Description of the sample lecture goes here.",
+    date: "2024.09",
+    title: "Automated Theorem Proving by HyperTree Proof Search with Retrieval-Augmented Tactic Generator",
+    description: "AITP2024",
+    link: "https://aitp-conference.org/2024/abstract/AITP_2024_paper_19.pdf",
+    dateWidth: "3rem",
   },
   {
-    date: "2022",
-    title: "Poster Session: Sample Poster Title",
-    description: "Description of the sample poster session goes here.",
+    date: "2024.11",
+    title: "Automated Theorem Proving by HyperTree Proof Search with Retrieval-Augmented Tactic Generator",
+    description: "IBIS2024",
+    link: "https://ibisml.org/ibis2024/posters/#wed",
+    dateWidth: "3rem",
+  },
+  {
+    date: "2024.11",
+    title: "Automated Theorem Proving by HyperTree Proof Search with Retrieval-Augmented Tactic Generator",
+    description: "TPP2024",
+    link: "https://www.math.nagoya-u.ac.jp/~garrigue/tpp2024/slides/sonoda.pdf",
+    dateWidth: "3rem",
+  },
+  {
+    date: "2025.02",
+    title: "数学推論能力を向上させる大規模言語モデルの ファインチューニングに関する研究",
+    description: "NLP2025",
+    link: "https://llm-jp.github.io/tuning-competition/pdfs/bmb_paper.pdf",
+    dateWidth: "3rem",
+  },
+  {
+    date: "2025.03",
+    title: "LeanによるRademacher複雑度の形式化に向けて",
+    description: "PPL2025",
+    link: "https://jssst-ppl.org/workshop/2025/program.html",
+    dateWidth: "3rem",
+  },
+  {
+    date: "2025.03",
+    title: "Lean Formalization of Generalization Error Bound by Rademacher Complexity",
+    description: "preprint",
+    link: "https://arxiv.org/abs/2503.19605",
+    dateWidth: "3rem",
   },
 ];
 
@@ -36,7 +70,8 @@ export default function Publication() {
                   date={pub.date}
                   title={pub.title}
                   description={pub.description}
-                  dateWidth={"3rem"}
+                  link={pub.link}
+                  dateWidth={pub.dateWidth}
                 />
               ))}
             </div>

@@ -1,8 +1,9 @@
 interface HistoryItemProps {
   date: string;
   title: string;
-  description: string;
+  description: React.ReactNode;
   dateWidth?: string;
+  link?: string;
 }
 
 export default function HistoryItem({
@@ -10,6 +11,7 @@ export default function HistoryItem({
   title,
   description,
   dateWidth = "9rem",
+  link,
 }: HistoryItemProps) {
   return (
     <div
@@ -19,7 +21,21 @@ export default function HistoryItem({
       <time className="font-bold text-right whitespace-nowrap">{date}</time>
       <div className="timeline-content">
         <h3 className="text-xl font-semibold">{title}</h3>
-        <p>{description}</p>
+        <p>
+          {description}
+          {link && (
+            <span className="ml-2">
+              <a
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-500 hover:underline break-words"
+              >
+                link
+              </a>
+            </span>
+          )}
+        </p>
       </div>
     </div>
   );
