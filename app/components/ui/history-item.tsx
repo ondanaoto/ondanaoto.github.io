@@ -4,8 +4,10 @@ export default function HistoryItem(props: {
   description: string;
 }) {
   return (
-    <div className="timeline-item flex">
-      <div className="timeline-date w-36 font-bold">{props.date}</div>
+    <div className="timeline-item grid grid-cols-[9rem_1fr] items-start gap-x-4">
+      <time className="font-bold text-right whitespace-nowrap">
+        {props.date}
+      </time>
       <div className="timeline-content">
         <h3 className="text-xl font-semibold">{props.title}</h3>
         <p>{props.description}</p>
