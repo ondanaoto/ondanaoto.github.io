@@ -37,6 +37,12 @@ const history = [
     description:
       "Continuing to develop an automated theorem‑proving system using Lean4 and Python, as a Developer and Project Manager.",
   },
+  {
+    date: "2024.08~",
+    title: "RIKEN TRIP-AGIS",
+    description:
+      "Developing foundational models for automated theorem proving in the field of mathematical sciences as a visiting engineer.",
+  },
 ];
 
 export default function History() {
