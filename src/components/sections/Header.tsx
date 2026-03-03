@@ -3,31 +3,13 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Header() {
   return (
-    <header className="border-b">
+    <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur-sm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex items-center">
-            <Link to="/" className="text-2xl font-bold">
-              Welcome!
-            </Link>
-          </div>
-          <div className="flex items-center gap-4">
-            <nav className="hidden md:flex space-x-4">
-              <Link
-                to="/"
-                className="text-muted-foreground hover:text-foreground"
-              >
-                Portfolio
-              </Link>
-              <Link
-                to="/quiz"
-                className="text-muted-foreground hover:text-foreground"
-              >
-                Quiz
-              </Link>
-            </nav>
-            <ThemeToggle />
-          </div>
+        <div className="flex items-center justify-between h-14">
+          <Link to="/" className="text-sm font-bold tracking-tight">
+            Naoto Onda
+          </Link>
+          <ThemeToggle />
         </div>
       </div>
     </header>
