@@ -8,8 +8,6 @@ describe("History", () => {
     expect(screen.getByText("History")).toBeInTheDocument();
     expect(screen.getByText("Waseda University")).toBeInTheDocument();
     expect(screen.getByText("The University of Tokyo")).toBeInTheDocument();
-    expect(
-      screen.getByText("OMRON SINIC X Corporation"),
-    ).toBeInTheDocument();
+    expect(screen.getByText("OMRON SINIC X Corporation")).toBeInTheDocument();
   });
 });
