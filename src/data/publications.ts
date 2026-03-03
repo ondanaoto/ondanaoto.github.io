@@ -26,7 +26,7 @@ export const publications: PublicationEntry[] = [
     venues: [
       {
         label: "NLP2025",
-        href: "https://llm-jp.github.io/tuning-competition/pdfs/bmb_paper.pdf",
+        href: "https://llm-jp.github.io/tuning-competition/2025/pdfs/bmb_paper.pdf",
       },
     ],
   },
