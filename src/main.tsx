@@ -5,7 +5,6 @@ import "./app/globals.css";
 import { ThemeProvider } from "./components/theme-provider";
 import { Layout } from "./app/layout";
 import Page from "./app/page";
-import QuizPage from "./app/quiz/page";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -14,7 +13,6 @@ createRoot(document.getElementById("root")!).render(
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Page />} />
-            <Route path="quiz" element={<QuizPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

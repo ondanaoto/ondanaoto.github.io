@@ -19,7 +19,7 @@ export const history: HistoryEntry[] = [
     description: "Engaged in system development using Java and GitHub.",
   },
   {
-    date: "2023.01~",
+    date: "2023.01~2025.08",
     title: "AutoRes",
     description:
       "Involved in the development of an automated theorem\u2011proving system using Lean4 and Python.",
