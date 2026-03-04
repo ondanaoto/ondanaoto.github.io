@@ -4,14 +4,14 @@ export const projects: ProjectEntry[] = [
   {
     title: "Curripedia",
     description:
-      "算数から応用数学まで学べるブログ形式の数学学習プラットフォーム。Netflix のような体験を目指した MVP。",
+      "算数から応用数学まで学べるブログ形式の数学学習プラットフォーム。",
     techStack: [
       "React",
       "Go",
-      "ent",
+      "ent (Go ORM)",
       "gRPC/Connect",
       "Docker",
-      "AWS (CloudFront, S3, ECS Fargate, RDS, Cognito)",
+      "AWS (CloudFront, S3, ECS Fargate, ECR, RDS, Cognito, VPC, Route 53)",
       "Terraform",
     ],
     links: [{ label: "Site", href: "https://curripedia.com" }],

@@ -4,42 +4,40 @@ export const history: HistoryEntry[] = [
   {
     date: "2015.04~2019.03",
     title: "Waseda University",
-    description:
-      "Studied mathematics with a particular interest in algebraic number theory and algebraic geometry.",
+    description: "数学を専攻し、代数的整数論や代数幾何学を中心に学ぶ。",
   },
   {
     date: "2019.04~2022.03",
     title: "The University of Tokyo",
-    description:
-      "Conducted research in arithmetic geometry and quasi\u2011homogeneous vector spaces. Earned a Master's degree.",
+    description: "数論幾何学と概均質ベクトル空間の研究に従事。修士号を取得。",
   },
   {
     date: "2022.04~2023.09",
     title: "Interprism Inc.",
-    description: "Engaged in system development using Java and GitHub.",
+    description: "JavaとGitHubを用いたシステム開発に従事。",
   },
   {
     date: "2023.01~2025.08",
     title: "AutoRes",
     description:
-      "Involved in the development of an automated theorem\u2011proving system using Lean4 and Python.",
+      "AIが強化学習で数学の証明を自ら探索・学習するシステムの研究開発。Lean4とPythonで定理証明の自動化に取り組む。",
   },
   {
     date: "2023.10~2024.07",
     title: "Freelance",
     description:
-      "Started working as a freelancer, producing video advertisements and developing systems with Go, TypeScript, PostgreSQL and Docker.",
+      "フリーランスとして動画広告制作やGo・TypeScript・PostgreSQL・Dockerを用いたシステム開発に従事。",
   },
   {
     date: "2024.08~",
     title: "OMRON SINIC X Corporation",
     description:
-      "Continuing to develop an automated theorem\u2011proving system using Lean4 and Python, as a Developer and Project Manager.",
+      "自動定理証明システムの研究開発をDeveloper兼Project Managerとして推進。Lean4とPythonでAIが数学を自律的に学ぶ仕組みを構築。",
   },
   {
     date: "2024.08~",
     title: "RIKEN TRIP-AGIS",
     description:
-      "Developing foundational models for automated theorem proving in the field of mathematical sciences as a visiting engineer.",
+      "数理科学分野における自動定理証明の基盤モデル開発に客員エンジニアとして従事。研究と社会実装の橋渡しを担う。",
   },
 ];
