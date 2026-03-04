@@ -4,14 +4,12 @@ export const history: HistoryEntry[] = [
   {
     date: "2015.04~2019.03",
     title: "Waseda University",
-    description:
-      "数学を専攻し、代数的整数論や代数幾何学を中心に学ぶ。",
+    description: "数学を専攻し、代数的整数論や代数幾何学を中心に学ぶ。",
   },
   {
     date: "2019.04~2022.03",
     title: "The University of Tokyo",
-    description:
-      "数論幾何学と概均質ベクトル空間の研究に従事。修士号を取得。",
+    description: "数論幾何学と概均質ベクトル空間の研究に従事。修士号を取得。",
   },
   {
     date: "2022.04~2023.09",
