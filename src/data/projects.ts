@@ -15,6 +15,7 @@ export const projects: ProjectEntry[] = [
       "Terraform",
     ],
     links: [{ label: "Site", href: "https://curripedia.com" }],
+    site: "https://curripedia.com",
   },
   {
     title: "LLM from Scratch",
@@ -26,6 +27,7 @@ export const projects: ProjectEntry[] = [
         href: "https://github.com/ondanaoto/llm_from_scratch",
       },
     ],
+    site: "https://github.com/ondanaoto/llm_from_scratch",
   },
   {
     title: "HIIT Timer",
@@ -33,6 +35,7 @@ export const projects: ProjectEntry[] = [
       "カスタマイズ可能なHIITインターバルタイマー。テンプレート保存対応。",
     techStack: ["React", "TypeScript", "Web Audio API"],
     links: [{ label: "App", href: "/hiit" }],
+    site: "/hiit",
   },
   {
     title: "Portfolio",

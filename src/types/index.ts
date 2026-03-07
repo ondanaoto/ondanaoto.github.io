@@ -31,6 +31,7 @@ export interface ProjectEntry {
   description: string;
   techStack: string[];
   links: { label: string; href: string }[];
+  site?: string;
 }
 
 export type HiitPhase =
