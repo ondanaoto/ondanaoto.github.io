@@ -9,7 +9,15 @@ export function Header() {
           <Link to="/" className="text-sm font-bold tracking-tight">
             Naoto Onda
           </Link>
-          <ThemeToggle />
+          <div className="flex items-center gap-4">
+            <Link
+              to="/hiit"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              HIIT
+            </Link>
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </header>

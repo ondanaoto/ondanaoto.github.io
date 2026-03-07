@@ -28,9 +28,16 @@ export const projects: ProjectEntry[] = [
     ],
   },
   {
+    title: "HIIT Timer",
+    description:
+      "カスタマイズ可能なHIITインターバルタイマー。テンプレート保存対応。",
+    techStack: ["React", "TypeScript", "Web Audio API"],
+    links: [{ label: "App", href: "/hiit" }],
+  },
+  {
     title: "Portfolio",
     description: "このポートフォリオサイト。",
-    techStack: ["Astro", "TypeScript", "Tailwind CSS"],
+    techStack: ["React", "TypeScript", "Tailwind CSS"],
     links: [],
   },
 ];

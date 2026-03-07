@@ -5,6 +5,7 @@ import "./app/globals.css";
 import { ThemeProvider } from "./components/theme-provider";
 import { Layout } from "./app/layout";
 import Page from "./app/page";
+import HiitPage from "./app/hiit";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -13,6 +14,7 @@ createRoot(document.getElementById("root")!).render(
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Page />} />
+            <Route path="hiit" element={<HiitPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

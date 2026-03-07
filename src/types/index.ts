@@ -32,3 +32,22 @@ export interface ProjectEntry {
   techStack: string[];
   links: { label: string; href: string }[];
 }
+
+export type HiitPhase =
+  | "initialDelay"
+  | "work"
+  | "workRest"
+  | "moduleRest"
+  | "finished";
+
+export interface HiitTemplate {
+  id: string;
+  name: string;
+  initialDelay: number;
+  work: number;
+  workRest: number;
+  workRepeat: number;
+  moduleRest: number;
+  moduleRepeat: number;
+  isPreset?: boolean;
+}
