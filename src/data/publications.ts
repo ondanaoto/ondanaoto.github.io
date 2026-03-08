@@ -32,11 +32,6 @@ export const publications: PublicationEntry[] = [
   },
   {
     title:
-      "Discovering New Theorems via LLMs with In-Context Proof Learning in Lean",
-    venues: [{ label: "arXiv", href: "https://arxiv.org/abs/2509.14274" }],
-  },
-  {
-    title:
       "Lean Formalization of Generalization Error Bound by Rademacher Complexity",
     venues: [
       {
