@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -61,10 +62,34 @@ export function ParameterForm({
   onChange,
   disabled,
 }: ParameterFormProps) {
+  const [editValues, setEditValues] = useState<
+    Partial<Record<keyof HiitParams, string>>
+  >({});
+
   const handleChange = (key: keyof HiitParams, value: string) => {
+    if (value === "") {
+      setEditValues((prev) => ({ ...prev, [key]: "" }));
+      return;
+    }
     const num = parseInt(value, 10);
     if (isNaN(num) || num < 0) return;
+    setEditValues((prev) => {
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
     onChange({ ...params, [key]: num });
+  };
+
+  const handleBlur = (key: keyof HiitParams, min: number) => {
+    if (key in editValues) {
+      setEditValues((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+      onChange({ ...params, [key]: min });
+    }
   };
 
   return (
@@ -79,8 +104,9 @@ export function ParameterForm({
             id={key}
             type="number"
             min={min}
-            value={params[key]}
+            value={editValues[key] ?? params[key]}
             onChange={(e) => handleChange(key, e.target.value)}
+            onBlur={() => handleBlur(key, min)}
             disabled={disabled}
             className={cn("h-8 text-sm", colorStyles[color])}
           />
