@@ -1,10 +1,17 @@
-import { HiitTemplate } from "@/types";
+import type { HiitTemplate, HiitTimeField, TimeUnit } from "@/types";
 import { presetTemplates } from "@/data/hiit";
 
 const TEMPLATES_KEY = "hiit-templates";
 const LAST_USED_KEY = "hiit-last-used";
 
-export type HiitParams = Omit<HiitTemplate, "id" | "name" | "isPreset">;
+export type DisplayUnits = Partial<Record<HiitTimeField, TimeUnit>>;
+
+interface LastUsedData {
+  params: HiitParams;
+  units?: DisplayUnits;
+}
+
+export type HiitParams = Omit<HiitTemplate, "id" | "name" | "isPreset" | "units">;
 
 export function loadTemplates(): HiitTemplate[] {
   const stored = localStorage.getItem(TEMPLATES_KEY);
@@ -63,15 +70,21 @@ export function deleteTemplate(
   return updated;
 }
 
-export function saveLastUsed(params: HiitParams): void {
-  localStorage.setItem(LAST_USED_KEY, JSON.stringify(params));
+export function saveLastUsed(params: HiitParams, units?: DisplayUnits): void {
+  const data: LastUsedData = { params, units };
+  localStorage.setItem(LAST_USED_KEY, JSON.stringify(data));
 }
 
-export function loadLastUsed(): HiitParams | null {
+export function loadLastUsed(): LastUsedData | null {
   const stored = localStorage.getItem(LAST_USED_KEY);
   if (!stored) return null;
   try {
-    return JSON.parse(stored);
+    const parsed = JSON.parse(stored);
+    // Migrate from old format (plain params object)
+    if (parsed && !("params" in parsed)) {
+      return { params: parsed };
+    }
+    return parsed;
   } catch {
     return null;
   }

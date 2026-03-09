@@ -41,6 +41,14 @@ export type HiitPhase =
   | "moduleRest"
   | "finished";
 
+export type TimeUnit = "s" | "m" | "h";
+
+export type HiitTimeField =
+  | "initialDelay"
+  | "work"
+  | "workRest"
+  | "moduleRest";
+
 export interface HiitTemplate {
   id: string;
   name: string;
@@ -51,4 +59,5 @@ export interface HiitTemplate {
   moduleRest: number;
   moduleRepeat: number;
   isPreset?: boolean;
+  units?: Partial<Record<HiitTimeField, TimeUnit>>;
 }

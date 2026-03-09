@@ -13,6 +13,7 @@ import {
   updateTemplate,
   deleteTemplate,
   type HiitParams,
+  type DisplayUnits,
 } from "@/lib/hiit-storage";
 import { presetTemplates } from "@/data/hiit";
 import type { HiitTemplate, HiitPhase } from "@/types";
@@ -28,13 +29,17 @@ function templateToParams(t: HiitTemplate): HiitParams {
   };
 }
 
+const lastUsed = loadLastUsed();
+
 export default function HiitPage() {
   const [templates, setTemplates] = useState<HiitTemplate[]>(loadTemplates);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [params, setParams] = useState<HiitParams>(() => {
-    const last = loadLastUsed();
-    return last ?? templateToParams(presetTemplates[0]);
-  });
+  const [displayUnits, setDisplayUnits] = useState<DisplayUnits>(
+    () => lastUsed?.units ?? {},
+  );
+  const [params, setParams] = useState<HiitParams>(
+    () => lastUsed?.params ?? templateToParams(presetTemplates[0]),
+  );
 
   const handlePhaseChange = useCallback((phase: HiitPhase) => {
     playPhaseSound(phase);
@@ -44,18 +49,23 @@ export default function HiitPage() {
 
   useEffect(() => {
     if (!state.running) {
-      saveLastUsed(params);
+      saveLastUsed(params, displayUnits);
     }
-  }, [params, state.running]);
+  }, [params, displayUnits, state.running]);
 
   const handleParamsChange = (newParams: HiitParams) => {
     setParams(newParams);
     setSelectedId(null);
   };
 
+  const handleUnitsChange = (units: DisplayUnits) => {
+    setDisplayUnits(units);
+  };
+
   const handleSelectTemplate = (template: HiitTemplate) => {
     setSelectedId(template.id);
     setParams(templateToParams(template));
+    setDisplayUnits(template.units ?? {});
   };
 
   const handleCreate = (p: HiitParams, name?: string) => {
@@ -106,6 +116,8 @@ export default function HiitPage() {
           <ParameterForm
             params={params}
             onChange={handleParamsChange}
+            units={displayUnits}
+            onUnitsChange={handleUnitsChange}
             disabled={state.running}
           />
         </section>

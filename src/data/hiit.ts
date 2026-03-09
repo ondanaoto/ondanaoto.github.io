@@ -34,4 +34,16 @@ export const presetTemplates: HiitTemplate[] = [
     moduleRepeat: 1,
     isPreset: true,
   },
+  {
+    id: "preset-pomodoro",
+    name: "Pomodoro",
+    initialDelay: 5,
+    work: 1500,
+    workRest: 300,
+    workRepeat: 3,
+    moduleRest: 1200,
+    moduleRepeat: 2,
+    isPreset: true,
+    units: { work: "m", workRest: "m", moduleRest: "m" },
+  },
 ];
