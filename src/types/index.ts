@@ -43,11 +43,7 @@ export type HiitPhase =
 
 export type TimeUnit = "s" | "m" | "h";
 
-export type HiitTimeField =
-  | "initialDelay"
-  | "work"
-  | "workRest"
-  | "moduleRest";
+export type HiitTimeField = "initialDelay" | "work" | "workRest" | "moduleRest";
 
 export interface HiitTemplate {
   id: string;

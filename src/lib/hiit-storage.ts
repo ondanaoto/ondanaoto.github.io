@@ -11,7 +11,10 @@ interface LastUsedData {
   units?: DisplayUnits;
 }
 
-export type HiitParams = Omit<HiitTemplate, "id" | "name" | "isPreset" | "units">;
+export type HiitParams = Omit<
+  HiitTemplate,
+  "id" | "name" | "isPreset" | "units"
+>;
 
 export function loadTemplates(): HiitTemplate[] {
   const stored = localStorage.getItem(TEMPLATES_KEY);
