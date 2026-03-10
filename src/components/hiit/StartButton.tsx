@@ -13,7 +13,7 @@ const phaseLabels: Record<HiitPhase, string> = {
 };
 
 const phaseColors: Record<HiitPhase, string> = {
-  initialDelay: "bg-muted",
+  initialDelay: "bg-muted text-foreground",
   work: "bg-rose-400/80 text-white dark:bg-rose-500/60",
   workRest: "bg-sky-300/80 text-white dark:bg-sky-500/60",
   moduleRest: "bg-muted text-foreground",
@@ -65,7 +65,7 @@ export function StartButton({
       >
         {phaseLabels[currentPhase]}
       </Badge>
-      <div className="text-5xl font-mono font-bold tabular-nums tracking-tight">
+      <div className="text-[12rem] leading-none font-mono font-bold tabular-nums tracking-tight cursor-none">
         {formatTime(phaseRemaining)}
       </div>
       <Button variant="destructive" size="sm" onClick={onAbort}>
