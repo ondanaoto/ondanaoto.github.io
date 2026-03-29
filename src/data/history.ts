@@ -29,15 +29,15 @@ export const history: HistoryEntry[] = [
       "フリーランスとして動画広告制作やGo・TypeScript・PostgreSQL・Dockerを用いたシステム開発に従事。",
   },
   {
+    date: "2024.08~2026.03",
+    title: "RIKEN TRIP-AGIS",
+    description:
+      "数理科学分野における自動定理証明の基盤モデル開発に客員エンジニアとして従事。研究と社会実装の橋渡しを担う。",
+  },
+  {
     date: "2024.08~",
     title: "OMRON SINIC X Corporation",
     description:
       "自動定理証明システムの研究開発をDeveloper兼Project Managerとして推進。Lean4とPythonでAIが数学を自律的に学ぶ仕組みを構築。",
-  },
-  {
-    date: "2024.08~",
-    title: "RIKEN TRIP-AGIS",
-    description:
-      "数理科学分野における自動定理証明の基盤モデル開発に客員エンジニアとして従事。研究と社会実装の橋渡しを担う。",
   },
 ];
