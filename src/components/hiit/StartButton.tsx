@@ -16,7 +16,7 @@ const phaseColors: Record<HiitPhase, string> = {
   initialDelay: "bg-muted text-foreground",
   work: "bg-rose-400/80 text-white dark:bg-rose-500/60",
   workRest: "bg-sky-300/80 text-white dark:bg-sky-500/60",
-  moduleRest: "bg-muted text-foreground",
+  moduleRest: "bg-violet-300/80 text-white dark:bg-violet-500/60",
   finished: "bg-muted",
 };
 

@@ -123,22 +123,32 @@ export function ProgressBars({
             </div>
             {/* Break bar */}
             {showBreak && (
-              <div className="relative flex h-4 rounded-md overflow-hidden border border-dashed">
-                <div className="h-full w-full bg-muted-foreground/15 dark:bg-muted-foreground/20" />
-                {(isBreakActive || isBreakCompleted) && (
-                  <div
-                    className="absolute inset-0 bg-foreground/30 dark:bg-foreground/40"
-                    style={{
-                      width: isBreakCompleted ? "100%" : `${breakPercent}%`,
-                    }}
-                  />
-                )}
-                {isBreakActive && (
-                  <div
-                    className="absolute top-0 bottom-0 w-1 bg-foreground shadow-sm shadow-foreground/50"
-                    style={{ left: `${breakPercent}%` }}
-                  />
-                )}
+              <div className="relative flex h-4 overflow-hidden">
+                <div
+                  className="relative h-full rounded-md overflow-hidden border border-dashed"
+                  style={{
+                    width:
+                      mod.totalDuration > 0
+                        ? `${(params.moduleRest / mod.totalDuration) * 100}%`
+                        : "100%",
+                  }}
+                >
+                  <div className="h-full w-full bg-violet-300/70 dark:bg-violet-500/50" />
+                  {(isBreakActive || isBreakCompleted) && (
+                    <div
+                      className="absolute inset-0 bg-foreground/30 dark:bg-foreground/40"
+                      style={{
+                        width: isBreakCompleted ? "100%" : `${breakPercent}%`,
+                      }}
+                    />
+                  )}
+                  {isBreakActive && (
+                    <div
+                      className="absolute top-0 bottom-0 w-1 bg-foreground shadow-sm shadow-foreground/50"
+                      style={{ left: `${breakPercent}%` }}
+                    />
+                  )}
+                </div>
               </div>
             )}
           </Fragment>
