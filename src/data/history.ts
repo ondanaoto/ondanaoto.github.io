@@ -17,12 +17,6 @@ export const history: HistoryEntry[] = [
     description: "JavaとGitHubを用いたシステム開発に従事。",
   },
   {
-    date: "2023.01~2025.08",
-    title: "AutoRes",
-    description:
-      "AIが強化学習で数学の証明を自ら探索・学習するシステムの研究開発。Lean4とPythonで定理証明の自動化に取り組む。",
-  },
-  {
     date: "2023.10~2024.07",
     title: "Freelance",
     description:
