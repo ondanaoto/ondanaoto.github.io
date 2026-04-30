@@ -4,7 +4,7 @@ export const profile: ProfileData = {
   name: "Naoto Onda",
   title: "Developer / Researcher",
   description:
-    "科学を発展させ、より良い未来を創る。AI×数学の研究と社会実装の両軸で活動しています。",
+    "数学科出身のソフトウェアエンジニアです。社会実装によって研究を持続可能なものにすることに興味があります。",
   socialLinks: [
     { label: "GitHub", href: "https://github.com/ondanaoto" },
     { label: "X", href: "https://x.com/sugakuyaro" },
