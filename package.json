@@ -9,7 +9,7 @@
     "fmt": "prettier --write 'src/**/*.{ts,tsx}'",
     "test": "vitest",
     "test:ci": "vitest run",
-    "prepare": "lefthook install"
+    "prepare": "[ -n \"$CI\" ] || mise exec -- lefthook install"
   },
   "dependencies": {
     "@radix-ui/react-label": "^2.1.1",
