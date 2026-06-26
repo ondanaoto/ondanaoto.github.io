@@ -16,10 +16,37 @@ export function weekToMonth(weekOf: string): string {
   return weekOf.slice(0, 7);
 }
 
+const SEASON_BY_MONTH: Record<number, string> = {
+  1: "Winter",
+  2: "Winter",
+  3: "Winter",
+  4: "Spring",
+  5: "Spring",
+  6: "Spring",
+  7: "Summer",
+  8: "Summer",
+  9: "Summer",
+  10: "Autumn",
+  11: "Autumn",
+  12: "Autumn",
+};
+
+const SEASON_ORDER: Record<string, number> = {
+  Winter: 0,
+  Spring: 1,
+  Summer: 2,
+  Autumn: 3,
+};
+
 export function monthToQuarter(month: string): string {
   const [year, m] = month.split("-");
-  const q = Math.ceil(parseInt(m, 10) / 3);
-  return `${year}-Q${q}`;
+  return `${year}-${SEASON_BY_MONTH[parseInt(m, 10)]}`;
+}
+
+function quarterSortKey(quarter: string): string {
+  const [year, season] = quarter.split("-");
+  const order = SEASON_ORDER[season] ?? 0;
+  return `${year}-${order}`;
 }
 
 export function groupLog(
@@ -54,5 +81,5 @@ export function groupLog(
         .filter((m) => monthToQuarter(m.key) === qKey)
         .sort((a, b) => b.key.localeCompare(a.key)),
     }))
-    .sort((a, b) => b.key.localeCompare(a.key));
+    .sort((a, b) => quarterSortKey(b.key).localeCompare(quarterSortKey(a.key)));
 }

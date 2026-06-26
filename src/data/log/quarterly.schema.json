@@ -13,8 +13,8 @@
       "properties": {
         "quarter": {
           "type": "string",
-          "pattern": "^\\d{4}-Q[1-4]$",
-          "description": "対象四半期(YYYY-Qn、例: 2026-Q2)。必須。"
+          "pattern": "^\\d{4}-(Spring|Summer|Autumn|Winter)$",
+          "description": "対象四半期(YYYY-{Spring|Summer|Autumn|Winter}、例: 2026-Spring)。Spring=4-6月 / Summer=7-9月 / Autumn=10-12月 / Winter=1-3月。必須。"
         },
         "wins": {
           "type": "array",

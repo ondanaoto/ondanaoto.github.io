@@ -46,7 +46,7 @@ TypeScript の `src/types/log.ts` も同じ形を表現しているが、UI か�
 
 | Field            | 型         | Required | 制約 / 説明                  |
 | ---------------- | ---------- | -------- | ---------------------------- |
-| `quarter`        | `string`   | ✅       | `YYYY-Q[1-4]`(例 `2026-Q2`) |
+| `quarter`        | `string`   | ✅       | `YYYY-{Spring\|Summer\|Autumn\|Winter}`(例 `2026-Spring`)。Spring=4-6月 / Summer=7-9月 / Autumn=10-12月 / Winter=1-3月 |
 | `wins`           | `string[]` | -        | 仕事のよかった点             |
 | `lifeWins`       | `string[]` | -        | 生活面のよかった点           |
 | `reflection`     | `string[]` | -        | 仕事の反省点                 |
@@ -81,7 +81,7 @@ TypeScript の `src/types/log.ts` も同じ形を表現しているが、UI か�
 ネスト表示(Q ▸ M ▸ W)のため、各エントリは親キーに紐付ける。
 
 - **週 → 月**: `weekOf` が属する月を `YYYY-MM` で算出
-- **月 → 四半期**: `month` の月番号から `YYYY-Q[1-4]` を算出(1-3月=Q1, 4-6月=Q2, 7-9月=Q3, 10-12月=Q4)
+- **月 → 四半期**: `month` の月番号から季節ラベルを算出(4-6月=Spring, 7-9月=Summer, 10-12月=Autumn, 1-3月=Winter)
 - **週が月をまたぐ場合**: 月曜日(`weekOf`)の月で判定
 
 ## ソート順
