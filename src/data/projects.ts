@@ -2,7 +2,7 @@ import { ProjectEntry } from "@/types";
 
 export const projects: ProjectEntry[] = [
   {
-    title: "Curripedia",
+    title: "Math4X",
     description:
       "算数から応用数学まで学べるブログ形式の数学学習プラットフォーム。",
     techStack: [
@@ -14,8 +14,8 @@ export const projects: ProjectEntry[] = [
       "AWS (CloudFront, S3, ECS Fargate, ECR, RDS, Cognito, VPC, Route 53)",
       "Terraform",
     ],
-    links: [{ label: "Site", href: "https://curripedia.com" }],
-    site: "https://curripedia.com",
+    links: [{ label: "Site", href: "https://math4x.com" }],
+    site: "https://math4x.com",
   },
   {
     title: "LLM from Scratch",
