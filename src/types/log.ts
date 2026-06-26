@@ -6,6 +6,8 @@ export interface WeeklyLog {
   lifeWins?: string[];
   reflection?: string[];
   lifeReflection?: string[];
+  improvement?: string[];
+  lifeImprovement?: string[];
   goals: Goal[];
 }
 
@@ -15,6 +17,8 @@ export interface MonthlyLog {
   lifeWins?: string[];
   reflection?: string[];
   lifeReflection?: string[];
+  improvement?: string[];
+  lifeImprovement?: string[];
   goals: Goal[];
 }
 
@@ -24,5 +28,7 @@ export interface QuarterlyLog {
   lifeWins?: string[];
   reflection?: string[];
   lifeReflection?: string[];
+  improvement?: string[];
+  lifeImprovement?: string[];
   goals: Goal[];
 }

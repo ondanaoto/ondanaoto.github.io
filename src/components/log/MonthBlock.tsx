@@ -51,6 +51,11 @@ export function MonthBlock({ node }: { node: MonthNode }) {
                 work={entry!.reflection}
                 life={entry!.lifeReflection}
               />
+              <ReviewBlock
+                label="改善方法"
+                work={entry!.improvement}
+                life={entry!.lifeImprovement}
+              />
             </>
           ) : !entry ? (
             <p className="text-xs italic text-muted-foreground">

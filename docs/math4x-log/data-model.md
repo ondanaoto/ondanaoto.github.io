@@ -24,34 +24,40 @@ TypeScript の `src/types/log.ts` も同じ形を表現しているが、UI か�
 
 | Field            | 型         | Required | 制約 / 説明                                |
 | ---------------- | ---------- | -------- | ------------------------------------------ |
-| `weekOf`         | `string`   | ✅       | `YYYY-MM-DD`(その週の月曜日)             |
-| `wins`           | `string[]` | -        | 仕事のよかった点                           |
-| `lifeWins`       | `string[]` | -        | 生活面のよかった点                         |
-| `reflection`     | `string[]` | -        | 仕事の反省点                               |
-| `lifeReflection` | `string[]` | -        | 生活面の反省点                             |
-| `goals`          | `Goal[]`   | ✅       | 今週の目標(空配列可)                     |
+| `weekOf`          | `string`   | ✅       | `YYYY-MM-DD`(その週の月曜日)             |
+| `wins`            | `string[]` | -        | 仕事のよかった点                           |
+| `lifeWins`        | `string[]` | -        | 生活面のよかった点                         |
+| `reflection`      | `string[]` | -        | 仕事の反省点                               |
+| `lifeReflection`  | `string[]` | -        | 生活面の反省点                             |
+| `improvement`     | `string[]` | -        | 仕事の改善方法                             |
+| `lifeImprovement` | `string[]` | -        | 生活面の改善方法                           |
+| `goals`           | `Goal[]`   | ✅       | 今週の目標(空配列可)                     |
 
 ### MonthlyLog
 
 | Field            | 型         | Required | 制約 / 説明                  |
 | ---------------- | ---------- | -------- | ---------------------------- |
-| `month`          | `string`   | ✅       | `YYYY-MM`                    |
-| `wins`           | `string[]` | -        | 仕事のよかった点             |
-| `lifeWins`       | `string[]` | -        | 生活面のよかった点           |
-| `reflection`     | `string[]` | -        | 仕事の反省点                 |
-| `lifeReflection` | `string[]` | -        | 生活面の反省点               |
-| `goals`          | `Goal[]`   | ✅       | 今月の目標                   |
+| `month`           | `string`   | ✅       | `YYYY-MM`                    |
+| `wins`            | `string[]` | -        | 仕事のよかった点             |
+| `lifeWins`        | `string[]` | -        | 生活面のよかった点           |
+| `reflection`      | `string[]` | -        | 仕事の反省点                 |
+| `lifeReflection`  | `string[]` | -        | 生活面の反省点               |
+| `improvement`     | `string[]` | -        | 仕事の改善方法               |
+| `lifeImprovement` | `string[]` | -        | 生活面の改善方法             |
+| `goals`           | `Goal[]`   | ✅       | 今月の目標                   |
 
 ### QuarterlyLog
 
 | Field            | 型         | Required | 制約 / 説明                  |
 | ---------------- | ---------- | -------- | ---------------------------- |
-| `quarter`        | `string`   | ✅       | `YYYY-{Spring\|Summer\|Autumn\|Winter}`(例 `2026-Spring`)。Spring=4-6月 / Summer=7-9月 / Autumn=10-12月 / Winter=1-3月 |
-| `wins`           | `string[]` | -        | 仕事のよかった点             |
-| `lifeWins`       | `string[]` | -        | 生活面のよかった点           |
-| `reflection`     | `string[]` | -        | 仕事の反省点                 |
-| `lifeReflection` | `string[]` | -        | 生活面の反省点               |
-| `goals`          | `Goal[]`   | ✅       | 今後3ヶ月の目標              |
+| `quarter`         | `string`   | ✅       | `YYYY-{Spring\|Summer\|Autumn\|Winter}`(例 `2026-Spring`)。Spring=4-6月 / Summer=7-9月 / Autumn=10-12月 / Winter=1-3月 |
+| `wins`            | `string[]` | -        | 仕事のよかった点             |
+| `lifeWins`        | `string[]` | -        | 生活面のよかった点           |
+| `reflection`      | `string[]` | -        | 仕事の反省点                 |
+| `lifeReflection`  | `string[]` | -        | 生活面の反省点               |
+| `improvement`     | `string[]` | -        | 仕事の改善方法               |
+| `lifeImprovement` | `string[]` | -        | 生活面の改善方法             |
+| `goals`           | `Goal[]`   | ✅       | 今後3ヶ月の目標              |
 
 ### Goal
 

@@ -39,6 +39,11 @@ export function WeekBlock({ entry }: { entry: WeeklyLog }) {
             work={entry.reflection}
             life={entry.lifeReflection}
           />
+          <ReviewBlock
+            label="改善方法"
+            work={entry.improvement}
+            life={entry.lifeImprovement}
+          />
         </Disclosure>
       ) : (
         <>

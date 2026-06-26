@@ -36,6 +36,16 @@
           "items": { "type": "string" },
           "description": "生活面の反省点。任意。"
         },
+        "improvement": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "仕事(Math4X)の改善方法。任意。"
+        },
+        "lifeImprovement": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "生活面の改善方法。任意。"
+        },
         "goals": {
           "type": "array",
           "items": { "$ref": "#/$defs/Goal" },

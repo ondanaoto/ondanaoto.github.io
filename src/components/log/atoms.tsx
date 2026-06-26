@@ -77,12 +77,16 @@ export function hasAnyReview(entry: {
   lifeWins?: string[];
   reflection?: string[];
   lifeReflection?: string[];
+  improvement?: string[];
+  lifeImprovement?: string[];
 }): boolean {
   return (
     (entry.wins?.length ?? 0) > 0 ||
     (entry.lifeWins?.length ?? 0) > 0 ||
     (entry.reflection?.length ?? 0) > 0 ||
-    (entry.lifeReflection?.length ?? 0) > 0
+    (entry.lifeReflection?.length ?? 0) > 0 ||
+    (entry.improvement?.length ?? 0) > 0 ||
+    (entry.lifeImprovement?.length ?? 0) > 0
   );
 }
 
