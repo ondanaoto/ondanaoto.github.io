@@ -24,7 +24,7 @@ TypeScript の `src/types/log.ts` も同じ形を表現しているが、UI か�
 
 | Field            | 型         | Required | 制約 / 説明                                |
 | ---------------- | ---------- | -------- | ------------------------------------------ |
-| `weekOf`          | `string`   | ✅       | `YYYY-MM-DD`(その週の月曜日)             |
+| `weekOf`          | `string`   | ✅       | `YYYY-MM-DD`(その週の金曜日)             |
 | `wins`            | `string[]` | -        | 仕事のよかった点                           |
 | `lifeWins`        | `string[]` | -        | 生活面のよかった点                         |
 | `reflection`      | `string[]` | -        | 仕事の反省点                               |
@@ -88,7 +88,7 @@ TypeScript の `src/types/log.ts` も同じ形を表現しているが、UI か�
 
 - **週 → 月**: `weekOf` が属する月を `YYYY-MM` で算出
 - **月 → 四半期**: `month` の月番号から季節ラベルを算出(4-6月=Spring, 7-9月=Summer, 10-12月=Autumn, 1-3月=Winter)
-- **週が月をまたぐ場合**: 月曜日(`weekOf`)の月で判定
+- **週が月をまたぐ場合**: 金曜日(`weekOf`)の月で判定
 
 ## ソート順
 
