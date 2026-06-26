@@ -18,6 +18,11 @@ jobs:
           node-version: 22
           cache: npm
 
+      - uses: jdx/mise-action@v2
+        with:
+          install: true
+          cache: true
+
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx prettier --check 'src/**/*.{ts,tsx}'
