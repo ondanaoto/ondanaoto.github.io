@@ -1,0 +1,106 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { Disclosure } from "../atoms";
+
+function clearHash() {
+  window.history.replaceState(null, "", window.location.pathname);
+}
+
+describe("Disclosure", () => {
+  beforeEach(() => {
+    clearHash();
+  });
+
+  it("starts closed and hides the body", () => {
+    render(
+      <Disclosure label="Q1">
+        <div>body</div>
+      </Disclosure>,
+    );
+    expect(screen.getByRole("button", { name: /Q1/ })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+    expect(screen.getByText("body")).not.toBeVisible();
+  });
+
+  it("opens on toggle click and reveals the body", () => {
+    render(
+      <Disclosure label="Q1">
+        <div>body</div>
+      </Disclosure>,
+    );
+    const toggle = screen.getByRole("button", { name: /Q1/ });
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("body")).toBeVisible();
+  });
+
+  it("writes #hashId to the URL on toggle when hashId is provided", () => {
+    render(
+      <Disclosure hashId="q1" label="Q1">
+        <div>body</div>
+      </Disclosure>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Q1/ }));
+    expect(window.location.hash).toBe("#q1");
+  });
+
+  it("renders alwaysVisible content even while the body is hidden", () => {
+    render(
+      <Disclosure label="Q1" alwaysVisible={<div>goal</div>}>
+        <div>body</div>
+      </Disclosure>,
+    );
+    expect(screen.getByText("goal")).toBeVisible();
+    expect(screen.getByText("body")).not.toBeVisible();
+  });
+
+  it("auto-opens on mount when the URL hash matches its own hashId", () => {
+    window.location.hash = "#q1";
+    render(
+      <Disclosure hashId="q1" label="Q1">
+        <div>body</div>
+      </Disclosure>,
+    );
+    expect(screen.getByRole("button", { name: /Q1/ })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+  });
+
+  it("auto-opens when the URL hash matches a descendant element id", () => {
+    window.location.hash = "#child";
+    render(
+      <Disclosure hashId="parent" label="Q1">
+        <div id="child">nested</div>
+      </Disclosure>,
+    );
+    expect(screen.getByRole("button", { name: /Q1/ })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+  });
+
+  it("copies the block URL to clipboard via the copy button", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+
+    render(
+      <Disclosure hashId="q1" label="Q1">
+        <div>body</div>
+      </Disclosure>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /リンクをコピー/ }));
+
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("#q1"));
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: /コピーしました/ }),
+      ).toBeInTheDocument(),
+    );
+  });
+});
