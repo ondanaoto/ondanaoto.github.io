@@ -1,0 +1,11 @@
+pre-commit:
+  parallel: true
+  commands:
+    format:
+      glob: "src/**/*.{ts,tsx}"
+      run: npx prettier --write {staged_files}
+      stage_fixed: true
+    typecheck:
+      run: npx tsc --noEmit
+    test:
+      run: npm run test:ci
