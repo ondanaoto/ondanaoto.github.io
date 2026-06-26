@@ -82,6 +82,21 @@ describe("Disclosure", () => {
     );
   });
 
+  it("hides the toggle button and body but keeps copy-link when hideToggle is true", () => {
+    render(
+      <Disclosure hashId="q1" hideToggle label="Q1">
+        <div>body</div>
+      </Disclosure>,
+    );
+    expect(
+      screen.queryByRole("button", { name: /Q1/ }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText("body")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /リンクをコピー/ }),
+    ).toBeInTheDocument();
+  });
+
   it("copies the block URL to clipboard via the copy button", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", {

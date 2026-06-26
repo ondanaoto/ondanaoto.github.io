@@ -155,6 +155,7 @@ interface DisclosureProps {
   className?: string;
   summaryClassName?: string;
   hashId?: string;
+  hideToggle?: boolean;
 }
 
 export function Disclosure({
@@ -164,11 +165,13 @@ export function Disclosure({
   className,
   summaryClassName,
   hashId,
+  hideToggle,
 }: DisclosureProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (hideToggle) return;
     const sync = () => {
       const hash = decodeURIComponent(window.location.hash.slice(1));
       if (!hash) return;
@@ -184,37 +187,50 @@ export function Disclosure({
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
-  }, [hashId]);
+  }, [hashId, hideToggle]);
 
   return (
     <div ref={ref} className={cn("space-y-3", className)}>
       <div className="group/disc flex items-center gap-1">
-        <button
-          type="button"
-          aria-expanded={open}
-          onClick={() => {
-            setOpen((prev) => !prev);
-            if (hashId) history.replaceState(null, "", `#${hashId}`);
-          }}
-          className={cn(
-            "flex-1 min-w-0 text-left cursor-pointer flex items-center flex-wrap gap-2 select-none",
-            summaryClassName,
-          )}
-        >
-          <ChevronRight
+        {hideToggle ? (
+          <div
             className={cn(
-              "size-4 shrink-0 text-muted-foreground transition-transform",
-              open && "rotate-90",
+              "flex-1 min-w-0 text-left flex items-center flex-wrap gap-2",
+              summaryClassName,
             )}
-          />
-          {label}
-        </button>
+          >
+            {label}
+          </div>
+        ) : (
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => {
+              setOpen((prev) => !prev);
+              if (hashId) history.replaceState(null, "", `#${hashId}`);
+            }}
+            className={cn(
+              "flex-1 min-w-0 text-left cursor-pointer flex items-center flex-wrap gap-2 select-none",
+              summaryClassName,
+            )}
+          >
+            <ChevronRight
+              className={cn(
+                "size-4 shrink-0 text-muted-foreground transition-transform",
+                open && "rotate-90",
+              )}
+            />
+            {label}
+          </button>
+        )}
         {hashId && <CopyLinkButton hashId={hashId} />}
       </div>
       {alwaysVisible}
-      <div hidden={!open} className="space-y-4">
-        {children}
-      </div>
+      {!hideToggle && (
+        <div hidden={!open} className="space-y-4">
+          {children}
+        </div>
+      )}
     </div>
   );
 }
