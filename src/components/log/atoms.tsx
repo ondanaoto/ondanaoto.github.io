@@ -239,7 +239,7 @@ function CopyLinkButton({ hashId }: { hashId: string }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
-    const url = `${window.location.origin}${window.location.pathname}#${hashId}`;
+    const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${hashId}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);

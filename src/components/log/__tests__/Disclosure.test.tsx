@@ -2,13 +2,13 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Disclosure } from "../atoms";
 
-function clearHash() {
+function resetUrl() {
   window.history.replaceState(null, "", window.location.pathname);
 }
 
 describe("Disclosure", () => {
   beforeEach(() => {
-    clearHash();
+    resetUrl();
   });
 
   it("starts closed and hides the body", () => {
@@ -116,6 +116,47 @@ describe("Disclosure", () => {
       expect(
         screen.getByRole("button", { name: /コピーしました/ }),
       ).toBeInTheDocument(),
+    );
+  });
+
+  it("preserves the current query string (e.g. ?topic=math-physics) in the copied URL", () => {
+    window.history.replaceState(null, "", "/log/?topic=math-physics");
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+
+    render(
+      <Disclosure hashId="2026-Summer" label="2026 Summer">
+        <div>body</div>
+      </Disclosure>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /リンクをコピー/ }));
+
+    expect(writeText).toHaveBeenCalledWith(
+      expect.stringMatching(/\?topic=math-physics#2026-Summer$/),
+    );
+  });
+
+  it("still preserves the query string after toggling the disclosure", () => {
+    window.history.replaceState(null, "", "/log/?topic=math-physics");
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+
+    render(
+      <Disclosure hashId="2026-Summer" label="2026 Summer">
+        <div>body</div>
+      </Disclosure>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /2026 Summer/ }));
+    fireEvent.click(screen.getByRole("button", { name: /リンクをコピー/ }));
+
+    expect(writeText).toHaveBeenCalledWith(
+      expect.stringMatching(/\?topic=math-physics#2026-Summer$/),
     );
   });
 });
