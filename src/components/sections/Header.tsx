@@ -11,7 +11,7 @@ export function Header() {
           </Link>
           <div className="flex items-center gap-4">
             <Link
-              to="/math4x/log"
+              to="/log"
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               Log

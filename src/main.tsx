@@ -16,7 +16,7 @@ createRoot(document.getElementById("root")!).render(
           <Route element={<Layout />}>
             <Route index element={<Page />} />
             <Route path="hiit" element={<HiitPage />} />
-            <Route path="math4x/log" element={<LogPage />} />
+            <Route path="log" element={<LogPage />} />
           </Route>
         </Routes>
       </BrowserRouter>
