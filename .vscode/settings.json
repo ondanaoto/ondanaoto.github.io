@@ -3,15 +3,15 @@
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "json.schemas": [
     {
-      "fileMatch": ["src/data/log/weekly.json"],
+      "fileMatch": ["src/data/log/*/weekly.json"],
       "url": "./src/data/log/weekly.schema.json"
     },
     {
-      "fileMatch": ["src/data/log/monthly.json"],
+      "fileMatch": ["src/data/log/*/monthly.json"],
       "url": "./src/data/log/monthly.schema.json"
     },
     {
-      "fileMatch": ["src/data/log/quarterly.json"],
+      "fileMatch": ["src/data/log/*/quarterly.json"],
       "url": "./src/data/log/quarterly.schema.json"
     }
   ]
