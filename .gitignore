@@ -43,3 +43,6 @@ next-env.d.ts
 
 # claude code
 .claude/settings.local.json
+
+# private daily task memo (managed by daily-check skill)
+/TODO.md
