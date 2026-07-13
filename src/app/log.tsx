@@ -10,8 +10,11 @@ import math4xQuarterly from "@/data/log/math4x/quarterly.json";
 import mathPhysicsWeekly from "@/data/log/math-physics/weekly.json";
 import mathPhysicsMonthly from "@/data/log/math-physics/monthly.json";
 import mathPhysicsQuarterly from "@/data/log/math-physics/quarterly.json";
+import lifeWeekly from "@/data/log/life/weekly.json";
+import lifeMonthly from "@/data/log/life/monthly.json";
+import lifeQuarterly from "@/data/log/life/quarterly.json";
 
-type TopicKey = "math4x" | "math-physics";
+type TopicKey = "math4x" | "math-physics" | "life";
 
 interface Topic {
   key: TopicKey;
@@ -38,6 +41,14 @@ const TOPICS: Topic[] = [
     weekly: mathPhysicsWeekly as WeeklyLog[],
     monthly: mathPhysicsMonthly as MonthlyLog[],
     quarterly: mathPhysicsQuarterly as QuarterlyLog[],
+  },
+  {
+    key: "life",
+    label: "Life",
+    description: "生活・健康・人間関係を週次・月次・四半期で振り返る記録。",
+    weekly: lifeWeekly as WeeklyLog[],
+    monthly: lifeMonthly as MonthlyLog[],
+    quarterly: lifeQuarterly as QuarterlyLog[],
   },
 ];
 

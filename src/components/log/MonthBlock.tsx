@@ -42,21 +42,9 @@ export function MonthBlock({ node }: { node: MonthNode }) {
         )}
         {showReview ? (
           <>
-            <ReviewBlock
-              label="よかった点"
-              work={entry!.wins}
-              life={entry!.lifeWins}
-            />
-            <ReviewBlock
-              label="反省点"
-              work={entry!.reflection}
-              life={entry!.lifeReflection}
-            />
-            <ReviewBlock
-              label="改善方法"
-              work={entry!.improvement}
-              life={entry!.lifeImprovement}
-            />
+            <ReviewBlock label="よかった点" items={entry!.wins} />
+            <ReviewBlock label="反省点" items={entry!.reflection} />
+            <ReviewBlock label="改善方法" items={entry!.improvement} />
           </>
         ) : !entry ? (
           <p className="text-xs italic text-muted-foreground">

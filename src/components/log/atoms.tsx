@@ -37,36 +37,17 @@ export function BulletList({ items }: { items: string[] }) {
 
 export function ReviewBlock({
   label,
-  work,
-  life,
+  items,
 }: {
   label: string;
-  work?: string[];
-  life?: string[];
+  items?: string[];
 }) {
-  const hasWork = !!work && work.length > 0;
-  const hasLife = !!life && life.length > 0;
-  if (!hasWork && !hasLife) return null;
+  if (!items || items.length === 0) return null;
 
   return (
     <FieldBlock label={label}>
-      <div className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-2 items-baseline pl-2">
-        {hasWork && (
-          <>
-            <span className="text-[10px] font-medium text-muted-foreground/60">
-              仕事
-            </span>
-            <BulletList items={work} />
-          </>
-        )}
-        {hasLife && (
-          <>
-            <span className="text-[10px] font-medium text-muted-foreground/60">
-              生活
-            </span>
-            <BulletList items={life} />
-          </>
-        )}
+      <div className="pl-2">
+        <BulletList items={items} />
       </div>
     </FieldBlock>
   );
@@ -74,19 +55,13 @@ export function ReviewBlock({
 
 export function hasAnyReview(entry: {
   wins?: string[];
-  lifeWins?: string[];
   reflection?: string[];
-  lifeReflection?: string[];
   improvement?: string[];
-  lifeImprovement?: string[];
 }): boolean {
   return (
     (entry.wins?.length ?? 0) > 0 ||
-    (entry.lifeWins?.length ?? 0) > 0 ||
     (entry.reflection?.length ?? 0) > 0 ||
-    (entry.lifeReflection?.length ?? 0) > 0 ||
-    (entry.improvement?.length ?? 0) > 0 ||
-    (entry.lifeImprovement?.length ?? 0) > 0
+    (entry.improvement?.length ?? 0) > 0
   );
 }
 

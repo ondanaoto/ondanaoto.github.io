@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "quarterly.schema.json",
   "title": "QuarterlyLog[]",
-  "description": "四半期ログのエントリ配列。新しい四半期は配列末尾に追記する。",
+  "description": "四半期ログのエントリ配列。新しい四半期は配列末尾に追記する。トピックごとに独立したファイル（math4x/, math-physics/, life/）で管理する。",
   "type": "array",
   "items": { "$ref": "#/$defs/QuarterlyLog" },
   "$defs": {
@@ -19,32 +19,17 @@
         "wins": {
           "type": "array",
           "items": { "type": "string" },
-          "description": "仕事のよかった点。任意。"
-        },
-        "lifeWins": {
-          "type": "array",
-          "items": { "type": "string" },
-          "description": "生活面のよかった点。任意。"
+          "description": "そのトピックのよかった点。任意。"
         },
         "reflection": {
           "type": "array",
           "items": { "type": "string" },
-          "description": "仕事の反省点。任意。"
-        },
-        "lifeReflection": {
-          "type": "array",
-          "items": { "type": "string" },
-          "description": "生活面の反省点。任意。"
+          "description": "そのトピックの反省点。任意。"
         },
         "improvement": {
           "type": "array",
           "items": { "type": "string" },
-          "description": "仕事の改善方法。任意。"
-        },
-        "lifeImprovement": {
-          "type": "array",
-          "items": { "type": "string" },
-          "description": "生活面の改善方法。任意。"
+          "description": "そのトピックの改善方法。任意。"
         },
         "goals": {
           "type": "array",
