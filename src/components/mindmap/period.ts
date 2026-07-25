@@ -17,12 +17,12 @@ function pad2(n: number): string {
   return n.toString().padStart(2, "0");
 }
 
-export function currentWeekFriday(today: Date): string {
+export function currentWeekWednesday(today: Date): string {
   const day = today.getDay();
-  const daysUntilFri = (5 - day + 7) % 7;
-  const fri = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  fri.setDate(fri.getDate() + daysUntilFri);
-  return `${fri.getFullYear()}-${pad2(fri.getMonth() + 1)}-${pad2(fri.getDate())}`;
+  const daysUntilWed = (3 - day + 7) % 7;
+  const wed = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  wed.setDate(wed.getDate() + daysUntilWed);
+  return `${wed.getFullYear()}-${pad2(wed.getMonth() + 1)}-${pad2(wed.getDate())}`;
 }
 
 export function currentMonth(today: Date): string {
