@@ -1,5 +1,5 @@
 import type { Goal, WeeklyLog, MonthlyLog, QuarterlyLog } from "@/types/log";
-import { currentMonth, currentQuarter, currentWeekWednesday } from "./period";
+import { currentMonth, currentQuarter, currentWeekFriday } from "./period";
 
 export type LevelKey = "quarter" | "month" | "week";
 
@@ -50,7 +50,7 @@ export function buildMindMapData(
   topics: TopicSource[],
   today: Date,
 ): MindMapData {
-  const weekOf = currentWeekWednesday(today);
+  const weekOf = currentWeekFriday(today);
   const month = currentMonth(today);
   const quarter = currentQuarter(today);
 

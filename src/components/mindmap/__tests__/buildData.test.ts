@@ -7,9 +7,9 @@ const source: TopicSource[] = [
     label: "Math4X",
     accent: "#000",
     weekly: [
-      { weekOf: "2026-07-22", goals: ["古い週"] },
+      { weekOf: "2026-07-24", goals: ["古い週"] },
       {
-        weekOf: "2026-07-29",
+        weekOf: "2026-07-31",
         goals: ["文字列の目標", { text: "オブジェクト目標", score: 40 }],
       },
     ],
@@ -27,10 +27,10 @@ const source: TopicSource[] = [
 ];
 
 describe("buildMindMapData", () => {
-  it("picks the entry whose weekOf equals this week's Wednesday", () => {
-    // Monday 2026-07-27 → this week's Wednesday = 2026-07-29
+  it("picks the entry whose weekOf equals this week's Friday", () => {
+    // Monday 2026-07-27 → this week's Friday = 2026-07-31
     const data = buildMindMapData(source, new Date(2026, 6, 27));
-    expect(data.weekOf).toBe("2026-07-29");
+    expect(data.weekOf).toBe("2026-07-31");
     expect(data.month).toBe("2026-07");
     expect(data.quarter).toBe("2026-Summer");
 
@@ -52,13 +52,13 @@ describe("buildMindMapData", () => {
     expect(life.levels.every((l) => l.goals.length === 0)).toBe(true);
   });
 
-  it("returns the same Wednesday when today already is Wednesday", () => {
-    const data = buildMindMapData(source, new Date(2026, 6, 29));
-    expect(data.weekOf).toBe("2026-07-29");
+  it("returns the same Friday when today already is Friday", () => {
+    const data = buildMindMapData(source, new Date(2026, 6, 31));
+    expect(data.weekOf).toBe("2026-07-31");
   });
 
-  it("advances to next Wednesday on Thursday", () => {
-    const data = buildMindMapData(source, new Date(2026, 6, 30));
-    expect(data.weekOf).toBe("2026-08-05");
+  it("advances to next Friday on Saturday", () => {
+    const data = buildMindMapData(source, new Date(2026, 7, 1));
+    expect(data.weekOf).toBe("2026-08-07");
   });
 });
