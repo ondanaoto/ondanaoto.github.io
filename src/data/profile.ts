@@ -1,14 +1,16 @@
 import { ProfileData } from "@/types";
 
 export const profile: ProfileData = {
-  name: "Naoto Onda",
-  title: "Developer / Researcher",
+  name: "恩田 直登",
+  title: "ソフトウェア開発・数学教育",
   description:
-    "数学科出身のソフトウェアエンジニアです。社会実装によって研究を持続可能なものにすることに興味があります。",
+    '週2日SEとして働きながら、休日にソフトウェア開発や数学教育の知見を元に皆さんの "ちょっと困った" の解決のお手伝いをしています！埼玉県越谷市から足を運ぶことも可能です。ぜひお話を聞かせてください！',
   socialLinks: [
-    { label: "GitHub", href: "https://github.com/ondanaoto" },
+    { label: "YouTube", href: "https://www.youtube.com/@SUGAKUBOYZ" },
     { label: "X", href: "https://x.com/sugakuyaro" },
     { label: "Note", href: "https://note.com/sugakuyaro" },
-    { label: "YouTube", href: "https://www.youtube.com/@SUGAKUBOYZ" },
+    { label: "GitHub", href: "https://github.com/ondanaoto" },
   ],
 };
+
+export const contactEmail = "n.onda.go20@gmail.com";

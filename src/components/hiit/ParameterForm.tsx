@@ -73,17 +73,16 @@ const fields: {
 ];
 
 const colorStyles: Record<string, string> = {
-  work: "border-rose-300 dark:border-rose-500/50 focus-visible:ring-rose-300",
-  rest: "border-sky-300 dark:border-sky-500/50 focus-visible:ring-sky-300",
-  break:
-    "border-violet-300 dark:border-violet-500/50 focus-visible:ring-violet-300",
+  work: "border-rose-300 focus-visible:ring-rose-300",
+  rest: "border-sky-300 focus-visible:ring-sky-300",
+  break: "border-violet-300 focus-visible:ring-violet-300",
   none: "",
 };
 
 const labelColors: Record<string, string> = {
-  work: "text-rose-500/80 dark:text-rose-400/70",
-  rest: "text-sky-500/80 dark:text-sky-400/70",
-  break: "text-violet-500/80 dark:text-violet-400/70",
+  work: "text-rose-500/80",
+  rest: "text-sky-500/80",
+  break: "text-violet-500/80",
   none: "",
 };
 

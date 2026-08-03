@@ -32,13 +32,22 @@ export const publications: PublicationEntry[] = [
   },
   {
     title:
-      "Lean Formalization of Generalization Error Bound by Rademacher Complexity",
+      "Lean Formalization of Generalization Error Bound by Rademacher Complexity and Dudley's Entropy Integral",
     venues: [
       {
         label: "PPL2025",
         href: "https://jssst-ppl.org/workshop/2025/program.html",
       },
+      {
+        label: "ITP2026",
+        href: "https://itp-conference-2026.github.io/index.html",
+      },
       { label: "arXiv", href: "https://arxiv.org/abs/2503.19605" },
     ],
+  },
+  {
+    title:
+      "Discovering New Theorems via LLMs with In-Context Proof Learning in Lean",
+    venues: [{ label: "arXiv", href: "https://arxiv.org/abs/2509.14274" }],
   },
 ];

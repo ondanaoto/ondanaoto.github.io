@@ -98,9 +98,7 @@ export function ProgressBars({
                     key={si}
                     className={cn(
                       "h-full",
-                      seg.type === "work"
-                        ? "bg-rose-400/80 dark:bg-rose-500/60"
-                        : "bg-sky-300/70 dark:bg-sky-500/50",
+                      seg.type === "work" ? "bg-rose-400/80" : "bg-sky-300/70",
                     )}
                     style={{ width: `${widthPercent}%` }}
                   />
@@ -108,7 +106,7 @@ export function ProgressBars({
               })}
               {(isCompleted || isCurrent) && (
                 <div
-                  className="absolute inset-0 bg-foreground/30 dark:bg-foreground/40"
+                  className="absolute inset-0 bg-foreground/30"
                   style={{
                     width: isCompleted ? "100%" : `${progressPercent}%`,
                   }}
@@ -133,10 +131,10 @@ export function ProgressBars({
                         : "100%",
                   }}
                 >
-                  <div className="h-full w-full bg-violet-300/70 dark:bg-violet-500/50" />
+                  <div className="h-full w-full bg-violet-300/70" />
                   {(isBreakActive || isBreakCompleted) && (
                     <div
-                      className="absolute inset-0 bg-foreground/30 dark:bg-foreground/40"
+                      className="absolute inset-0 bg-foreground/30"
                       style={{
                         width: isBreakCompleted ? "100%" : `${breakPercent}%`,
                       }}

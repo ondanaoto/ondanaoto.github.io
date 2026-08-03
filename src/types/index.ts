@@ -26,12 +26,27 @@ export interface ProfileData {
   socialLinks: SocialLink[];
 }
 
-export interface ProjectEntry {
+export interface ServiceEvidence {
+  text: string;
+  href?: string;
+}
+
+export interface VideoEntry {
+  id: string;
+  title?: string;
+}
+
+export interface ServiceLink {
+  label: string;
+  href: string;
+}
+
+export interface ServiceEntry {
   title: string;
   description: string;
-  techStack: string[];
-  links: { label: string; href: string }[];
-  site?: string;
+  evidence: ServiceEvidence;
+  videos?: VideoEntry[];
+  links?: ServiceLink[];
 }
 
 export type HiitPhase =
