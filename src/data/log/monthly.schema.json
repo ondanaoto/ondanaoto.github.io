@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "monthly.schema.json",
   "title": "MonthlyLog[]",
-  "description": "月次ログのエントリ配列。新しい月は配列末尾に追記する。トピックごとに独立したファイル（math4x/, math-physics/, life/）で管理する。",
+  "description": "月次ログのエントリ配列。新しい月は配列末尾に追記する。トピックごとに独立したファイル（output/, input/, life/）で管理する。",
   "type": "array",
   "items": { "$ref": "#/$defs/MonthlyLog" },
   "$defs": {

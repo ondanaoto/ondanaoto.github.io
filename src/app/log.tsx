@@ -9,17 +9,17 @@ import {
   type TopicSource,
 } from "@/components/mindmap/buildData";
 import { cn } from "@/lib/utils";
-import math4xWeekly from "@/data/log/math4x/weekly.json";
-import math4xMonthly from "@/data/log/math4x/monthly.json";
-import math4xQuarterly from "@/data/log/math4x/quarterly.json";
-import mathPhysicsWeekly from "@/data/log/math-physics/weekly.json";
-import mathPhysicsMonthly from "@/data/log/math-physics/monthly.json";
-import mathPhysicsQuarterly from "@/data/log/math-physics/quarterly.json";
+import outputWeekly from "@/data/log/output/weekly.json";
+import outputMonthly from "@/data/log/output/monthly.json";
+import outputQuarterly from "@/data/log/output/quarterly.json";
+import inputWeekly from "@/data/log/input/weekly.json";
+import inputMonthly from "@/data/log/input/monthly.json";
+import inputQuarterly from "@/data/log/input/quarterly.json";
 import lifeWeekly from "@/data/log/life/weekly.json";
 import lifeMonthly from "@/data/log/life/monthly.json";
 import lifeQuarterly from "@/data/log/life/quarterly.json";
 
-type TopicKey = "math4x" | "math-physics" | "life";
+type TopicKey = "output" | "input" | "life";
 
 interface Topic {
   key: TopicKey;
@@ -33,22 +33,23 @@ interface Topic {
 
 const TOPICS: Topic[] = [
   {
-    key: "math4x",
-    label: "Math4X",
-    description: "Math4Xの進捗を週次・月次・四半期で振り返る記録。",
+    key: "output",
+    label: "Output",
+    description:
+      "アウトプット(開発・発信)の進捗を週次・月次・四半期で振り返る記録。",
     accent: "hsl(173 58% 39%)",
-    weekly: math4xWeekly as WeeklyLog[],
-    monthly: math4xMonthly as MonthlyLog[],
-    quarterly: math4xQuarterly as QuarterlyLog[],
+    weekly: outputWeekly as WeeklyLog[],
+    monthly: outputMonthly as MonthlyLog[],
+    quarterly: outputQuarterly as QuarterlyLog[],
   },
   {
-    key: "math-physics",
-    label: "Math Physics",
-    description: "数理物理の学習を週次・月次・四半期で振り返る記録。",
+    key: "input",
+    label: "Input",
+    description: "インプット(学習)の進捗を週次・月次・四半期で振り返る記録。",
     accent: "hsl(280 65% 55%)",
-    weekly: mathPhysicsWeekly as WeeklyLog[],
-    monthly: mathPhysicsMonthly as MonthlyLog[],
-    quarterly: mathPhysicsQuarterly as QuarterlyLog[],
+    weekly: inputWeekly as WeeklyLog[],
+    monthly: inputMonthly as MonthlyLog[],
+    quarterly: inputQuarterly as QuarterlyLog[],
   },
   {
     key: "life",
@@ -70,7 +71,7 @@ const MINDMAP_SOURCES: TopicSource[] = TOPICS.map((t) => ({
   quarterly: t.quarterly,
 }));
 
-const DEFAULT_TOPIC: TopicKey = "math4x";
+const DEFAULT_TOPIC: TopicKey = "output";
 
 function isTopicKey(value: string | null): value is TopicKey {
   return TOPICS.some((t) => t.key === value);
@@ -130,7 +131,7 @@ export default function LogPage() {
               今週やるべきこと
             </h1>
             <p className="text-sm text-muted-foreground">
-              3トピック(Math4X / Math Physics /
+              3トピック(Output / Input /
               Life)ごとの四半期・月・週の目標を一望する。
             </p>
           </div>

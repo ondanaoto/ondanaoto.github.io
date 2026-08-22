@@ -119,8 +119,8 @@ describe("Disclosure", () => {
     );
   });
 
-  it("preserves the current query string (e.g. ?topic=math-physics) in the copied URL", () => {
-    window.history.replaceState(null, "", "/log/?topic=math-physics");
+  it("preserves the current query string (e.g. ?topic=input) in the copied URL", () => {
+    window.history.replaceState(null, "", "/log/?topic=input");
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
@@ -135,12 +135,12 @@ describe("Disclosure", () => {
     fireEvent.click(screen.getByRole("button", { name: /リンクをコピー/ }));
 
     expect(writeText).toHaveBeenCalledWith(
-      expect.stringMatching(/\?topic=math-physics#2026-Summer$/),
+      expect.stringMatching(/\?topic=input#2026-Summer$/),
     );
   });
 
   it("still preserves the query string after toggling the disclosure", () => {
-    window.history.replaceState(null, "", "/log/?topic=math-physics");
+    window.history.replaceState(null, "", "/log/?topic=input");
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
@@ -156,7 +156,7 @@ describe("Disclosure", () => {
     fireEvent.click(screen.getByRole("button", { name: /リンクをコピー/ }));
 
     expect(writeText).toHaveBeenCalledWith(
-      expect.stringMatching(/\?topic=math-physics#2026-Summer$/),
+      expect.stringMatching(/\?topic=input#2026-Summer$/),
     );
   });
 });

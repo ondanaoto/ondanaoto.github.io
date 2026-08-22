@@ -12,7 +12,7 @@ describe("LogPage share-link integration", () => {
     resetUrl();
   });
 
-  it("copy-link on a Math Physics quarter includes ?topic=math-physics", () => {
+  it("copy-link on an Input quarter includes ?topic=input", () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
@@ -25,7 +25,7 @@ describe("LogPage share-link integration", () => {
       </BrowserRouter>,
     );
 
-    fireEvent.click(screen.getByRole("tab", { name: "Math Physics" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Input" }));
 
     const copyButtons = screen.getAllByRole("button", {
       name: /リンクをコピー/,
@@ -34,21 +34,21 @@ describe("LogPage share-link integration", () => {
 
     expect(writeText).toHaveBeenCalled();
     const url = writeText.mock.calls[0][0] as string;
-    expect(url).toMatch(/\?topic=math-physics/);
+    expect(url).toMatch(/\?topic=input/);
     expect(url).toMatch(/#2026-Summer$/);
   });
 
-  it("clicking the Math Physics tab updates window.location.search", () => {
+  it("clicking the Input tab updates window.location.search", () => {
     render(
       <BrowserRouter>
         <LogPage />
       </BrowserRouter>,
     );
-    fireEvent.click(screen.getByRole("tab", { name: "Math Physics" }));
-    expect(window.location.search).toBe("?topic=math-physics");
+    fireEvent.click(screen.getByRole("tab", { name: "Input" }));
+    expect(window.location.search).toBe("?topic=input");
   });
 
-  it("copy-link on the default (math4x) topic does not include a topic query", () => {
+  it("copy-link on the default (output) topic does not include a topic query", () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,

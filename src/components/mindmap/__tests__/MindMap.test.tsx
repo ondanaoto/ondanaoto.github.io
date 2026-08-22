@@ -9,8 +9,8 @@ const sample: MindMapData = {
   quarter: "2026-Summer",
   topics: [
     {
-      key: "math4x",
-      label: "Math4X",
+      key: "output",
+      label: "Output",
       accent: "hsl(173 58% 39%)",
       levels: [
         {
@@ -66,7 +66,7 @@ describe("MindMap", () => {
     render(<MindMap data={sample} />);
     // Rendered in both chain and stacked layouts, so use getAllByText
     expect(screen.getAllByText("2026-07-24").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Math4X").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Output").length).toBeGreaterThan(0);
     expect(screen.getAllByText("四半期の目標A").length).toBeGreaterThan(0);
     expect(screen.getAllByText("月の目標A").length).toBeGreaterThan(0);
     expect(screen.getAllByText("週の目標A").length).toBeGreaterThan(0);

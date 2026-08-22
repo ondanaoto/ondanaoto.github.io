@@ -3,8 +3,8 @@ import { buildMindMapData, type TopicSource } from "../buildData";
 
 const source: TopicSource[] = [
   {
-    key: "math4x",
-    label: "Math4X",
+    key: "output",
+    label: "Output",
     accent: "#000",
     weekly: [
       { weekOf: "2026-07-24", goals: ["古い週"] },
@@ -34,14 +34,14 @@ describe("buildMindMapData", () => {
     expect(data.month).toBe("2026-07");
     expect(data.quarter).toBe("2026-Summer");
 
-    const math4x = data.topics.find((t) => t.key === "math4x")!;
-    const week = math4x.levels.find((l) => l.key === "week")!;
+    const output = data.topics.find((t) => t.key === "output")!;
+    const week = output.levels.find((l) => l.key === "week")!;
     expect(week.goals).toEqual(["文字列の目標", "オブジェクト目標"]);
 
-    const month = math4x.levels.find((l) => l.key === "month")!;
+    const month = output.levels.find((l) => l.key === "month")!;
     expect(month.goals).toEqual(["月目標A", "月目標B"]);
 
-    const quarter = math4x.levels.find((l) => l.key === "quarter")!;
+    const quarter = output.levels.find((l) => l.key === "quarter")!;
     expect(quarter.goals).toEqual(["四半期目標"]);
   });
 

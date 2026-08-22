@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "quarterly.schema.json",
   "title": "QuarterlyLog[]",
-  "description": "四半期ログのエントリ配列。新しい四半期は配列末尾に追記する。トピックごとに独立したファイル（math4x/, math-physics/, life/）で管理する。",
+  "description": "四半期ログのエントリ配列。新しい四半期は配列末尾に追記する。トピックごとに独立したファイル（output/, input/, life/）で管理する。",
   "type": "array",
   "items": { "$ref": "#/$defs/QuarterlyLog" },
   "$defs": {
