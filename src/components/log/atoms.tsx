@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronRight, Link2 } from "lucide-react";
-import type { Goal } from "@/types/log";
+import type { Goal, GoalRevision } from "@/types/log";
 import { cn } from "@/lib/utils";
 
 interface FieldBlockProps {
@@ -92,8 +92,49 @@ function normalizeGoal(g: Goal): {
   text: string;
   score?: number;
   note?: string;
+  history?: GoalRevision[];
 } {
   return typeof g === "string" ? { text: g } : g;
+}
+
+function GoalHistory({ history }: { history: GoalRevision[] }) {
+  const [open, setOpen] = useState(false);
+  if (history.length === 0) return null;
+  return (
+    <div className="mt-1">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer select-none"
+      >
+        <ChevronRight
+          className={cn(
+            "size-3 shrink-0 transition-transform",
+            open && "rotate-90",
+          )}
+        />
+        修正履歴 ({history.length})
+      </button>
+      {open && (
+        <ol className="mt-1 ml-1 pl-3 space-y-1.5 border-l border-border">
+          {history.map((h, i) => (
+            <li key={i} className="text-xs">
+              <div className="text-muted-foreground line-through decoration-muted-foreground/60 break-words">
+                {h.text}
+              </div>
+              {h.note && (
+                <div className="flex gap-1 mt-0.5 text-muted-foreground/80">
+                  <span className="select-none">↳</span>
+                  <span className="break-words min-w-0">{h.note}</span>
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
 }
 
 export function GoalList({ items }: { items: Goal[] }) {
@@ -102,7 +143,7 @@ export function GoalList({ items }: { items: Goal[] }) {
   return (
     <ul className="space-y-1.5">
       {items.map((g, i) => {
-        const { text, score, note } = normalizeGoal(g);
+        const { text, score, note, history } = normalizeGoal(g);
         return (
           <li key={i} className="flex gap-1.5">
             <span className="text-muted-foreground select-none">・</span>
@@ -114,6 +155,9 @@ export function GoalList({ items }: { items: Goal[] }) {
                   <span className="select-none">↳</span>
                   <span className="break-words min-w-0">{note}</span>
                 </div>
+              )}
+              {history && history.length > 0 && (
+                <GoalHistory history={history} />
               )}
             </div>
           </li>

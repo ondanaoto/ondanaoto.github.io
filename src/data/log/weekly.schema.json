@@ -52,7 +52,7 @@
           "properties": {
             "text": {
               "type": "string",
-              "description": "目標の本文。必須。"
+              "description": "目標の本文（現在版）。必須。"
             },
             "score": {
               "type": "number",
@@ -63,6 +63,25 @@
             "note": {
               "type": "string",
               "description": "スコアの補足コメント。任意。"
+            },
+            "history": {
+              "type": "array",
+              "description": "過去バージョンの目標本文（古い順）。目標を修正した際に旧値を配列末尾に追記する。現在版は goal.text 側に存在。任意。",
+              "items": {
+                "type": "object",
+                "required": ["text"],
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "description": "そのバージョンの目標本文。必須。"
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "そのバージョンに紐づく補足。任意。"
+                  }
+                }
+              }
             }
           }
         }
