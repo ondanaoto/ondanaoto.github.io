@@ -4,7 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal portfolio site for Naoto Onda. React 19 SPA built with Vite and TypeScript, deployed to AWS Amplify. Content is in Japanese.
+Personal portfolio site for Naoto Onda. React 19 SPA built with Vite and TypeScript. Content is in Japanese.
+
+**Hosting:** Deployed to GitHub Pages at `ondanaoto.github.io` via `.github/workflows/deploy.yml` (which pushes the built `dist/` to the `ondanaoto/ondanaoto.github.io` repo). `ondanaoto.com` is being retired — it is redirected to `ondanaoto.github.io` via Cloudflare Redirect Rules. `amplify.yml` is kept temporarily for reference and will be removed once Amplify is torn down.
+
+**SPA deep links on Pages:** `public/404.html` + the inline script in `index.html` implement the standard rafgraph/spa-github-pages fallback so direct URLs like `/hiit` and `/log` resolve correctly on GitHub Pages (which has no server-side rewrites). `pathSegmentsToKeep` is 0 because this is served from the root of a User Pages site.
 
 ## Commands
 
