@@ -40,7 +40,7 @@ export const publications: PublicationEntry[] = [
       },
       {
         label: "ITP2026",
-        href: "https://itp-conference-2026.github.io/index.html",
+        href: "https://doi.org/10.4230/LIPIcs.ITP.2026.8",
       },
       { label: "arXiv", href: "https://arxiv.org/abs/2503.19605" },
     ],
