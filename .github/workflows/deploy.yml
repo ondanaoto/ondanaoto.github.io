@@ -28,7 +28,7 @@ jobs:
         with:
           personal_token: ${{ secrets.DEPLOY_TOKEN }}
           external_repository: ondanaoto/ondanaoto.github.io
-          publish_branch: main
+          publish_branch: gh-pages
           publish_dir: ./dist
           user_name: ondanaoto
           user_email: n.onda.go20@gmail.com
