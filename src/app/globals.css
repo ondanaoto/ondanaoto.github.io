@@ -71,23 +71,6 @@
   }
 }
 
-@keyframes log-block-flash {
-  0%,
-  20% {
-    box-shadow:
-      0 0 0 3px hsl(var(--ring) / 0.7),
-      0 0 24px 4px hsl(var(--ring) / 0.25);
-  }
-  100% {
-    box-shadow:
-      0 0 0 0 transparent,
-      0 0 0 0 transparent;
-  }
-}
-.log-block-flash {
-  animation: log-block-flash 1.6s ease-out;
-}
-
 html {
   scroll-snap-type: y mandatory;
   scroll-padding-top: 3.5rem;

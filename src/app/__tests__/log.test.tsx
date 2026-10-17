@@ -1,73 +1,38 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 import { BrowserRouter } from "react-router";
 import LogPage from "../log";
+import weeklyData from "@/data/log/weekly.json";
+import type { WeeklyLog } from "@/types/log";
 
-function resetUrl() {
-  window.history.replaceState(null, "", "/log/");
-}
+const weeks = [...(weeklyData as WeeklyLog[])].sort((a, b) =>
+  b.weekOf.localeCompare(a.weekOf),
+);
 
-describe("LogPage share-link integration", () => {
-  beforeEach(() => {
-    resetUrl();
-  });
-
-  it("copy-link on an Input quarter includes ?topic=input", () => {
-    const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: { writeText },
-    });
-
+describe("LogPage", () => {
+  it("renders the latest week's goals under the 今週の目標 heading", () => {
     render(
       <BrowserRouter>
         <LogPage />
       </BrowserRouter>,
     );
-
-    fireEvent.click(screen.getByRole("tab", { name: "Input" }));
-
-    const copyButtons = screen.getAllByRole("button", {
-      name: /リンクをコピー/,
-    });
-    fireEvent.click(copyButtons[0]);
-
-    expect(writeText).toHaveBeenCalled();
-    const url = writeText.mock.calls[0][0] as string;
-    expect(url).toMatch(/\?topic=input/);
-    expect(url).toMatch(/#2026-Summer$/);
+    expect(
+      screen.getByRole("heading", { name: "今週の目標" }),
+    ).toBeInTheDocument();
+    const latest = weeks[0];
+    expect(screen.getAllByText(latest.weekOf).length).toBeGreaterThan(0);
   });
 
-  it("clicking the Input tab updates window.location.search", () => {
+  it("renders a past-week list containing older entries", () => {
     render(
       <BrowserRouter>
         <LogPage />
       </BrowserRouter>,
     );
-    fireEvent.click(screen.getByRole("tab", { name: "Input" }));
-    expect(window.location.search).toBe("?topic=input");
-  });
-
-  it("copy-link on the default (output) topic does not include a topic query", () => {
-    const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: { writeText },
-    });
-
-    render(
-      <BrowserRouter>
-        <LogPage />
-      </BrowserRouter>,
-    );
-
-    const copyButtons = screen.getAllByRole("button", {
-      name: /リンクをコピー/,
-    });
-    fireEvent.click(copyButtons[0]);
-
-    expect(writeText).toHaveBeenCalled();
-    const url = writeText.mock.calls[0][0] as string;
-    expect(url).not.toMatch(/topic=/);
+    expect(
+      screen.getByRole("heading", { name: "過去の週次ログ" }),
+    ).toBeInTheDocument();
+    const older = weeks[weeks.length - 1];
+    expect(screen.getByText(older.weekOf)).toBeInTheDocument();
   });
 });

@@ -53,18 +53,6 @@ export function ReviewBlock({
   );
 }
 
-export function hasAnyReview(entry: {
-  wins?: string[];
-  reflection?: string[];
-  improvement?: string[];
-}): boolean {
-  return (
-    (entry.wins?.length ?? 0) > 0 ||
-    (entry.reflection?.length ?? 0) > 0 ||
-    (entry.improvement?.length ?? 0) > 0
-  );
-}
-
 function ScoreBar({ score }: { score: number }) {
   const pct = Math.max(0, Math.min(100, score));
   return (

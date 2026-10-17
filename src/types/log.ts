@@ -19,19 +19,3 @@ export interface WeeklyLog {
   improvement?: string[];
   goals: Goal[];
 }
-
-export interface MonthlyLog {
-  month: string;
-  wins?: string[];
-  reflection?: string[];
-  improvement?: string[];
-  goals: Goal[];
-}
-
-export interface QuarterlyLog {
-  quarter: string;
-  wins?: string[];
-  reflection?: string[];
-  improvement?: string[];
-  goals: Goal[];
-}
