@@ -1,11 +1,9 @@
 import Hero from "@/components/sections/Hero";
-import Services from "@/components/sections/Services";
 import History from "@/components/sections/History";
 import Publication from "@/components/sections/Publication";
 
 const sections = [
   { key: "hero", Component: Hero },
-  { key: "services", Component: Services },
   { key: "history", Component: History },
   { key: "publications", Component: Publication },
 ];
