@@ -32,6 +32,6 @@ export const history: HistoryEntry[] = [
     date: "2024.08~",
     title: "オムロンサイニックエックス株式会社",
     description:
-      "自動定理証明システムの研究開発をDeveloper兼Project Managerとして推進。Lean4とPythonでAIが数学を自律的に学ぶ仕組みを構築。",
+      "自動定理証明システムの研究開発をDeveloper兼Project Managerとして推進。Lean4とPythonでAIが数学を自律的に学ぶ仕組みを構築。現在はForward Deployed Engineerとして、生命科学の研究者が持つ暗黙知を抽出するためのシステムを開発。",
   },
 ];
