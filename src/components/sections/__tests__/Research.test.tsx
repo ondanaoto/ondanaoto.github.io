@@ -1,11 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import Publication from "../Publication";
+import Research from "../Research";
 
-describe("Publication", () => {
-  it("renders the publication heading and venue links", () => {
-    render(<Publication />);
-    expect(screen.getByText("Publications")).toBeInTheDocument();
+describe("Research", () => {
+  it("renders the section label and venue links", () => {
+    render(<Research />);
+    expect(screen.getByText("Research")).toBeInTheDocument();
     expect(screen.getByText("SLACS2024")).toBeInTheDocument();
     expect(screen.getByText("AITP2024")).toBeInTheDocument();
   });

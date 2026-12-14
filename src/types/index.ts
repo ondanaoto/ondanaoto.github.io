@@ -1,29 +1,3 @@
-export interface HistoryEntry {
-  date: string;
-  title: string;
-  description: string;
-}
-
-export interface PublicationVenue {
-  label: string;
-  href: string;
-}
-
-export interface PublicationEntry {
-  title: string;
-  venues: PublicationVenue[];
-}
-
-export interface SocialLink {
-  label: string;
-  href: string;
-}
-
-export interface ProfileData {
-  name: string;
-  socialLinks: SocialLink[];
-}
-
 export type HiitPhase =
   | "initialDelay"
   | "work"

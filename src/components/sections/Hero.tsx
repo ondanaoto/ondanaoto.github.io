@@ -1,39 +1,20 @@
-import { ExternalLink } from "lucide-react";
-import {
-  SiYoutube,
-  SiX,
-  SiNote,
-  SiGithub,
-} from "@icons-pack/react-simple-icons";
-import { profile } from "@/data/profile";
+import identity from "@/content/identity.json";
+import type { Identity } from "@/types/content";
 
-const iconMap: Record<string, React.ReactNode> = {
-  YouTube: <SiYoutube className="size-4" />,
-  X: <SiX className="size-4" />,
-  Note: <SiNote className="size-4" />,
-  GitHub: <SiGithub className="size-4" />,
-};
+const id = identity as Identity;
 
 export default function Hero() {
   return (
-    <section className="min-h-screen snap-start flex flex-col justify-center py-20">
-      <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">
-        {profile.name}
+    <section className="pt-24 pb-16 md:pt-32 md:pb-20">
+      <h1 className="text-[2rem] md:text-[2.75rem] font-medium leading-[1.1] tracking-[-0.015em]">
+        Forward Deployed Engineer.
       </h1>
-      <div className="flex items-center gap-4 mt-8">
-        {profile.socialLinks.map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            {iconMap[link.label] ?? <ExternalLink className="size-3.5" />}
-            {link.label}
-          </a>
-        ))}
-      </div>
+      <p className="mt-8 text-[1.0625rem] md:text-[1.1875rem] leading-[1.75] max-w-[36rem]">
+        {id.summary}
+      </p>
+      <p className="mt-16 text-[0.9375rem] italic text-mute">
+        {id.name} / {id.nameEn}
+      </p>
     </section>
   );
 }

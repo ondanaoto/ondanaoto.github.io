@@ -1,27 +1,19 @@
 import Hero from "@/components/sections/Hero";
-import History from "@/components/sections/History";
-import Publication from "@/components/sections/Publication";
-
-const sections = [
-  { key: "hero", Component: Hero },
-  { key: "history", Component: History },
-  { key: "publications", Component: Publication },
-];
+import Now from "@/components/sections/Now";
+import Trajectory from "@/components/sections/Trajectory";
+import Research from "@/components/sections/Research";
+import Skills from "@/components/sections/Skills";
+import Footer from "@/components/sections/Footer";
 
 export default function Page() {
   return (
-    <div className="min-h-screen bg-background">
-      <main className="container mx-auto max-w-3xl px-4">
-        {sections.map(({ key, Component }, i) => (
-          <div
-            key={key}
-            className="opacity-0 animate-fade-in"
-            style={{ animationDelay: `${i * 80}ms` }}
-          >
-            <Component />
-          </div>
-        ))}
-      </main>
-    </div>
+    <main className="mx-auto max-w-[48rem] px-6 pb-32 md:px-10">
+      <Hero />
+      <Now />
+      <Trajectory />
+      <Research />
+      <Skills />
+      <Footer />
+    </main>
   );
 }

@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router";
-import { Header } from "@/components/sections/Header";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -14,7 +13,6 @@ export function Layout() {
   return (
     <div className="antialiased">
       <ScrollToTop />
-      <Header />
       <Outlet />
     </div>
   );
