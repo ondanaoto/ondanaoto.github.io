@@ -8,7 +8,7 @@ const rest = links.filter((s) => !s.primary);
 
 export default function Footer() {
   return (
-    <Section title="Correspondence">
+    <Section id="contact" title="連絡先">
       <p className="text-[1.0625rem] leading-[1.8]">
         お仕事の依頼歓迎です！
         {primary && (
@@ -18,7 +18,7 @@ export default function Footer() {
         )}
         までご連絡ください。
       </p>
-      <p className="mt-6 text-[0.9375rem] italic text-mute">
+      <p className="mt-6 text-[0.9375rem] text-mute">
         Elsewhere on{" "}
         {rest.map((link, i) => (
           <span key={link.label}>
