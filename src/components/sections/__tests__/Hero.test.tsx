@@ -1,0 +1,27 @@
+import { render, screen } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import Hero from "../Hero";
+
+describe("Hero", () => {
+  it("renders the name and five section buttons with their targets", () => {
+    render(<Hero />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "恩田 直登",
+    );
+    const expected: [string, string][] = [
+      ["現職", "#now"],
+      ["経歴", "#trajectory"],
+      ["研究実績", "#research"],
+      ["スキル", "#skills"],
+      ["連絡先", "#contact"],
+    ];
+    for (const [label, href] of expected) {
+      expect(screen.getByRole("link", { name: label })).toHaveAttribute(
+        "href",
+        href,
+      );
+    }
+    expect(screen.getAllByRole("link")).toHaveLength(5);
+    expect(screen.queryByRole("link", { name: "Log" })).not.toBeInTheDocument();
+  });
+});

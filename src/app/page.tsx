@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Hero from "@/components/sections/Hero";
 import Now from "@/components/sections/Now";
 import Trajectory from "@/components/sections/Trajectory";
@@ -6,14 +7,23 @@ import Skills from "@/components/sections/Skills";
 import Footer from "@/components/sections/Footer";
 
 export default function Page() {
+  // Content is rendered client-side, so the browser's native jump to a
+  // `/#section` deep link fires before the target exists. Re-apply it once.
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (hash) document.getElementById(hash)?.scrollIntoView();
+  }, []);
+
   return (
-    <main className="mx-auto max-w-[48rem] px-6 pb-32 md:px-10">
-      <Hero />
-      <Now />
-      <Trajectory />
-      <Research />
-      <Skills />
-      <Footer />
-    </main>
+    <div className="retro">
+      <main className="mx-auto max-w-[56rem] px-5 pb-24 md:px-10">
+        <Hero />
+        <Now />
+        <Trajectory />
+        <Research />
+        <Skills />
+        <Footer />
+      </main>
+    </div>
   );
 }

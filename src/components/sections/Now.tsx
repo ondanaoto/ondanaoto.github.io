@@ -6,7 +6,7 @@ const now = current as CurrentRole;
 
 export default function Now() {
   return (
-    <Section title="Now">
+    <Section id="now" title="現職">
       <p className="text-[1.0625rem] leading-[1.8]">
         {now.organization}で{now.role}として、{now.focus}
         に取り組んでいます。

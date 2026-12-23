@@ -1,17 +1,21 @@
 import type { ReactNode } from "react";
+import RetroWindow from "@/components/retro/RetroWindow";
 
 interface SectionProps {
+  id: string;
   title: string;
   children: ReactNode;
 }
 
-export default function Section({ title, children }: SectionProps) {
+export default function Section({ id, title, children }: SectionProps) {
   return (
-    <section className="py-14 md:py-20">
-      <h2 className="mb-6 text-[1.5rem] md:text-[1.75rem] font-medium leading-tight tracking-[-0.005em]">
-        {title}
-      </h2>
-      <div className="max-w-[36rem]">{children}</div>
+    <section id={id} className="scroll-mt-8 py-6 md:py-8">
+      <RetroWindow>
+        <h2 className="mb-6 text-[1.5rem] md:text-[1.875rem] font-black leading-tight">
+          {title}
+        </h2>
+        <div className="max-w-[38rem]">{children}</div>
+      </RetroWindow>
     </section>
   );
 }
