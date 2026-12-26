@@ -5,12 +5,19 @@ export interface Identity {
   summary: string;
 }
 
+export type CurrentRolePoint = string | { text: string; items: string[] };
+
+export interface CurrentRoleSection {
+  title: string;
+  body: string[];
+  points?: { label: string; items: CurrentRolePoint[] };
+}
+
 export interface CurrentRole {
   role: string;
   organization: string;
   since: string;
-  focus: string;
-  detail: string;
+  sections: CurrentRoleSection[];
 }
 
 export interface ExperienceEntry {
@@ -31,13 +38,17 @@ export interface PublicationEntry {
 
 export interface Skills {
   languages: string[];
-  frameworks: string[];
   infra: string[];
-  domains: string[];
 }
 
 export interface SocialLink {
   label: string;
   href: string;
   primary?: boolean;
+}
+
+export interface About {
+  profile: { label: string; value: string }[];
+  values: { title: string; items: string[] }[];
+  interests: string[];
 }

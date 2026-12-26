@@ -6,11 +6,11 @@ import RetroButton from "@/components/retro/RetroButton";
 const id = identity as Identity;
 
 const nav: { label: string; href: string }[] = [
+  { label: "私について", href: "#about" },
   { label: "現職", href: "#now" },
   { label: "経歴", href: "#trajectory" },
   { label: "研究実績", href: "#research" },
   { label: "スキル", href: "#skills" },
-  { label: "連絡先", href: "#contact" },
 ];
 
 export default function Hero() {
