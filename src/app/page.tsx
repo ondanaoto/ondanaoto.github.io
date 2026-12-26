@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import Hero from "@/components/sections/Hero";
+import About from "@/components/sections/About";
 import Now from "@/components/sections/Now";
 import Trajectory from "@/components/sections/Trajectory";
 import Research from "@/components/sections/Research";
@@ -16,14 +17,17 @@ export default function Page() {
 
   return (
     <div className="retro">
-      <main className="mx-auto max-w-[56rem] px-5 pb-24 md:px-10">
+      <main className="mx-auto max-w-[56rem] px-5 md:px-10">
         <Hero />
+        <About />
         <Now />
         <Trajectory />
         <Research />
         <Skills />
-        <Footer />
       </main>
+      <div className="mx-auto max-w-[56rem] px-5 pb-16 md:px-10">
+        <Footer />
+      </div>
     </div>
   );
 }

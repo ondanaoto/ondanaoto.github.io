@@ -1,14 +1,4 @@
 {
   "languages": ["Lean4", "Python", "TypeScript", "Go", "Java", "Kotlin"],
-  "frameworks": [
-    "React",
-    "ent.go",
-    "FastAPI",
-    "Connect",
-    "gRPC",
-    "REST",
-    "Atlas"
-  ],
-  "infra": ["PostgreSQL", "Docker", "Terraform", "AWS", "Cloudflare", "GCP"],
-  "domains": ["自動定理証明", "数学の形式化"]
+  "infra": ["PostgreSQL", "Docker", "Terraform", "AWS", "Cloudflare", "GCP"]
 }

@@ -5,10 +5,8 @@ import Section from "./Section";
 const s = skills as SkillsType;
 
 const rows: { label: string; items: string[] }[] = [
-  { label: "Languages", items: s.languages },
-  { label: "Frameworks", items: s.frameworks },
-  { label: "Infrastructure", items: s.infra },
-  { label: "Areas", items: s.domains },
+  { label: "言語", items: s.languages },
+  { label: "インフラ", items: s.infra },
 ];
 
 export default function Skills() {
