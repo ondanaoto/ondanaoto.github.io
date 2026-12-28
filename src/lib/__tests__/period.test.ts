@@ -42,9 +42,9 @@ describe("timeAtPosition", () => {
   ];
   const anchors = anchorTimes(periods);
 
-  it("starts at the present and ends at the oldest start", () => {
-    expect(formatYearMonth(timeAtPosition(anchors, 0))).toBe("2026.12");
-    expect(formatYearMonth(timeAtPosition(anchors, 2))).toBe("2019.04");
+  it("sits at the middle of each period at whole positions", () => {
+    expect(formatYearMonth(timeAtPosition(anchors, 0))).toBe("2025.10");
+    expect(formatYearMonth(timeAtPosition(anchors, 2))).toBe("2020.10");
   });
 
   it("goes back in time as the position grows", () => {

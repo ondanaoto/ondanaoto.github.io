@@ -30,12 +30,7 @@ export function formatYearMonth(t: number): string {
 }
 
 export function anchorTimes(periods: Period[]): number[] {
-  const last = periods.length - 1;
-  return periods.map((p, i) => {
-    if (i === 0) return p.end - 1e-6;
-    if (i === last) return p.start;
-    return (p.start + p.end) / 2;
-  });
+  return periods.map((p) => (p.start + p.end) / 2);
 }
 
 export function timeAtPosition(anchors: number[], position: number): number {

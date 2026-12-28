@@ -6,6 +6,8 @@ import {
   type Period,
 } from "@/lib/period";
 
+const EDGE_PCT = 0.5;
+
 interface TimelineBarProps {
   labels: string[];
   periods: Period[];
@@ -49,6 +51,7 @@ export default function TimelineBar({
             style={{
               left: `${x(p.end)}%`,
               width: `${((p.end - p.start) / span) * 100}%`,
+              borderLeftWidth: x(p.end) < EDGE_PCT ? 0 : undefined,
             }}
             onClick={() => onSelect(i)}
           />

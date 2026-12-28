@@ -75,6 +75,9 @@ describe("Trajectory", () => {
       "オムロンサイニックエックス株式会社 2024.08~",
     );
     expect(segments[0]).toHaveAttribute("aria-current", "true");
+    expect(segments[0]).toHaveStyle({ borderLeftWidth: "0px" });
+    expect(segments[1].style.borderLeftWidth).toBe("");
+    expect(timeline.querySelector(".timeline-cursor")).not.toBeNull();
     segments
       .slice(1)
       .forEach((s) => expect(s).not.toHaveAttribute("aria-current"));
