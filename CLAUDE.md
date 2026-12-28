@@ -31,17 +31,20 @@ CI runs: type check → format check → lint → build → test. The lefthook p
 
 **Path alias:** `@` maps to `./src` (configured in both tsconfig.json and vite.config.ts).
 
+**Routes:** `/` (home, `src/app/page.tsx`), `/hiit` (HIIT timer, `src/app/hiit.tsx`), `/log` (weekly goals, `src/app/log.tsx`).
+
 **Key directories:**
-- `src/app/` — Root layout and main page. `page.tsx` composes all sections.
-- `src/components/sections/` — Page sections: Header, Hero, Projects, History, Publication
-- `src/components/ui/` — Reusable UI primitives following shadcn/ui patterns (CVA variants, Radix UI)
-- `src/data/` — Static content data (profile, projects, history, publications)
+- `src/app/` — Root layout, the route pages and `globals.css`
+- `src/components/sections/` — Home page sections (Hero, About, Now, Trajectory, Projects, Research, Skills, Footer) built on `Section`
+- `src/components/retro/` — Shared retro primitives (`RetroWindow`, `RetroButton`)
+- `src/components/hiit/`, `src/components/log/` — Components for the `/hiit` and `/log` pages
+- `src/content/` — Home page copy as JSON (identity, about, experience, projects, …)
+- `src/data/` — HIIT presets and the `/log` weekly goal data
 - `src/types/` — Shared TypeScript interfaces
 
 **Patterns:**
-- Data-driven: static content lives in `src/data/` files, section components render it
-- Theming via custom `ThemeProvider` context (light/dark/system), stored in localStorage, using CSS variables with `.dark` class toggle
-- UI components use `class-variance-authority` for variants and `cn()` utility (`src/lib/utils.ts`) for class merging
-- shadcn/ui config in `components.json` (New York style, neutral base color, lucide icons)
+- Data-driven: home page copy lives in `src/content/*.json`, section components render it
+- Retro theme: a page opts in by wrapping its content in `.retro` (yellow background, off-white windows with black borders and offset shadows). Its CSS variables and classes (`retro-*`, `project-*`, `hiit-*`) live in `src/app/globals.css`. `/` and `/hiit` use it; `/log` still uses the older paper/ink tokens defined at the top of `globals.css`
+- `cn()` (`src/lib/utils.ts`) merges Tailwind classes; icons come from `lucide-react`
 
-**Testing:** Vitest + React Testing Library with jsdom environment. Tests live in `src/components/sections/__tests__/`.
+**Testing:** Vitest + React Testing Library with jsdom environment. Tests live in `__tests__/` folders next to the code (`src/app/`, `src/components/sections/`, `src/components/log/`).
