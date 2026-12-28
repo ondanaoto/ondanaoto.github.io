@@ -156,6 +156,13 @@ body {
     transform 120ms ease,
     box-shadow 120ms ease;
 }
+@media (max-width: 47.99rem) {
+  .retro .retro-button {
+    padding-inline: 0.5rem;
+    font-size: min(1rem, 4.2vw);
+    white-space: nowrap;
+  }
+}
 .retro .retro-button:hover,
 .retro .retro-button:focus-visible {
   background: var(--retro-panel);

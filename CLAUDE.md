@@ -35,10 +35,10 @@ CI runs: type check → format check → lint → build → test. The lefthook p
 
 **Key directories:**
 - `src/app/` — Root layout, the route pages and `globals.css`
-- `src/components/sections/` — Home page sections (Hero, About, Trajectory, Projects, Research, Skills, Footer) built on `Section`. Trajectory and Projects are snapping card carousels with a detail dialog; the current job's details (`src/content/current.json`) live in its Trajectory dialog. Above the Trajectory cards, `TimelineBar` draws the periods on a time axis (newest on the left) and follows the card scroll (`src/lib/period.ts` maps scroll position to a date)
+- `src/components/sections/` — Home page sections (Hero, Profile, Values, Trajectory, Projects, Research, Skills, Footer) built on `Section`. Trajectory and Projects are snapping card carousels with a detail dialog; an entry in `experience.json` can list `roles` (title, period, summary, values, related publication venues), which its dialog shows instead of the plain note. Above the Trajectory cards, `TimelineBar` draws the periods on a time axis (newest on the left) and follows the card scroll (`src/lib/period.ts` maps scroll position to a date)
 - `src/components/retro/` — Shared retro primitives (`RetroWindow`, `RetroButton`, `RetroDialog`, `useCarousel`)
 - `src/components/hiit/`, `src/components/log/` — Components for the `/hiit` and `/log` pages
-- `src/content/` — Home page copy as JSON (identity, about, experience, projects, …)
+- `src/content/` — Home page copy as JSON (identity, about = profile + values, experience, projects, …)
 - `src/data/` — HIIT presets and the `/log` weekly goal data
 - `src/types/` — Shared TypeScript interfaces
 

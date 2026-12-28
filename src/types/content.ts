@@ -17,9 +17,12 @@ export interface ValueGroup {
   items: Point[];
 }
 
-export interface CurrentRole {
-  profile: ProfileItem[];
-  values: ValueGroup[];
+export interface ExperienceRole {
+  title: string;
+  period: string;
+  summary: string;
+  values?: ValueGroup[];
+  publications?: string[];
 }
 
 export interface ExperienceEntry {
@@ -27,6 +30,7 @@ export interface ExperienceEntry {
   org: string;
   note: string;
   current?: boolean;
+  roles?: ExperienceRole[];
 }
 
 export interface PublicationVenue {
@@ -52,8 +56,8 @@ export interface SocialLink {
 
 export interface About {
   profile: ProfileItem[];
-  values: ValueGroup[];
   interests: string[];
+  values: ValueGroup[];
 }
 
 export interface Project {

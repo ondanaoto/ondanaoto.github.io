@@ -9,7 +9,8 @@ describe("Hero", () => {
       "恩田 直登",
     );
     const expected: [string, string][] = [
-      ["私について", "#about"],
+      ["プロフィール", "#profile"],
+      ["大切にしたいこと", "#values"],
       ["経歴", "#trajectory"],
       ["個人開発", "#projects"],
       ["研究実績", "#research"],
@@ -21,7 +22,7 @@ describe("Hero", () => {
         href,
       );
     }
-    expect(screen.getAllByRole("link")).toHaveLength(5);
+    expect(screen.getAllByRole("link")).toHaveLength(6);
     expect(screen.queryByRole("link", { name: "Log" })).not.toBeInTheDocument();
   });
 });

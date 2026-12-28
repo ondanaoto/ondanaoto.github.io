@@ -18,7 +18,7 @@ describe("Trajectory", () => {
     expect(within(list).getAllByText("現職")).toHaveLength(1);
   });
 
-  it("shows the current role in the detail dialog of the current job", () => {
+  it("splits the current job's dialog into its roles, newest first", () => {
     render(<Trajectory />);
     fireEvent.click(
       screen.getByRole("button", {
@@ -29,26 +29,40 @@ describe("Trajectory", () => {
       name: "オムロンサイニックエックス株式会社",
     });
     expect(dialog).toHaveAttribute("open");
-    const labels = within(dialog)
-      .getAllByRole("term")
-      .map((t) => t.textContent);
-    expect(labels).toEqual(["役職", "概要"]);
-    const headings = within(dialog)
-      .getAllByRole("heading", { level: 3 })
-      .map((h) => h.textContent);
-    expect(headings).toEqual([
+    const roles = within(dialog).getAllByRole("heading", { level: 3 });
+    expect(roles.map((h) => h.textContent)).toEqual(["FDE", "SWE・PM"]);
+    expect(within(dialog).getByText("2026.04~")).toBeInTheDocument();
+    expect(within(dialog).getByText("2024.08~2026.03")).toBeInTheDocument();
+
+    const fde = roles[0].closest("section")!;
+    expect(
+      within(fde)
+        .getAllByRole("heading", { level: 4 })
+        .map((h) => h.textContent),
+    ).toEqual([
       "開発で大切にしていること",
       "ユーザーインタビューで大切にしていること",
     ]);
     expect(
-      within(dialog).getByText("ルールベースでの品質チェック"),
+      within(fde).getByText("ルールベースでの品質チェック"),
     ).toHaveTextContent("ORMによる自動コード生成");
+
+    const swe = roles[1].closest("section")!;
+    expect(within(swe).getByText("関連する研究実績")).toBeInTheDocument();
+    expect(within(swe).getByRole("link", { name: "NLP2025" })).toHaveAttribute(
+      "href",
+      expect.stringContaining("llm-jp.github.io"),
+    );
+    expect(
+      within(swe).queryByRole("link", { name: "AITP2024" }),
+    ).not.toBeInTheDocument();
+    expect(within(swe).getAllByRole("link")).toHaveLength(3);
 
     fireEvent.click(within(dialog).getByRole("button", { name: "閉じる" }));
     expect(dialog).not.toHaveAttribute("open");
   });
 
-  it("does not show the current role for past entries", () => {
+  it("shows the plain description for entries without roles", () => {
     render(<Trajectory />);
     fireEvent.click(
       screen.getByRole("button", { name: "インタープリズム株式会社" }),
@@ -56,7 +70,9 @@ describe("Trajectory", () => {
     const dialog = screen.getByRole("dialog", {
       name: "インタープリズム株式会社",
     });
-    expect(within(dialog).queryByRole("term")).not.toBeInTheDocument();
+    expect(
+      within(dialog).queryByRole("heading", { level: 3 }),
+    ).not.toBeInTheDocument();
     expect(within(dialog).getByText(/Java/)).toBeInTheDocument();
   });
 

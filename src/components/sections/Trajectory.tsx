@@ -1,7 +1,11 @@
 import { useMemo, useState } from "react";
 import experience from "@/content/experience.json";
-import current from "@/content/current.json";
-import type { CurrentRole, ExperienceEntry } from "@/types/content";
+import publications from "@/content/publications.json";
+import type {
+  ExperienceEntry,
+  ExperienceRole,
+  PublicationEntry,
+} from "@/types/content";
 import RetroDialog from "@/components/retro/RetroDialog";
 import {
   carouselCardClass,
@@ -12,10 +16,54 @@ import { parsePeriod } from "@/lib/period";
 import { prefersReducedMotion } from "@/lib/motion";
 import Section from "./Section";
 import TimelineBar from "./TimelineBar";
-import { ProfileList, ValueGroupList } from "./ProfileParts";
+import { ValueGroupList } from "./ProfileParts";
 
 const entries = experience as ExperienceEntry[];
-const now = current as CurrentRole;
+const papers = publications as PublicationEntry[];
+
+function RelatedPapers({ venues }: { venues: string[] }) {
+  const items = venues.flatMap((label) => {
+    const paper = papers.find((p) => p.venues.some((v) => v.label === label));
+    const venue = paper?.venues.find((v) => v.label === label);
+    return paper && venue ? [{ paper, venue }] : [];
+  });
+  if (items.length === 0) return null;
+  return (
+    <section>
+      <h4 className="mb-2 text-[1rem] font-bold leading-snug">
+        関連する研究実績
+      </h4>
+      <ul className="list-disc space-y-1.5 pl-5 text-[0.9375rem] leading-[1.7]">
+        {items.map(({ paper, venue }) => (
+          <li key={venue.label}>
+            {paper.title}.{" "}
+            <a href={venue.href} target="_blank" rel="noopener noreferrer">
+              {venue.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function RoleBlock({ role }: { role: ExperienceRole }) {
+  return (
+    <section className="border-t-2 border-[var(--retro-ink)] pt-6">
+      <p className="font-mono text-[0.875rem] text-mute">{role.period}</p>
+      <h3 className="mt-0.5 text-[1.3125rem] font-black leading-snug">
+        {role.title}
+      </h3>
+      <p className="mt-2 leading-[1.8]">{role.summary}</p>
+      {(role.values || role.publications) && (
+        <div className="mt-6 space-y-6">
+          {role.values && <ValueGroupList groups={role.values} level={4} />}
+          {role.publications && <RelatedPapers venues={role.publications} />}
+        </div>
+      )}
+    </section>
+  );
+}
 
 function ExperienceDetail({ entry }: { entry: ExperienceEntry }) {
   return (
@@ -31,14 +79,11 @@ function ExperienceDetail({ entry }: { entry: ExperienceEntry }) {
         >
           {entry.org}
         </h2>
-        <p className="mt-3 leading-[1.8]">{entry.note}</p>
+        {!entry.roles && <p className="mt-3 leading-[1.8]">{entry.note}</p>}
       </div>
-      {entry.current && (
-        <>
-          <ProfileList items={now.profile} />
-          <ValueGroupList groups={now.values} />
-        </>
-      )}
+      {entry.roles?.map((role) => (
+        <RoleBlock key={role.title} role={role} />
+      ))}
     </div>
   );
 }
