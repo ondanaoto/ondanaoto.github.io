@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Math4X",
+    "url": "https://math4x.com/",
+    "image": "/projects/math4x.webp",
+    "imageAlt": "Math4X のコース一覧と記事一覧の画面",
+    "summary": "数学のコースと記事を公開している学習サイト。",
+    "purpose": "TODO: 目的",
+    "craft": ["TODO: こだわり"],
+    "lessons": ["TODO: 学び"]
+  },
+  {
+    "name": "parapara",
+    "url": "https://parapara-six.vercel.app",
+    "image": "/projects/parapara.webp",
+    "imageAlt": "parapara のカレンダー画面。撮影した日に手の写真が並ぶ",
+    "summary": "毎日撮った手の写真をカレンダーに並べて記録するアプリ。",
+    "purpose": "TODO: 目的",
+    "craft": ["TODO: こだわり"],
+    "lessons": ["TODO: 学び"]
+  }
+]

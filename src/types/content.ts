@@ -54,3 +54,14 @@ export interface About {
   values: ValueGroup[];
   interests: string[];
 }
+
+export interface Project {
+  name: string;
+  url: string;
+  image: string;
+  imageAlt: string;
+  summary: string;
+  purpose: string;
+  craft: string[];
+  lessons: string[];
+}

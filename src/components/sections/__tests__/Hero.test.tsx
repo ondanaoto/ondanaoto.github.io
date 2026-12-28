@@ -12,6 +12,7 @@ describe("Hero", () => {
       ["私について", "#about"],
       ["現職", "#now"],
       ["経歴", "#trajectory"],
+      ["個人開発", "#projects"],
       ["研究実績", "#research"],
       ["スキル", "#skills"],
     ];
@@ -21,7 +22,7 @@ describe("Hero", () => {
         href,
       );
     }
-    expect(screen.getAllByRole("link")).toHaveLength(5);
+    expect(screen.getAllByRole("link")).toHaveLength(6);
     expect(screen.queryByRole("link", { name: "Log" })).not.toBeInTheDocument();
   });
 });

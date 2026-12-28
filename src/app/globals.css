@@ -107,7 +107,7 @@ body {
   }
 }
 
-/* ---- Home retro theme (docs/home/theme.md) ---- */
+/* ---- Home retro theme ---- */
 .retro {
   --retro-bg: #f4bc45;
   --retro-ink: #1a1a1a;
@@ -204,6 +204,154 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .retro .retro-button {
+    transition: none;
+  }
+}
+
+/* Projects */
+.retro .project-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--retro-panel);
+  border: 2px solid var(--retro-ink);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--retro-ink);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+.retro .project-card:hover,
+.retro .project-card:has(.project-card-trigger:focus-visible) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--retro-ink);
+}
+/* Keyboard focus only: focus returning from the dialog after a mouse
+   close must not leave a ring on the card. */
+.retro .project-card:has(.project-card-trigger:focus-visible) {
+  outline: 3px solid var(--retro-ink);
+  outline-offset: 3px;
+}
+.retro .project-card-trigger {
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.retro .project-card-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.retro .project-card-trigger:focus-visible {
+  outline: none;
+}
+
+.retro .project-dialog {
+  width: min(44rem, calc(100% - 2rem));
+  max-height: calc(100svh - 3rem);
+  margin: auto;
+  padding: 0;
+  /* The dialog itself never scrolls; only .project-dialog-body does, so the
+     title bar stays put even during overscroll bounce. */
+  overflow: hidden;
+  background: var(--retro-panel);
+  color: var(--retro-ink);
+  border: 2px solid var(--retro-ink);
+  border-radius: 6px;
+  box-shadow: var(--retro-shadow) var(--retro-shadow) 0 var(--retro-ink);
+}
+.retro .project-dialog::backdrop {
+  background: rgb(26 26 26 / 0.55);
+}
+/* Only while open: an unconditional display would override the UA's
+   display: none for a closed <dialog>. */
+.retro .project-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.retro .project-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.retro .project-dialog-close {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--retro-ink);
+  border-radius: 6px;
+  background: var(--retro-panel);
+  color: var(--retro-ink);
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.retro .project-dialog-close:hover,
+.retro .project-dialog-close:focus-visible {
+  background: var(--retro-bg);
+}
+.retro .project-dialog .dot-close {
+  position: relative;
+  padding: 0;
+  cursor: pointer;
+}
+/* The × is an SVG, not a text glyph: font metrics put a "×" character
+   visibly off-centre in a dot this small. */
+.retro .project-dialog .dot-close:hover {
+  background: #ff5f57
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' stroke='%231a1a1a' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 100% no-repeat;
+}
+
+/* Open / close transition, like a macOS window. */
+.retro .project-dialog[open] {
+  animation: project-dialog-in 180ms ease-out;
+}
+.retro .project-dialog[open]::backdrop {
+  animation: project-backdrop-in 180ms ease-out;
+}
+.retro .project-dialog.is-closing {
+  animation: project-dialog-out 160ms ease-in forwards;
+}
+.retro .project-dialog.is-closing::backdrop {
+  animation: project-backdrop-out 160ms ease-in forwards;
+}
+@keyframes project-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@keyframes project-dialog-out {
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@keyframes project-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes project-backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro .project-dialog[open],
+  .retro .project-dialog[open]::backdrop,
+  .retro .project-dialog.is-closing,
+  .retro .project-dialog.is-closing::backdrop {
+    animation: none;
+  }
+}
+
+html:has(.project-dialog[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro .project-card {
     transition: none;
   }
 }
