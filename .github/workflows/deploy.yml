@@ -1,16 +1,21 @@
-name: Deploy to ondanaoto.github.io
+name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 concurrency:
-  group: deploy
+  group: pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,13 +28,16 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      - name: Publish to ondanaoto.github.io
-        uses: peaceiris/actions-gh-pages@v4
+      - uses: actions/upload-pages-artifact@v3
         with:
-          personal_token: ${{ secrets.DEPLOY_TOKEN }}
-          external_repository: ondanaoto/ondanaoto.github.io
-          publish_branch: gh-pages
-          publish_dir: ./dist
-          user_name: ondanaoto
-          user_email: n.onda.go20@gmail.com
-          commit_message: deploy from portfolio@${{ github.sha }}
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

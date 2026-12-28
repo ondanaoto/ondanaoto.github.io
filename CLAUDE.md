@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Personal portfolio site for Naoto Onda. React 19 SPA built with Vite and TypeScript. Content is in Japanese.
 
-**Hosting:** Deployed to GitHub Pages at `ondanaoto.github.io` via `.github/workflows/deploy.yml` (which pushes the built `dist/` to the `ondanaoto/ondanaoto.github.io` repo on every main push). The previous AWS Amplify + `ondanaoto.com` setup has been retired.
+**Hosting:** This repo is `ondanaoto/ondanaoto.github.io` (renamed from `portfolio`) and is served by GitHub Pages at `ondanaoto.github.io`. `.github/workflows/deploy.yml` builds `dist/` and deploys it with `actions/deploy-pages` on every main push (Pages source: GitHub Actions). The previous AWS Amplify + `ondanaoto.com` setup has been retired.
 
 **SPA deep links on Pages:** `public/404.html` + the inline script in `index.html` implement the standard rafgraph/spa-github-pages fallback so direct URLs like `/hiit` and `/log` resolve correctly on GitHub Pages (which has no server-side rewrites). `pathSegmentsToKeep` is 0 because this is served from the root of a User Pages site.
 
