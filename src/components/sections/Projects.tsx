@@ -3,7 +3,7 @@ import projects from "@/content/projects.json";
 import type { Project } from "@/types/content";
 import RetroDialog from "@/components/retro/RetroDialog";
 import {
-  carouselCardClass,
+  carouselItemClass,
   carouselTrackClass,
   useCarousel,
 } from "@/components/retro/useCarousel";
@@ -74,33 +74,35 @@ export default function Projects() {
         className={carouselTrackClass}
       >
         {entries.map((p, i) => (
-          <li key={p.name} className={carouselCardClass}>
-            <img
-              src={p.image}
-              alt={p.imageAlt}
-              loading="lazy"
-              className="aspect-[16/10] w-full border-b-2 border-[var(--retro-ink)] object-cover object-top"
-            />
-            <div className="p-4">
-              <h3 className="text-[1.25rem] font-black leading-tight">
-                <button
-                  type="button"
-                  className="retro-card-trigger"
-                  aria-haspopup="dialog"
-                  onClick={() => setSelected(i)}
+          <li key={p.name} className={carouselItemClass}>
+            <div className="retro-card h-full">
+              <img
+                src={p.image}
+                alt={p.imageAlt}
+                loading="lazy"
+                className="aspect-[16/10] w-full border-b-2 border-[var(--retro-ink)] object-cover object-top"
+              />
+              <div className="p-4">
+                <h3 className="text-[1.25rem] font-black leading-tight">
+                  <button
+                    type="button"
+                    className="retro-card-trigger"
+                    aria-haspopup="dialog"
+                    onClick={() => setSelected(i)}
+                  >
+                    {p.name}
+                  </button>
+                </h3>
+                <p className="mt-1 text-[0.9375rem] leading-[1.7] text-mute">
+                  {p.summary}
+                </p>
+                <p
+                  className="mt-3 font-mono text-[0.75rem] tracking-[0.04em]"
+                  aria-hidden="true"
                 >
-                  {p.name}
-                </button>
-              </h3>
-              <p className="mt-1 text-[0.9375rem] leading-[1.7] text-mute">
-                {p.summary}
-              </p>
-              <p
-                className="mt-3 font-mono text-[0.75rem] tracking-[0.04em]"
-                aria-hidden="true"
-              >
-                詳しく見る →
-              </p>
+                  詳しく見る →
+                </p>
+              </div>
             </div>
           </li>
         ))}

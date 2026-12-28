@@ -8,11 +8,16 @@ import type {
 } from "@/types/content";
 import RetroDialog from "@/components/retro/RetroDialog";
 import {
-  carouselCardClass,
+  carouselItemClass,
   carouselTrackClass,
   useCarousel,
 } from "@/components/retro/useCarousel";
-import { parsePeriod } from "@/lib/period";
+import {
+  anchorTimes,
+  parsePeriod,
+  periodIndexAt,
+  timeAtPosition,
+} from "@/lib/period";
 import { prefersReducedMotion } from "@/lib/motion";
 import Section from "./Section";
 import TimelineBar from "./TimelineBar";
@@ -99,10 +104,14 @@ export default function Trajectory() {
   const { trackRef, controls } = useCarousel();
   const [selected, setSelected] = useState<number | null>(null);
   const [position, setPosition] = useState(0);
+  const [highlighted, setHighlighted] = useState<number | null>(null);
   const periods = useMemo(
     () => entries.map((e) => parsePeriod(e.date, new Date())),
     [],
   );
+  const anchors = useMemo(() => anchorTimes(periods), [periods]);
+  const time = timeAtPosition(anchors, position);
+  const active = periodIndexAt(periods, time);
   const entry = selected === null ? null : entries[selected];
 
   const handleScroll = () => {
@@ -129,8 +138,11 @@ export default function Trajectory() {
       <TimelineBar
         labels={entries.map((e) => `${e.org} ${e.date}`)}
         periods={periods}
-        position={position}
+        time={time}
+        active={active}
+        highlighted={highlighted}
         onSelect={scrollToEntry}
+        onHighlight={setHighlighted}
       />
       <ul
         ref={trackRef}
@@ -142,32 +154,42 @@ export default function Trajectory() {
           <li
             key={e.date}
             data-card
-            className={`${carouselCardClass} flex flex-col`}
+            className={carouselItemClass}
+            onMouseEnter={() => setHighlighted(i)}
+            onMouseLeave={() => setHighlighted(null)}
           >
-            <div className="flex flex-1 flex-col p-5">
-              <p className="flex items-center gap-2 font-mono text-[0.8125rem] text-mute">
+            <div
+              className="retro-card flex h-full flex-col"
+              data-active={i === active || undefined}
+              data-linked={i === highlighted || undefined}
+            >
+              <p className="retro-card-band flex items-center gap-2 font-mono text-[0.8125rem]">
                 {e.date}
                 {e.current && <span className="retro-badge">現職</span>}
               </p>
-              <h3 className="mt-1 text-[1.1875rem] font-black leading-snug">
-                <button
-                  type="button"
-                  className="retro-card-trigger"
-                  aria-haspopup="dialog"
-                  onClick={() => setSelected(i)}
+              <div className="flex flex-1 flex-col p-5 pt-4">
+                <h3 className="text-[1.1875rem] font-black leading-snug">
+                  <button
+                    type="button"
+                    className="retro-card-trigger"
+                    aria-haspopup="dialog"
+                    onClick={() => setSelected(i)}
+                    onFocus={() => setHighlighted(i)}
+                    onBlur={() => setHighlighted(null)}
+                  >
+                    {e.org}
+                  </button>
+                </h3>
+                <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-[1.7] text-mute">
+                  {e.note}
+                </p>
+                <p
+                  className="mt-auto pt-3 font-mono text-[0.75rem] tracking-[0.04em]"
+                  aria-hidden="true"
                 >
-                  {e.org}
-                </button>
-              </h3>
-              <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-[1.7] text-mute">
-                {e.note}
-              </p>
-              <p
-                className="mt-auto pt-3 font-mono text-[0.75rem] tracking-[0.04em]"
-                aria-hidden="true"
-              >
-                詳しく見る →
-              </p>
+                  詳しく見る →
+                </p>
+              </div>
             </div>
           </li>
         ))}

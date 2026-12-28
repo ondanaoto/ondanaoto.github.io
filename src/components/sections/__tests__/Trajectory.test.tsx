@@ -98,4 +98,35 @@ describe("Trajectory", () => {
       .slice(1)
       .forEach((s) => expect(s).not.toHaveAttribute("aria-current"));
   });
+
+  it("colours the card that matches the active timeline segment", () => {
+    render(<Trajectory />);
+    const list = screen.getByRole("list", { name: "経歴" });
+    const cards = list.querySelectorAll(".retro-card");
+    expect(cards[0]).toHaveAttribute("data-active");
+    expect(cards[1]).not.toHaveAttribute("data-active");
+  });
+
+  it("links a hovered card and its timeline segment both ways", () => {
+    render(<Trajectory />);
+    const list = screen.getByRole("list", { name: "経歴" });
+    const items = within(list).getAllByRole("listitem");
+    const segments = within(
+      screen.getByRole("group", { name: "経歴の年表" }),
+    ).getAllByRole("button");
+
+    fireEvent.mouseEnter(items[2]);
+    expect(segments[2]).toHaveAttribute("data-linked");
+    fireEvent.mouseLeave(items[2]);
+    expect(segments[2]).not.toHaveAttribute("data-linked");
+
+    fireEvent.mouseEnter(segments[3]);
+    expect(items[3].querySelector(".retro-card")).toHaveAttribute(
+      "data-linked",
+    );
+    fireEvent.mouseLeave(segments[3]);
+    expect(items[3].querySelector(".retro-card")).not.toHaveAttribute(
+      "data-linked",
+    );
+  });
 });

@@ -47,5 +47,4 @@ export function useCarousel() {
 export const carouselTrackClass =
   "retro-scroll -mx-1 flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pt-1 pb-5";
 
-export const carouselCardClass =
-  "retro-card w-[85%] shrink-0 snap-start md:w-[21rem]";
+export const carouselItemClass = "w-[85%] shrink-0 snap-start md:w-[21rem]";

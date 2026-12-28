@@ -253,6 +253,22 @@ body {
   font-weight: 700;
   line-height: 1.6;
 }
+.retro .retro-card-band {
+  min-height: 2.5rem;
+  padding: 0.375rem 1.25rem;
+  background: var(--retro-panel);
+  border-bottom: 2px solid var(--retro-ink);
+  transition: background-color 150ms ease;
+}
+.retro .retro-card[data-linked] .retro-card-band {
+  background: rgb(244 188 69 / 0.45);
+}
+.retro .retro-card[data-active] .retro-card-band {
+  background: var(--retro-bg);
+}
+.retro .retro-card[data-active] .retro-badge {
+  background: var(--retro-panel);
+}
 .retro .retro-card-trigger {
   color: inherit;
   font: inherit;
@@ -582,6 +598,9 @@ html:has(.retro-dialog[open]) {
 .retro .timeline-segment:hover {
   background: rgb(244 188 69 / 0.45);
 }
+.retro .timeline-segment[data-linked] {
+  background: rgb(244 188 69 / 0.45);
+}
 .retro .timeline-segment[aria-current="true"] {
   background: var(--retro-bg);
 }
@@ -630,7 +649,8 @@ html:has(.retro-dialog[open]) {
   line-height: 1.5;
 }
 @media (prefers-reduced-motion: reduce) {
-  .retro .timeline-segment {
+  .retro .timeline-segment,
+  .retro .retro-card-band {
     transition: none;
   }
 }
