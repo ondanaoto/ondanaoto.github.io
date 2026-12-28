@@ -19,8 +19,11 @@ Personal portfolio site for Naoto Onda. React 19 SPA built with Vite and TypeScr
 - `npm run test:ci` — Run tests once
 - `npx tsc --noEmit` — Type check
 - `npx prettier --check 'src/**/*.{ts,tsx}'` — Check formatting
+- `npm run lint` — ESLint (bans all comments in `src/**/*.{ts,tsx}` except `/// <reference>`)
 
-CI runs: type check → format check → build → test.
+CI runs: type check → format check → lint → build → test. The lefthook pre-commit hook runs format, lint, type check and tests.
+
+**No comments:** Do not write comments in TypeScript/TSX source. `eslint.config.mjs` enforces this with a local rule, and inline `eslint-disable` directives are ignored.
 
 ## Architecture
 
@@ -42,13 +45,3 @@ CI runs: type check → format check → build → test.
 - shadcn/ui config in `components.json` (New York style, neutral base color, lucide icons)
 
 **Testing:** Vitest + React Testing Library with jsdom environment. Tests live in `src/components/sections/__tests__/`.
-
-## Development Flow
-
-This project follows spec-driven development. Before writing any implementation code, create or update the relevant spec documents in `docs/` first. Keep specs and implementation in sync by making incremental progress — update the docs, implement to match, then move on to the next piece.
-
-## Documentation Rules
-
-- **Single responsibility**: Each document covers one clear concern. Do not mix multiple topics in a single file.
-- **Granularity**: Keep each document small enough to describe its responsibility in one sentence.
-- **New documents**: When the concern differs, create a new file rather than appending to an existing one.

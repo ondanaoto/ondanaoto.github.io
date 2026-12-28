@@ -83,7 +83,6 @@ export function loadLastUsed(): LastUsedData | null {
   if (!stored) return null;
   try {
     const parsed = JSON.parse(stored);
-    // Migrate from old format (plain params object)
     if (parsed && !("params" in parsed)) {
       return { params: parsed };
     }

@@ -251,9 +251,7 @@ function CopyLinkButton({ hashId }: { hashId: string }) {
       await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 1200);
-    } catch {
-      // clipboard unavailable (e.g., insecure context); fall back silently
-    }
+    } catch {}
   };
 
   return (

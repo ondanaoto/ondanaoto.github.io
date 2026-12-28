@@ -86,7 +86,6 @@ export function ProgressBars({
 
         return (
           <Fragment key={mi}>
-            {/* Module bar */}
             <div className="relative flex h-7 rounded-md overflow-hidden border">
               {mod.segments.map((seg, si) => {
                 const widthPercent =
@@ -119,7 +118,6 @@ export function ProgressBars({
                 />
               )}
             </div>
-            {/* Break bar */}
             {showBreak && (
               <div className="relative flex h-4 overflow-hidden">
                 <div
