@@ -3,6 +3,7 @@ import { StartButton } from "@/components/hiit/StartButton";
 import { ProgressBars } from "@/components/hiit/ProgressBars";
 import { ParameterForm } from "@/components/hiit/ParameterForm";
 import { TemplateList } from "@/components/hiit/TemplateList";
+import RetroWindow from "@/components/retro/RetroWindow";
 import { useHiitTimer } from "@/hooks/useHiitTimer";
 import { playPhaseSound } from "@/lib/hiit-sound";
 import {
@@ -88,41 +89,47 @@ export default function HiitPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <main className="container mx-auto max-w-3xl px-4 py-16 space-y-10">
-        <h1 className="text-2xl font-bold tracking-tight">HIIT Timer</h1>
+    <div className="retro">
+      <main className="mx-auto max-w-[48rem] space-y-10 px-5 py-12 md:px-10 md:py-16">
+        <h1 className="text-[2rem] md:text-[2.5rem] font-black leading-tight">
+          HIIT Timer
+        </h1>
 
-        <StartButton
-          running={state.running}
-          currentPhase={state.currentPhase}
-          phaseRemaining={state.phaseRemaining}
-          onStart={start}
-          onAbort={abort}
-        />
-
-        <ProgressBars
-          params={params}
-          running={state.running}
-          currentPhase={state.running ? state.currentPhase : undefined}
-          currentModuleIndex={
-            state.running ? state.currentModuleIndex : undefined
-          }
-          elapsedInModule={state.running ? state.elapsedInModule : undefined}
-          elapsedInBreak={state.running ? state.elapsedInBreak : undefined}
-        />
-
-        <section className="space-y-6">
-          <h2 className="text-lg font-semibold">Settings</h2>
-          <ParameterForm
-            params={params}
-            onChange={handleParamsChange}
-            units={displayUnits}
-            onUnitsChange={handleUnitsChange}
-            disabled={state.running}
+        <RetroWindow bodyClassName="space-y-8">
+          <StartButton
+            running={state.running}
+            currentPhase={state.currentPhase}
+            phaseRemaining={state.phaseRemaining}
+            onStart={start}
+            onAbort={abort}
           />
-        </section>
 
-        <section>
+          <ProgressBars
+            params={params}
+            running={state.running}
+            currentPhase={state.running ? state.currentPhase : undefined}
+            currentModuleIndex={
+              state.running ? state.currentModuleIndex : undefined
+            }
+            elapsedInModule={state.running ? state.elapsedInModule : undefined}
+            elapsedInBreak={state.running ? state.elapsedInBreak : undefined}
+          />
+        </RetroWindow>
+
+        <RetroWindow bodyClassName="space-y-10">
+          <section className="space-y-5">
+            <h2 className="text-[1.5rem] md:text-[1.875rem] font-black leading-tight">
+              Settings
+            </h2>
+            <ParameterForm
+              params={params}
+              onChange={handleParamsChange}
+              units={displayUnits}
+              onUnitsChange={handleUnitsChange}
+              disabled={state.running}
+            />
+          </section>
+
           <TemplateList
             templates={templates}
             selectedId={selectedId}
@@ -133,7 +140,7 @@ export default function HiitPage() {
             currentParams={params}
             disabled={state.running}
           />
-        </section>
+        </RetroWindow>
       </main>
     </div>
   );

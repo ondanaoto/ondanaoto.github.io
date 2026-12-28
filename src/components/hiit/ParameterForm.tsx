@@ -1,7 +1,4 @@
 import { useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
 import type { HiitParams, DisplayUnits } from "@/lib/hiit-storage";
 import type { TimeUnit, HiitTimeField } from "@/types";
 
@@ -72,18 +69,11 @@ const fields: {
   },
 ];
 
-const colorStyles: Record<string, string> = {
-  work: "border-rose-300 focus-visible:ring-rose-300",
-  rest: "border-sky-300 focus-visible:ring-sky-300",
-  break: "border-violet-300 focus-visible:ring-violet-300",
-  none: "",
-};
-
-const labelColors: Record<string, string> = {
-  work: "text-rose-500/80",
-  rest: "text-sky-500/80",
-  break: "text-violet-500/80",
-  none: "",
+const swatchColors: Record<string, string | undefined> = {
+  work: "var(--hiit-work)",
+  rest: "var(--hiit-rest)",
+  break: "var(--hiit-break)",
+  none: undefined,
 };
 
 export function ParameterForm({
@@ -140,13 +130,21 @@ export function ParameterForm({
   };
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+    <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3">
       {fields.map(({ key, label, unit, min, color, isTime }) => (
-        <div key={key} className="space-y-1.5">
-          <Label htmlFor={key} className={cn("text-xs", labelColors[color])}>
-            {label}
+        <div key={key} className="space-y-2">
+          <div className="flex items-center gap-2 text-[0.875rem] font-bold">
+            {swatchColors[color] && (
+              <span
+                className="hiit-swatch"
+                style={{ background: swatchColors[color] }}
+                aria-hidden="true"
+              />
+            )}
+            <label htmlFor={key}>{label}</label>
             {isTime ? (
               <select
+                aria-label={`${label} の単位`}
                 value={getUnit(key as HiitTimeField)}
                 onChange={(e) =>
                   onUnitsChange({
@@ -155,7 +153,7 @@ export function ParameterForm({
                   })
                 }
                 disabled={disabled}
-                className="ml-1 text-muted-foreground bg-transparent border border-input rounded px-1 py-0.5 text-xs cursor-pointer focus:outline-none focus:ring-1 focus:ring-ring"
+                className="hiit-select"
               >
                 {(Object.keys(unitLabels) as TimeUnit[]).map((u) => (
                   <option key={u} value={u}>
@@ -164,10 +162,12 @@ export function ParameterForm({
                 ))}
               </select>
             ) : (
-              <span className="text-muted-foreground ml-1">({unit})</span>
+              <span className="text-[0.75rem] font-medium text-mute">
+                ({unit})
+              </span>
             )}
-          </Label>
-          <Input
+          </div>
+          <input
             id={key}
             type="number"
             min={min}
@@ -176,7 +176,7 @@ export function ParameterForm({
             onChange={(e) => handleChange(key, e.target.value, isTime)}
             onBlur={() => handleBlur(key, min)}
             disabled={disabled}
-            className={cn("h-8 text-sm", colorStyles[color])}
+            className="hiit-input"
           />
         </div>
       ))}

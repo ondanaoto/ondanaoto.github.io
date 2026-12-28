@@ -1,5 +1,4 @@
 import { Fragment } from "react";
-import { cn } from "@/lib/utils";
 import type { HiitPhase } from "@/types";
 import type { HiitParams } from "@/lib/hiit-storage";
 
@@ -50,7 +49,7 @@ export function ProgressBars({
   const hasBreak = params.moduleRest > 0 && params.moduleRepeat > 1;
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-3">
       {modules.map((mod, mi) => {
         const isCompleted =
           running &&
@@ -86,7 +85,7 @@ export function ProgressBars({
 
         return (
           <Fragment key={mi}>
-            <div className="relative flex h-7 rounded-md overflow-hidden border">
+            <div className="hiit-bar h-8">
               {mod.segments.map((seg, si) => {
                 const widthPercent =
                   mod.totalDuration > 0
@@ -95,17 +94,20 @@ export function ProgressBars({
                 return (
                   <div
                     key={si}
-                    className={cn(
-                      "h-full",
-                      seg.type === "work" ? "bg-rose-400/80" : "bg-sky-300/70",
-                    )}
-                    style={{ width: `${widthPercent}%` }}
+                    className="h-full"
+                    style={{
+                      width: `${widthPercent}%`,
+                      background:
+                        seg.type === "work"
+                          ? "var(--hiit-work)"
+                          : "var(--hiit-rest)",
+                    }}
                   />
                 );
               })}
               {(isCompleted || isCurrent) && (
                 <div
-                  className="absolute inset-0 bg-foreground/30"
+                  className="hiit-done"
                   style={{
                     width: isCompleted ? "100%" : `${progressPercent}%`,
                   }}
@@ -113,38 +115,36 @@ export function ProgressBars({
               )}
               {isCurrent && (
                 <div
-                  className="absolute top-0 bottom-0 w-1 bg-foreground shadow-sm shadow-foreground/50"
+                  className="hiit-cursor"
                   style={{ left: `${progressPercent}%` }}
                 />
               )}
             </div>
             {showBreak && (
-              <div className="relative flex h-4 overflow-hidden">
-                <div
-                  className="relative h-full rounded-md overflow-hidden border border-dashed"
-                  style={{
-                    width:
-                      mod.totalDuration > 0
-                        ? `${(params.moduleRest / mod.totalDuration) * 100}%`
-                        : "100%",
-                  }}
-                >
-                  <div className="h-full w-full bg-violet-300/70" />
-                  {(isBreakActive || isBreakCompleted) && (
-                    <div
-                      className="absolute inset-0 bg-foreground/30"
-                      style={{
-                        width: isBreakCompleted ? "100%" : `${breakPercent}%`,
-                      }}
-                    />
-                  )}
-                  {isBreakActive && (
-                    <div
-                      className="absolute top-0 bottom-0 w-1 bg-foreground shadow-sm shadow-foreground/50"
-                      style={{ left: `${breakPercent}%` }}
-                    />
-                  )}
-                </div>
+              <div
+                className="hiit-bar hiit-bar-break h-5"
+                style={{
+                  width:
+                    mod.totalDuration > 0
+                      ? `${Math.min((params.moduleRest / mod.totalDuration) * 100, 100)}%`
+                      : "100%",
+                  background: "var(--hiit-break)",
+                }}
+              >
+                {(isBreakActive || isBreakCompleted) && (
+                  <div
+                    className="hiit-done"
+                    style={{
+                      width: isBreakCompleted ? "100%" : `${breakPercent}%`,
+                    }}
+                  />
+                )}
+                {isBreakActive && (
+                  <div
+                    className="hiit-cursor"
+                    style={{ left: `${breakPercent}%` }}
+                  />
+                )}
               </div>
             )}
           </Fragment>

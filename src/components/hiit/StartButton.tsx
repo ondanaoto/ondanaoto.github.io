@@ -1,7 +1,4 @@
 import { Play, Square } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
 import type { HiitPhase } from "@/types";
 
 const phaseLabels: Record<HiitPhase, string> = {
@@ -12,12 +9,12 @@ const phaseLabels: Record<HiitPhase, string> = {
   finished: "Done",
 };
 
-const phaseColors: Record<HiitPhase, string> = {
-  initialDelay: "bg-muted text-foreground",
-  work: "bg-rose-400/80 text-white",
-  workRest: "bg-sky-300/80 text-white",
-  moduleRest: "bg-violet-300/80 text-white",
-  finished: "bg-muted",
+const phaseBackgrounds: Record<HiitPhase, string> = {
+  initialDelay: "var(--retro-panel)",
+  work: "var(--hiit-work)",
+  workRest: "var(--hiit-rest)",
+  moduleRest: "var(--hiit-break)",
+  finished: "var(--retro-panel)",
 };
 
 function formatTime(seconds: number): string {
@@ -44,34 +41,34 @@ export function StartButton({
 }: StartButtonProps) {
   if (!running) {
     return (
-      <div className="flex justify-center">
+      <div className="flex justify-center py-2">
         <button
+          type="button"
           onClick={onStart}
-          className="flex items-center justify-center size-28 rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90 transition-all hover:scale-105 active:scale-95"
+          aria-label="Start"
+          className="hiit-start"
         >
-          <Play className="size-10 ml-1" />
+          <Play className="ml-1 size-10 fill-current" strokeWidth={2.5} />
         </button>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col items-center gap-3">
-      <Badge
-        className={cn(
-          "text-sm px-3 py-1 pointer-events-none",
-          phaseColors[currentPhase],
-        )}
+    <div className="flex flex-col items-center gap-4">
+      <span
+        className="hiit-phase"
+        style={{ background: phaseBackgrounds[currentPhase] }}
       >
         {phaseLabels[currentPhase]}
-      </Badge>
-      <div className="text-[12rem] leading-none font-mono font-bold tabular-nums tracking-tight cursor-none">
+      </span>
+      <div className="cursor-none font-mono text-[8rem] font-bold leading-none tracking-tight tabular-nums md:text-[12rem]">
         {formatTime(phaseRemaining)}
       </div>
-      <Button variant="destructive" size="sm" onClick={onAbort}>
-        <Square className="size-3.5" />
+      <button type="button" className="hiit-button" onClick={onAbort}>
+        <Square className="size-3.5 fill-current" />
         Stop
-      </Button>
+      </button>
     </div>
   );
 }

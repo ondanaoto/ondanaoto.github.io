@@ -1,8 +1,5 @@
 import { useState } from "react";
 import { Pencil, Trash2, Plus, Check, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
 import type { HiitTemplate } from "@/types";
 import type { HiitParams } from "@/lib/hiit-storage";
 
@@ -50,89 +47,91 @@ export function TemplateList({
   };
 
   return (
-    <div className="space-y-3">
+    <section className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold">Templates</h3>
-        <Button
-          variant="outline"
-          size="sm"
+        <h2 className="text-[1.25rem] font-black leading-tight">Templates</h2>
+        <button
+          type="button"
+          className="hiit-button"
           onClick={() => onCreate(currentParams)}
           disabled={disabled}
-          className="h-7 text-xs"
         >
-          <Plus className="size-3" />
+          <Plus className="size-3.5" strokeWidth={3} />
           Save
-        </Button>
+        </button>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <ul className="flex flex-wrap gap-x-3 gap-y-3">
         {templates.map((template) => (
-          <div key={template.id} className="flex items-center gap-1">
+          <li key={template.id} className="flex items-center gap-0.5">
             {editingId === template.id ? (
-              <div className="flex items-center gap-1">
-                <Input
+              <>
+                <input
+                  aria-label="テンプレート名"
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") confirmEdit();
                     if (e.key === "Escape") cancelEdit();
                   }}
-                  className="h-7 w-24 text-xs"
+                  className="hiit-input h-8 w-32 text-[0.875rem]"
                   autoFocus
                 />
-                <Button
-                  variant="ghost"
-                  size="icon"
+                <button
+                  type="button"
+                  aria-label="名前を確定"
                   onClick={confirmEdit}
-                  className="size-6"
+                  className="hiit-icon-button"
                 >
-                  <Check className="size-3" />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
+                  <Check className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="編集をやめる"
                   onClick={cancelEdit}
-                  className="size-6"
+                  className="hiit-icon-button"
                 >
-                  <X className="size-3" />
-                </Button>
-              </div>
+                  <X className="size-4" />
+                </button>
+              </>
             ) : (
               <>
-                <Badge
-                  variant={selectedId === template.id ? "default" : "secondary"}
-                  className="cursor-pointer select-none"
-                  onClick={() => !disabled && onSelect(template)}
+                <button
+                  type="button"
+                  className="hiit-chip select-none"
+                  aria-pressed={selectedId === template.id}
+                  onClick={() => onSelect(template)}
+                  disabled={disabled}
                 >
                   {template.name}
                   {template.isPreset && (
                     <span className="ml-1 opacity-60">*</span>
                   )}
-                </Badge>
+                </button>
                 {!template.isPreset && !disabled && (
                   <>
-                    <Button
-                      variant="ghost"
-                      size="icon"
+                    <button
+                      type="button"
+                      aria-label={`${template.name} の名前を変える`}
                       onClick={() => startEdit(template)}
-                      className="size-5"
+                      className="hiit-icon-button ml-1"
                     >
-                      <Pencil className="size-2.5" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
+                      <Pencil className="size-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`${template.name} を削除`}
                       onClick={() => onDelete(template.id)}
-                      className="size-5"
+                      className="hiit-icon-button"
                     >
-                      <Trash2 className="size-2.5" />
-                    </Button>
+                      <Trash2 className="size-3.5" />
+                    </button>
                   </>
                 )}
               </>
             )}
-          </div>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }
