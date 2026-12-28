@@ -179,6 +179,41 @@ body {
 }
 
 /* Projects */
+.retro .retro-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--retro-panel);
+  border: 2px solid var(--retro-ink);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--retro-ink);
+  color: var(--retro-ink);
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+.retro .retro-icon-button:hover,
+.retro .retro-icon-button:focus-visible {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--retro-ink);
+}
+.retro .retro-icon-button:focus-visible {
+  outline: 3px solid var(--retro-ink);
+  outline-offset: 2px;
+}
+.retro .retro-scroll {
+  scrollbar-color: var(--retro-ink) transparent;
+  scrollbar-width: thin;
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro .retro-icon-button {
+    transition: none;
+  }
+}
+
 .retro .project-card {
   position: relative;
   overflow: hidden;

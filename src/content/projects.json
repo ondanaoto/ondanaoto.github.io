@@ -25,5 +25,15 @@
     "purpose": "TODO: 目的",
     "craft": ["TODO: こだわり"],
     "lessons": ["TODO: 学び"]
+  },
+  {
+    "name": "HIIT Timer",
+    "url": "https://ondanaoto.github.io/hiit",
+    "image": "/projects/hiit.webp",
+    "imageAlt": "HIIT Timer の計測中の画面。残り秒数と、運動と休憩の区間を色分けしたバーが並ぶ",
+    "summary": "運動と休憩の時間を決めて、HIIT のインターバルを計るタイマー。",
+    "purpose": "",
+    "craft": [],
+    "lessons": []
   }
 ]

@@ -9,12 +9,15 @@ describe("Projects", () => {
       screen.getByRole("heading", { level: 2, name: "個人開発" }),
     ).toBeInTheDocument();
     const list = screen.getByRole("list", { name: "個人開発の作品" });
-    expect(within(list).getAllByRole("listitem")).toHaveLength(2);
+    expect(within(list).getAllByRole("listitem")).toHaveLength(3);
     expect(
       within(list).getByRole("button", { name: /Math4X/ }),
     ).toBeInTheDocument();
     expect(
       within(list).getByRole("button", { name: /parapara/ }),
+    ).toBeInTheDocument();
+    expect(
+      within(list).getByRole("button", { name: /HIIT Timer/ }),
     ).toBeInTheDocument();
     expect(screen.queryByText("学び")).not.toBeInTheDocument();
   });
@@ -55,13 +58,9 @@ describe("Projects", () => {
     expect(dialog).not.toHaveAttribute("open");
   });
 
-  it("shows the cards as a grid without carousel controls", () => {
+  it("has carousel controls", () => {
     render(<Projects />);
-    expect(
-      screen.queryByRole("button", { name: "前へ" }),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole("button", { name: "次へ" }),
-    ).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "前へ" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "次へ" })).toBeInTheDocument();
   });
 });

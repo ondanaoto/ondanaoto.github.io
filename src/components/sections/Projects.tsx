@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import projects from "@/content/projects.json";
 import type { Project } from "@/types/content";
 import Section from "./Section";
@@ -137,16 +138,55 @@ function ProjectDialog({
 }
 
 export default function Projects() {
+  const track = useRef<HTMLUListElement>(null);
   const [selected, setSelected] = useState<number | null>(null);
 
+  const scroll = (dir: 1 | -1) => {
+    const el = track.current;
+    if (!el?.scrollBy) return;
+    const card = el.querySelector("li");
+    const step = card
+      ? card.getBoundingClientRect().width + 20
+      : el.clientWidth;
+    el.scrollBy({
+      left: dir * step,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  };
+
+  const controls = (
+    <div className="flex shrink-0 gap-3">
+      <button
+        type="button"
+        className="retro-icon-button"
+        aria-label="前へ"
+        onClick={() => scroll(-1)}
+      >
+        <ChevronLeft className="size-5" strokeWidth={3} aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        className="retro-icon-button"
+        aria-label="次へ"
+        onClick={() => scroll(1)}
+      >
+        <ChevronRight className="size-5" strokeWidth={3} aria-hidden="true" />
+      </button>
+    </div>
+  );
+
   return (
-    <Section id="projects" title="個人開発" wide>
+    <Section id="projects" title="個人開発" actions={controls} wide>
       <ul
+        ref={track}
         aria-label="個人開発の作品"
-        className="grid grid-cols-1 gap-6 pb-1 md:grid-cols-2"
+        className="retro-scroll -mx-1 flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pt-1 pb-5"
       >
         {entries.map((p, i) => (
-          <li key={p.name} className="project-card">
+          <li
+            key={p.name}
+            className="project-card w-[85%] shrink-0 snap-start md:w-[21rem]"
+          >
             <img
               src={p.image}
               alt={p.imageAlt}
