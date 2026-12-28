@@ -178,7 +178,7 @@ body {
   }
 }
 
-/* Projects */
+/* Card carousel and dialog (個人開発, 経歴) */
 .retro .retro-icon-button {
   display: inline-flex;
   align-items: center;
@@ -214,7 +214,7 @@ body {
   }
 }
 
-.retro .project-card {
+.retro .retro-card {
   position: relative;
   overflow: hidden;
   background: var(--retro-panel);
@@ -225,38 +225,48 @@ body {
     transform 120ms ease,
     box-shadow 120ms ease;
 }
-.retro .project-card:hover,
-.retro .project-card:has(.project-card-trigger:focus-visible) {
+.retro .retro-card:hover,
+.retro .retro-card:has(.retro-card-trigger:focus-visible) {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 var(--retro-ink);
 }
 /* Keyboard focus only: focus returning from the dialog after a mouse
    close must not leave a ring on the card. */
-.retro .project-card:has(.project-card-trigger:focus-visible) {
+.retro .retro-card:has(.retro-card-trigger:focus-visible) {
   outline: 3px solid var(--retro-ink);
   outline-offset: 3px;
 }
-.retro .project-card-trigger {
+.retro .retro-badge {
+  display: inline-block;
+  padding: 0 0.5rem;
+  background: var(--retro-bg);
+  border: 1.5px solid var(--retro-ink);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.retro .retro-card-trigger {
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
-.retro .project-card-trigger::after {
+.retro .retro-card-trigger::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-.retro .project-card-trigger:focus-visible {
+.retro .retro-card-trigger:focus-visible {
   outline: none;
 }
 
-.retro .project-dialog {
+.retro .retro-dialog {
   width: min(44rem, calc(100% - 2rem));
   max-height: calc(100svh - 3rem);
   margin: auto;
   padding: 0;
-  /* The dialog itself never scrolls; only .project-dialog-body does, so the
+  /* The dialog itself never scrolls; only .retro-dialog-body does, so the
      title bar stays put even during overscroll bounce. */
   overflow: hidden;
   background: var(--retro-panel);
@@ -265,22 +275,22 @@ body {
   border-radius: 6px;
   box-shadow: var(--retro-shadow) var(--retro-shadow) 0 var(--retro-ink);
 }
-.retro .project-dialog::backdrop {
+.retro .retro-dialog::backdrop {
   background: rgb(26 26 26 / 0.55);
 }
 /* Only while open: an unconditional display would override the UA's
    display: none for a closed <dialog>. */
-.retro .project-dialog[open] {
+.retro .retro-dialog[open] {
   display: flex;
   flex-direction: column;
 }
-.retro .project-dialog-body {
+.retro .retro-dialog-body {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.retro .project-dialog-close {
+.retro .retro-dialog-close {
   width: 1.75rem;
   height: 1.75rem;
   border: 2px solid var(--retro-ink);
@@ -291,72 +301,72 @@ body {
   line-height: 1;
   cursor: pointer;
 }
-.retro .project-dialog-close:hover,
-.retro .project-dialog-close:focus-visible {
+.retro .retro-dialog-close:hover,
+.retro .retro-dialog-close:focus-visible {
   background: var(--retro-bg);
 }
-.retro .project-dialog .dot-close {
+.retro .retro-dialog .dot-close {
   position: relative;
   padding: 0;
   cursor: pointer;
 }
 /* The × is an SVG, not a text glyph: font metrics put a "×" character
    visibly off-centre in a dot this small. */
-.retro .project-dialog .dot-close:hover {
+.retro .retro-dialog .dot-close:hover {
   background: #ff5f57
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' stroke='%231a1a1a' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E")
     center / 100% no-repeat;
 }
 
 /* Open / close transition, like a macOS window. */
-.retro .project-dialog[open] {
-  animation: project-dialog-in 180ms ease-out;
+.retro .retro-dialog[open] {
+  animation: retro-dialog-in 180ms ease-out;
 }
-.retro .project-dialog[open]::backdrop {
-  animation: project-backdrop-in 180ms ease-out;
+.retro .retro-dialog[open]::backdrop {
+  animation: retro-backdrop-in 180ms ease-out;
 }
-.retro .project-dialog.is-closing {
-  animation: project-dialog-out 160ms ease-in forwards;
+.retro .retro-dialog.is-closing {
+  animation: retro-dialog-out 160ms ease-in forwards;
 }
-.retro .project-dialog.is-closing::backdrop {
-  animation: project-backdrop-out 160ms ease-in forwards;
+.retro .retro-dialog.is-closing::backdrop {
+  animation: retro-backdrop-out 160ms ease-in forwards;
 }
-@keyframes project-dialog-in {
+@keyframes retro-dialog-in {
   from {
     opacity: 0;
     transform: scale(0.92);
   }
 }
-@keyframes project-dialog-out {
+@keyframes retro-dialog-out {
   to {
     opacity: 0;
     transform: scale(0.92);
   }
 }
-@keyframes project-backdrop-in {
+@keyframes retro-backdrop-in {
   from {
     opacity: 0;
   }
 }
-@keyframes project-backdrop-out {
+@keyframes retro-backdrop-out {
   to {
     opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .retro .project-dialog[open],
-  .retro .project-dialog[open]::backdrop,
-  .retro .project-dialog.is-closing,
-  .retro .project-dialog.is-closing::backdrop {
+  .retro .retro-dialog[open],
+  .retro .retro-dialog[open]::backdrop,
+  .retro .retro-dialog.is-closing,
+  .retro .retro-dialog.is-closing::backdrop {
     animation: none;
   }
 }
 
-html:has(.project-dialog[open]) {
+html:has(.retro-dialog[open]) {
   overflow: hidden;
 }
 @media (prefers-reduced-motion: reduce) {
-  .retro .project-card {
+  .retro .retro-card {
     transition: none;
   }
 }
@@ -540,6 +550,80 @@ html:has(.project-dialog[open]) {
   .retro .hiit-button,
   .retro .hiit-chip,
   .retro .hiit-start {
+    transition: none;
+  }
+}
+
+/* Timeline above 経歴 */
+.retro .timeline-bar {
+  position: relative;
+  height: 1.5rem;
+  overflow: hidden;
+  background: var(--retro-panel);
+  border: 2px solid var(--retro-ink);
+  border-radius: 6px;
+}
+.retro .timeline-segment {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid var(--retro-ink);
+  background: var(--retro-panel);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.retro .timeline-segment:hover {
+  background: rgb(244 188 69 / 0.45);
+}
+.retro .timeline-segment[aria-current="true"] {
+  background: var(--retro-bg);
+}
+.retro .timeline-segment:focus-visible {
+  outline: 3px solid var(--retro-ink);
+  outline-offset: -4px;
+}
+.retro .timeline-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--retro-ink);
+  pointer-events: none;
+}
+.retro .timeline-now {
+  position: absolute;
+  bottom: 0.375rem;
+  transform: translateX(-50%);
+  padding: 0 0.375rem;
+  background: var(--retro-panel);
+  border: 1.5px solid var(--retro-ink);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.retro .timeline-tick {
+  position: absolute;
+  top: 0;
+  width: 1.5px;
+  height: 0.375rem;
+  margin-left: -0.75px;
+  background: var(--retro-ink);
+}
+.retro .timeline-year {
+  position: absolute;
+  top: 0.375rem;
+  transform: translateX(-50%);
+  color: var(--retro-mute);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro .timeline-segment {
     transition: none;
   }
 }

@@ -7,7 +7,6 @@ const id = identity as Identity;
 
 const nav: { label: string; href: string }[] = [
   { label: "私について", href: "#about" },
-  { label: "現職", href: "#now" },
   { label: "経歴", href: "#trajectory" },
   { label: "個人開発", href: "#projects" },
   { label: "研究実績", href: "#research" },

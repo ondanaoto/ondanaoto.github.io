@@ -26,6 +26,7 @@ export interface ExperienceEntry {
   date: string;
   org: string;
   note: string;
+  current?: boolean;
 }
 
 export interface PublicationVenue {

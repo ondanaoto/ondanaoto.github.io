@@ -35,8 +35,8 @@ CI runs: type check → format check → lint → build → test. The lefthook p
 
 **Key directories:**
 - `src/app/` — Root layout, the route pages and `globals.css`
-- `src/components/sections/` — Home page sections (Hero, About, Now, Trajectory, Projects, Research, Skills, Footer) built on `Section`
-- `src/components/retro/` — Shared retro primitives (`RetroWindow`, `RetroButton`)
+- `src/components/sections/` — Home page sections (Hero, About, Trajectory, Projects, Research, Skills, Footer) built on `Section`. Trajectory and Projects are snapping card carousels with a detail dialog; the current job's details (`src/content/current.json`) live in its Trajectory dialog. Above the Trajectory cards, `TimelineBar` draws the periods on a time axis (newest on the left) and follows the card scroll (`src/lib/period.ts` maps scroll position to a date)
+- `src/components/retro/` — Shared retro primitives (`RetroWindow`, `RetroButton`, `RetroDialog`, `useCarousel`)
 - `src/components/hiit/`, `src/components/log/` — Components for the `/hiit` and `/log` pages
 - `src/content/` — Home page copy as JSON (identity, about, experience, projects, …)
 - `src/data/` — HIIT presets and the `/log` weekly goal data
@@ -44,7 +44,7 @@ CI runs: type check → format check → lint → build → test. The lefthook p
 
 **Patterns:**
 - Data-driven: home page copy lives in `src/content/*.json`, section components render it
-- Retro theme: a page opts in by wrapping its content in `.retro` (yellow background, off-white windows with black borders and offset shadows). Its CSS variables and classes (`retro-*`, `project-*`, `hiit-*`) live in `src/app/globals.css`. `/` and `/hiit` use it; `/log` still uses the older paper/ink tokens defined at the top of `globals.css`
+- Retro theme: a page opts in by wrapping its content in `.retro` (yellow background, off-white windows with black borders and offset shadows). Its CSS variables and classes (`retro-*`, `hiit-*`) live in `src/app/globals.css`. `/` and `/hiit` use it; `/log` still uses the older paper/ink tokens defined at the top of `globals.css`
 - `cn()` (`src/lib/utils.ts`) merges Tailwind classes; icons come from `lucide-react`
 
 **Testing:** Vitest + React Testing Library with jsdom environment. Tests live in `__tests__/` folders next to the code (`src/app/`, `src/components/sections/`, `src/components/log/`).

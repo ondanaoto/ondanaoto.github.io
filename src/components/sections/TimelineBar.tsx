@@ -1,0 +1,84 @@
+import {
+  anchorTimes,
+  formatYearMonth,
+  periodIndexAt,
+  timeAtPosition,
+  type Period,
+} from "@/lib/period";
+
+interface TimelineBarProps {
+  labels: string[];
+  periods: Period[];
+  position: number;
+  onSelect: (index: number) => void;
+}
+
+export default function TimelineBar({
+  labels,
+  periods,
+  position,
+  onSelect,
+}: TimelineBarProps) {
+  const axisStart = Math.floor(Math.min(...periods.map((p) => p.start)));
+  const axisEnd = Math.ceil(Math.max(...periods.map((p) => p.end)));
+  const span = axisEnd - axisStart;
+  const x = (t: number) => ((axisEnd - t) / span) * 100;
+
+  const t = timeAtPosition(anchorTimes(periods), position);
+  const active = periodIndexAt(periods, t);
+  const years = Array.from({ length: span }, (_, i) => axisStart + i);
+
+  return (
+    <div className="mb-5 select-none">
+      <div className="relative h-8" aria-hidden="true">
+        <span
+          className="timeline-now"
+          style={{ left: `clamp(2rem, ${x(t)}%, calc(100% - 2rem))` }}
+        >
+          {formatYearMonth(t)}
+        </span>
+      </div>
+      <div role="group" aria-label="経歴の年表" className="timeline-bar">
+        {periods.map((p, i) => (
+          <button
+            key={labels[i]}
+            type="button"
+            className="timeline-segment"
+            aria-label={labels[i]}
+            aria-current={i === active ? "true" : undefined}
+            style={{
+              left: `${x(p.end)}%`,
+              width: `${((p.end - p.start) / span) * 100}%`,
+            }}
+            onClick={() => onSelect(i)}
+          />
+        ))}
+        <span
+          className="timeline-cursor"
+          style={{ left: `${x(t)}%` }}
+          aria-hidden="true"
+        />
+      </div>
+      <div className="relative h-6" aria-hidden="true">
+        {[...years, axisEnd].map((y) => (
+          <span
+            key={`tick-${y}`}
+            className="timeline-tick"
+            style={{ left: `${x(y)}%` }}
+          />
+        ))}
+        {years.map((y) => (
+          <span
+            key={y}
+            className={
+              y % 2 === 0 ? "timeline-year" : "timeline-year max-md:hidden"
+            }
+            style={{ left: `${x(y + 0.5)}%` }}
+          >
+            {y}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
