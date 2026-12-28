@@ -10,7 +10,7 @@ describe("Hero", () => {
     );
     const expected: [string, string][] = [
       ["プロフィール", "#profile"],
-      ["大切にしたいこと", "#values"],
+      ["価値観", "#values"],
       ["経歴", "#trajectory"],
       ["個人開発", "#projects"],
       ["研究実績", "#research"],
