@@ -171,7 +171,7 @@ describe("Trajectory", () => {
         .getAllByRole("listitem")
         .map((li) => li.textContent),
     ).toEqual([
-      "Lei Fu, Etale Cohomology Theory, Nankai Tracts in Mathematics 13, World Scientific, 2011.",
+      "Lei Fu, Etale Cohomology Theory, Revised Edition, Nankai Tracts in Mathematics 14, World Scientific, 2015.",
       "木村達雄『概均質ベクトル空間』岩波書店, 1998.",
     ]);
     expect(

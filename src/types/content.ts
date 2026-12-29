@@ -31,6 +31,7 @@ export interface ExperienceRole {
 export interface Book {
   author: string;
   title: string;
+  edition?: string;
   series?: string;
   publisher: string;
   year: number;

@@ -50,6 +50,7 @@ function Citation({ book }: { book: Book }) {
   return (
     <>
       {book.author}, <cite className="italic">{book.title}</cite>,{" "}
+      {book.edition && `${book.edition}, `}
       {book.series && `${book.series}, `}
       {book.publisher}, {book.year}.
     </>
