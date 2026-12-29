@@ -122,7 +122,7 @@ describe("Trajectory", () => {
     ).toHaveAttribute("href", "https://youtu.be/5wV8qS66piQ");
   });
 
-  it("shows the plain description for entries without roles", () => {
+  it("shows the main experience of a role in a closed disclosure", () => {
     render(<Trajectory />);
     fireEvent.click(
       screen.getByRole("button", { name: "インタープリズム株式会社" }),
@@ -130,10 +130,34 @@ describe("Trajectory", () => {
     const dialog = screen.getByRole("dialog", {
       name: "インタープリズム株式会社",
     });
+    expect(within(dialog).getByRole("heading", { level: 3 })).toHaveTextContent(
+      "顧客情報管理サービスの改修",
+    );
+    expect(
+      within(dialog).getByText("バックエンドエンジニア（SIer）"),
+    ).toBeInTheDocument();
+    const toggle = within(dialog).getByRole("button", { name: "主な経験" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    const panel = document.getElementById(
+      toggle.getAttribute("aria-controls")!,
+    )!;
+    expect(
+      within(panel).getAllByRole("listitem", { hidden: true }),
+    ).toHaveLength(2);
+  });
+
+  it("shows the plain description for entries without roles", () => {
+    render(<Trajectory />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "東京大学大学院数理科学研究科" }),
+    );
+    const dialog = screen.getByRole("dialog", {
+      name: "東京大学大学院数理科学研究科",
+    });
     expect(
       within(dialog).queryByRole("heading", { level: 3 }),
     ).not.toBeInTheDocument();
-    expect(within(dialog).getByText(/Java/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/概均質ベクトル空間/)).toBeInTheDocument();
   });
 
   it("has carousel controls", () => {

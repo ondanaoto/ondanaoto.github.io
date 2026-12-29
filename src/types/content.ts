@@ -23,6 +23,7 @@ export interface ExperienceRole {
   role?: string;
   summary: string;
   links?: { label: string; href: string }[];
+  highlights?: string[];
   values?: ValueGroup[];
   publications?: string[];
 }

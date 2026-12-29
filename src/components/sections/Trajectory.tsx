@@ -82,6 +82,15 @@ function RoleBlock({ role }: { role: ExperienceRole }) {
           </a>
         </p>
       ))}
+      {role.highlights && (
+        <Disclosure label="主な経験">
+          <ul className="list-disc space-y-1 pl-5 text-[0.9375rem] leading-[1.7]">
+            {role.highlights.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+        </Disclosure>
+      )}
       {role.values && (
         <Disclosure label="心がけていること">
           <ValueGroupList groups={role.values} level={4} />
