@@ -366,32 +366,40 @@ body {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.retro .retro-dialog-close {
-  width: 1.75rem;
-  height: 1.75rem;
-  border: 2px solid var(--retro-ink);
-  border-radius: 6px;
-  background: var(--retro-panel);
-  color: var(--retro-ink);
-  font-size: 1.125rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.retro .retro-dialog-close:hover,
-.retro .retro-dialog-close:focus-visible {
-  background: var(--retro-bg);
-}
+/* The only close control besides Esc and the backdrop: red like a macOS
+   close button, with the × on hover, on keyboard focus, and always on
+   touch screens, which have no hover. The × is an SVG, not a text glyph:
+   font metrics put a "×" character visibly off-centre in a dot this
+   small. The ::before widens the hit area to 24px without changing the
+   look. */
 .retro .retro-dialog .dot-close {
   position: relative;
   padding: 0;
+  background: #ff5f57;
   cursor: pointer;
 }
-/* The × is an SVG, not a text glyph: font metrics put a "×" character
-   visibly off-centre in a dot this small. */
-.retro .retro-dialog .dot-close:hover {
+.retro .retro-dialog .dot-close::before {
+  content: "";
+  position: absolute;
+  inset: -7.5px;
+  border-radius: 9999px;
+}
+.retro .retro-dialog .dot-close:hover,
+.retro .retro-dialog .dot-close:focus-visible {
   background: #ff5f57
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' stroke='%231a1a1a' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E")
     center / 100% no-repeat;
+}
+@media (hover: none) {
+  .retro .retro-dialog .dot-close {
+    background: #ff5f57
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' stroke='%231a1a1a' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / 100% no-repeat;
+  }
+}
+.retro .retro-dialog .dot-close:focus-visible {
+  outline: 2px solid var(--retro-ink);
+  outline-offset: 2px;
 }
 
 /* Open / close transition, like a macOS window. */

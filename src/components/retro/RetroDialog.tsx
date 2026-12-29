@@ -55,26 +55,15 @@ export default function RetroDialog({
     >
       {open && (
         <>
-          <div className="retro-titlebar shrink-0 justify-between">
-            <span className="flex gap-1.5">
-              <button
-                type="button"
-                className="dot dot-close"
-                aria-hidden="true"
-                tabIndex={-1}
-                onClick={requestClose}
-              />
-              <span className="dot" aria-hidden="true" />
-              <span className="dot" aria-hidden="true" />
-            </span>
+          <div className="retro-titlebar shrink-0">
             <button
               type="button"
-              className="retro-dialog-close"
+              className="dot dot-close"
               aria-label="閉じる"
               onClick={requestClose}
-            >
-              ×
-            </button>
+            />
+            <span className="dot" aria-hidden="true" />
+            <span className="dot" aria-hidden="true" />
           </div>
           <div className="retro-dialog-body">{children}</div>
         </>

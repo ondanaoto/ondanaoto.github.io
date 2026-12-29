@@ -79,7 +79,10 @@ describe("Trajectory", () => {
     fireEvent.click(relatedToggle);
     expect(relatedToggle).toHaveAttribute("aria-expanded", "false");
 
-    fireEvent.click(within(dialog).getByRole("button", { name: "閉じる" }));
+    const close = within(dialog).getAllByRole("button", { name: "閉じる" });
+    expect(close).toHaveLength(1);
+    expect(close[0]).toHaveClass("dot-close");
+    fireEvent.click(close[0]);
     expect(dialog).not.toHaveAttribute("open");
   });
 
