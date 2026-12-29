@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
+import { ChevronRight } from "lucide-react";
 import experience from "@/content/experience.json";
 import publications from "@/content/publications.json";
 import type {
@@ -26,45 +27,57 @@ import { ValueGroupList } from "./ProfileParts";
 const entries = experience as ExperienceEntry[];
 const papers = publications as PublicationEntry[];
 
-function RelatedPapers({ venues }: { venues: string[] }) {
-  const items = venues.flatMap((label) => {
+function relatedPapers(venues: string[]) {
+  return venues.flatMap((label) => {
     const paper = papers.find((p) => p.venues.some((v) => v.label === label));
     const venue = paper?.venues.find((v) => v.label === label);
     return paper && venue ? [{ paper, venue }] : [];
   });
-  if (items.length === 0) return null;
+}
+
+function Disclosure({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
   return (
-    <section>
-      <h4 className="mb-2 text-[1rem] font-bold leading-snug">
-        関連する研究実績
-      </h4>
-      <ul className="list-disc space-y-1.5 pl-5 text-[0.9375rem] leading-[1.7]">
-        {items.map(({ paper, venue }) => (
-          <li key={venue.label}>
-            {paper.title}.{" "}
-            <a href={venue.href} target="_blank" rel="noopener noreferrer">
-              {venue.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <details className="retro-disclosure mt-3">
+      <summary className="font-mono text-[0.8125rem]">
+        <ChevronRight aria-hidden="true" className="size-4 shrink-0" />
+        {label}
+      </summary>
+      <div className="mt-3 space-y-4 pb-1">{children}</div>
+    </details>
   );
 }
 
 function RoleBlock({ role }: { role: ExperienceRole }) {
+  const items = relatedPapers(role.publications ?? []);
   return (
-    <section className="border-t-2 border-[var(--retro-ink)] pt-6">
-      <p className="font-mono text-[0.875rem] text-mute">{role.period}</p>
-      <h3 className="mt-0.5 text-[1.3125rem] font-black leading-snug">
-        {role.title}
-      </h3>
-      <p className="mt-2 leading-[1.8]">{role.summary}</p>
-      {(role.values || role.publications) && (
-        <div className="mt-6 space-y-6">
-          {role.values && <ValueGroupList groups={role.values} level={4} />}
-          {role.publications && <RelatedPapers venues={role.publications} />}
-        </div>
+    <section className="border-l-2 border-[var(--retro-ink)] pl-4 md:pl-5">
+      <p className="font-mono text-[0.8125rem] text-mute">{role.period}</p>
+      <h3 className="text-[1.25rem] font-black leading-snug">{role.title}</h3>
+      <p className="mt-1.5 text-[1.0625rem] leading-[1.8]">{role.summary}</p>
+      {role.values && (
+        <Disclosure label="心がけていること">
+          <ValueGroupList groups={role.values} level={4} />
+        </Disclosure>
+      )}
+      {items.length > 0 && (
+        <Disclosure label={`関連する研究実績（${items.length}件）`}>
+          <ul className="list-disc space-y-1 pl-5 text-[0.9375rem] leading-[1.7]">
+            {items.map(({ paper, venue }) => (
+              <li key={venue.label}>
+                {paper.title}.{" "}
+                <a href={venue.href} target="_blank" rel="noopener noreferrer">
+                  {venue.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Disclosure>
       )}
     </section>
   );
@@ -72,7 +85,7 @@ function RoleBlock({ role }: { role: ExperienceRole }) {
 
 function ExperienceDetail({ entry }: { entry: ExperienceEntry }) {
   return (
-    <div className="flex flex-col gap-8 p-6 md:p-8">
+    <div className="flex flex-col gap-7 p-6 md:p-8">
       <div>
         <p className="flex items-center gap-2 font-mono text-[0.875rem] text-mute">
           {entry.date}

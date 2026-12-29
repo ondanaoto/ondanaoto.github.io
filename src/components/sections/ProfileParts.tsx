@@ -35,7 +35,7 @@ export function SubSection({
         className={
           level === 3
             ? "mb-3 text-[1.1875rem] font-bold leading-snug"
-            : "mb-2 text-[1rem] font-bold leading-snug"
+            : "mb-1.5 text-[0.9375rem] font-bold leading-snug"
         }
       >
         {title}
@@ -52,16 +52,26 @@ export function ValueGroupList({
   groups: ValueGroup[];
   level?: 3 | 4;
 }) {
+  const listClass =
+    level === 3
+      ? "list-disc space-y-1.5 pl-5 text-[1.0625rem] leading-[1.75]"
+      : "list-disc space-y-1 pl-5 text-[0.9375rem] leading-[1.7]";
   return groups.map((g) => (
     <SubSection key={g.title} title={g.title} level={level}>
-      <ul className="list-disc space-y-1.5 pl-5 text-[1.0625rem] leading-[1.75]">
+      <ul className={listClass}>
         {g.items.map((item) =>
           typeof item === "string" ? (
             <li key={item}>{item}</li>
           ) : (
             <li key={item.text}>
               {item.text}
-              <p className="mt-0.5 text-[0.9375rem] text-mute">
+              <p
+                className={
+                  level === 3
+                    ? "mt-0.5 text-[0.9375rem] text-mute"
+                    : "mt-0.5 text-[0.875rem] text-mute"
+                }
+              >
                 {item.items.join(", ")}
               </p>
             </li>

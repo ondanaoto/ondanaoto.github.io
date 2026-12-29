@@ -284,6 +284,38 @@ body {
   outline: none;
 }
 
+.retro .retro-disclosure > summary {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.retro .retro-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.retro .retro-disclosure > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.retro .retro-disclosure > summary:focus-visible {
+  outline: 2px solid var(--retro-ink);
+  outline-offset: 2px;
+}
+.retro .retro-disclosure > summary svg {
+  transition: transform 150ms ease;
+}
+.retro .retro-disclosure[open] > summary svg {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro .retro-disclosure > summary svg {
+    transition: none;
+  }
+}
+
 .retro .retro-dialog {
   width: min(44rem, calc(100% - 2rem));
   max-height: calc(100svh - 3rem);

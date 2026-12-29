@@ -34,29 +34,41 @@ describe("Trajectory", () => {
     expect(within(dialog).getByText("2026.04~")).toBeInTheDocument();
     expect(within(dialog).getByText("2024.08~2026.03")).toBeInTheDocument();
 
+    expect(
+      within(dialog).getByText(/^生命科学の実験を行うフィジカルAI/),
+    ).toBeVisible();
+
     const fde = roles[0].closest("section")!;
+    const values = within(fde)
+      .getByText("心がけていること")
+      .closest("details")!;
+    expect(values).not.toHaveAttribute("open");
     expect(
-      within(fde)
-        .getAllByRole("heading", { level: 4 })
+      within(values)
+        .getAllByRole("heading", { level: 4, hidden: true })
         .map((h) => h.textContent),
-    ).toEqual([
-      "開発で大切にしていること",
-      "ユーザーインタビューで大切にしていること",
-    ]);
+    ).toEqual(["開発", "ユーザーインタビュー"]);
     expect(
-      within(fde).getByText("ルールベースでの品質チェック"),
+      within(values).getByText("ルールベースでの品質チェック"),
     ).toHaveTextContent("ORMによる自動コード生成");
 
     const swe = roles[1].closest("section")!;
-    expect(within(swe).getByText("関連する研究実績")).toBeInTheDocument();
-    expect(within(swe).getByRole("link", { name: "NLP2025" })).toHaveAttribute(
-      "href",
-      expect.stringContaining("llm-jp.github.io"),
-    );
+    const related = within(swe)
+      .getByText("関連する研究実績（3件）")
+      .closest("details")!;
+    expect(related).not.toHaveAttribute("open");
     expect(
-      within(swe).queryByRole("link", { name: "AITP2024" }),
+      within(related).getByRole("link", { name: "NLP2025", hidden: true }),
+    ).toHaveAttribute("href", expect.stringContaining("llm-jp.github.io"));
+    expect(
+      within(related).queryByRole("link", { name: "AITP2024", hidden: true }),
     ).not.toBeInTheDocument();
-    expect(within(swe).getAllByRole("link")).toHaveLength(3);
+    expect(within(related).getAllByRole("link", { hidden: true })).toHaveLength(
+      3,
+    );
+
+    fireEvent.click(within(related).getByText("関連する研究実績（3件）"));
+    expect(related).toHaveAttribute("open");
 
     fireEvent.click(within(dialog).getByRole("button", { name: "閉じる" }));
     expect(dialog).not.toHaveAttribute("open");
