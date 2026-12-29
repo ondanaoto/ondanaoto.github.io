@@ -1,4 +1,12 @@
 {
   "languages": ["Lean4", "Python", "TypeScript", "Go", "Java", "Kotlin"],
-  "infra": ["PostgreSQL", "Docker", "Terraform", "AWS", "Cloudflare", "GCP"]
+  "infra": [
+    "PostgreSQL",
+    "MySQL",
+    "Docker",
+    "Terraform",
+    "AWS",
+    "Cloudflare",
+    "GCP"
+  ]
 }
