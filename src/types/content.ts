@@ -57,9 +57,15 @@ export interface PublicationEntry {
   venues: PublicationVenue[];
 }
 
+export interface Certification {
+  name: string;
+  year: number;
+}
+
 export interface Skills {
   languages: string[];
   infra: string[];
+  certifications: Certification[];
 }
 
 export interface SocialLink {
