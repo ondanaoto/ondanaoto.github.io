@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import experience from "@/content/experience.json";
 import publications from "@/content/publications.json";
 import type {
+  Book,
   ExperienceEntry,
   ExperienceRole,
   PublicationEntry,
@@ -37,6 +38,24 @@ function relatedPapers(venues: string[]) {
   });
 }
 
+function Citation({ book }: { book: Book }) {
+  if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(book.title)) {
+    return (
+      <>
+        {book.author}『<cite className="not-italic">{book.title}</cite>』
+        {book.publisher}, {book.year}.
+      </>
+    );
+  }
+  return (
+    <>
+      {book.author}, <cite className="italic">{book.title}</cite>,{" "}
+      {book.series && `${book.series}, `}
+      {book.publisher}, {book.year}.
+    </>
+  );
+}
+
 function Disclosure({
   label,
   children,
@@ -67,7 +86,41 @@ function Disclosure({
   );
 }
 
-function RoleBlock({ role }: { role: ExperienceRole }) {
+function Detail({
+  label,
+  count,
+  collapse,
+  children,
+}: {
+  label: string;
+  count?: number;
+  collapse: boolean;
+  children: ReactNode;
+}) {
+  if (collapse) {
+    return (
+      <Disclosure label={count ? `${label}（${count}件）` : label}>
+        {children}
+      </Disclosure>
+    );
+  }
+  return (
+    <section className="mt-4">
+      <h4 className="mb-1.5 text-[0.9375rem] font-bold leading-snug">
+        {label}
+      </h4>
+      {children}
+    </section>
+  );
+}
+
+function RoleBlock({
+  role,
+  collapse,
+}: {
+  role: ExperienceRole;
+  collapse: boolean;
+}) {
   const items = relatedPapers(role.publications ?? []);
   const meta = [role.period, role.role].filter(Boolean).join(" / ");
   return (
@@ -83,21 +136,25 @@ function RoleBlock({ role }: { role: ExperienceRole }) {
         </p>
       ))}
       {role.highlights && (
-        <Disclosure label="主な経験">
+        <Detail label="主な経験" collapse={collapse}>
           <ul className="list-disc space-y-1 pl-5 text-[0.9375rem] leading-[1.7]">
             {role.highlights.map((h) => (
               <li key={h}>{h}</li>
             ))}
           </ul>
-        </Disclosure>
+        </Detail>
       )}
       {role.values && (
-        <Disclosure label="心がけていること">
+        <Detail label="心がけていること" collapse={collapse}>
           <ValueGroupList groups={role.values} level={4} />
-        </Disclosure>
+        </Detail>
       )}
       {items.length > 0 && (
-        <Disclosure label={`関連する研究実績（${items.length}件）`}>
+        <Detail
+          label="関連する研究実績"
+          count={items.length}
+          collapse={collapse}
+        >
           <ul className="list-disc space-y-1 pl-5 text-[0.9375rem] leading-[1.7]">
             {items.map(({ paper, venue }) => (
               <li key={venue.label}>
@@ -108,7 +165,7 @@ function RoleBlock({ role }: { role: ExperienceRole }) {
               </li>
             ))}
           </ul>
-        </Disclosure>
+        </Detail>
       )}
     </section>
   );
@@ -129,9 +186,27 @@ function ExperienceDetail({ entry }: { entry: ExperienceEntry }) {
           {entry.org}
         </h2>
         {!entry.roles && <p className="mt-3 leading-[1.8]">{entry.note}</p>}
+        {entry.books && (
+          <section className="mt-6">
+            <h3 className="mb-1.5 text-[0.9375rem] font-bold leading-snug">
+              主に読んでいた本
+            </h3>
+            <ul className="list-disc space-y-1 pl-5 text-[0.9375rem] leading-[1.7]">
+              {entry.books.map((b) => (
+                <li key={b.title}>
+                  <Citation book={b} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
       {entry.roles?.map((role) => (
-        <RoleBlock key={role.title} role={role} />
+        <RoleBlock
+          key={role.title}
+          role={role}
+          collapse={entry.collapseDetails ?? false}
+        />
       ))}
     </div>
   );

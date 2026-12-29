@@ -4,6 +4,7 @@
     "org": "オムロンサイニックエックス株式会社",
     "note": "生命科学の実験を行うフィジカルAIの構築に向けたデータ収集を主な目的として、研究者が実験の様子を簡単に撮影し、振り返りを行えるシステムを開発しています。",
     "current": true,
+    "collapseDetails": true,
     "roles": [
       {
         "title": "FDE",
@@ -97,11 +98,42 @@
   {
     "date": "2019.04~2022.03",
     "org": "東京大学大学院数理科学研究科",
-    "note": "数論幾何学と概均質ベクトル空間の研究に従事。修士号を取得。"
+    "note": "数論幾何学と概均質ベクトル空間の研究に従事。修士号を取得。",
+    "books": [
+      {
+        "author": "Lei Fu",
+        "title": "Etale Cohomology Theory",
+        "series": "Nankai Tracts in Mathematics 13",
+        "publisher": "World Scientific",
+        "year": 2011
+      },
+      {
+        "author": "木村達雄",
+        "title": "概均質ベクトル空間",
+        "publisher": "岩波書店",
+        "year": 1998
+      }
+    ]
   },
   {
     "date": "2015.04~2019.03",
     "org": "早稲田大学基幹理工学部数学科",
-    "note": "数学を専攻し、代数的整数論や代数幾何学を中心に学ぶ。"
+    "note": "数学を専攻し、代数的整数論や代数幾何学を中心に学ぶ。",
+    "books": [
+      {
+        "author": "Jürgen Neukirch",
+        "title": "Algebraic Number Theory",
+        "series": "Grundlehren der mathematischen Wissenschaften 322",
+        "publisher": "Springer",
+        "year": 1999
+      },
+      {
+        "author": "Qing Liu",
+        "title": "Algebraic Geometry and Arithmetic Curves",
+        "series": "Oxford Graduate Texts in Mathematics 6",
+        "publisher": "Oxford University Press",
+        "year": 2002
+      }
+    ]
   }
 ]

@@ -28,12 +28,22 @@ export interface ExperienceRole {
   publications?: string[];
 }
 
+export interface Book {
+  author: string;
+  title: string;
+  series?: string;
+  publisher: string;
+  year: number;
+}
+
 export interface ExperienceEntry {
   date: string;
   org: string;
   note: string;
   current?: boolean;
+  collapseDetails?: boolean;
   roles?: ExperienceRole[];
+  books?: Book[];
 }
 
 export interface PublicationVenue {

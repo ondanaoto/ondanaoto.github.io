@@ -100,15 +100,18 @@ describe("Trajectory", () => {
     expect(within(dialog).getByText("SWE")).toBeInTheDocument();
 
     const research = jobs[0].closest("section")!;
-    const papers = within(research).getByRole("button", {
-      name: "関連する研究実績（1件）",
-    });
-    const panel = document.getElementById(
-      papers.getAttribute("aria-controls")!,
-    )!;
     expect(
-      within(panel).getByRole("link", { name: "AITP2024", hidden: true }),
-    ).toBeInTheDocument();
+      within(research).getByRole("heading", {
+        level: 4,
+        name: "関連する研究実績",
+      }),
+    ).toBeVisible();
+    expect(
+      within(research).getByRole("link", { name: "AITP2024" }),
+    ).toBeVisible();
+    expect(
+      within(dialog).queryByRole("button", { expanded: false }),
+    ).toBeNull();
 
     expect(
       within(jobs[1].closest("section")!).getByRole("link", {
@@ -122,7 +125,7 @@ describe("Trajectory", () => {
     ).toHaveAttribute("href", "https://youtu.be/5wV8qS66piQ");
   });
 
-  it("shows the main experience of a role in a closed disclosure", () => {
+  it("shows the main experience of a role openly", () => {
     render(<Trajectory />);
     fireEvent.click(
       screen.getByRole("button", { name: "インタープリズム株式会社" }),
@@ -136,17 +139,19 @@ describe("Trajectory", () => {
     expect(
       within(dialog).getByText("バックエンドエンジニア（SIer）"),
     ).toBeInTheDocument();
-    const toggle = within(dialog).getByRole("button", { name: "主な経験" });
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    const panel = document.getElementById(
-      toggle.getAttribute("aria-controls")!,
-    )!;
+    const highlights = within(dialog).getByRole("heading", {
+      level: 4,
+      name: "主な経験",
+    });
     expect(
-      within(panel).getAllByRole("listitem", { hidden: true }),
+      within(highlights.closest("section")!).getAllByRole("listitem"),
     ).toHaveLength(2);
+    expect(
+      within(dialog).queryByRole("button", { expanded: false }),
+    ).toBeNull();
   });
 
-  it("shows the plain description for entries without roles", () => {
+  it("shows the description and the books read for entries without roles", () => {
     render(<Trajectory />);
     fireEvent.click(
       screen.getByRole("button", { name: "東京大学大学院数理科学研究科" }),
@@ -155,9 +160,23 @@ describe("Trajectory", () => {
       name: "東京大学大学院数理科学研究科",
     });
     expect(
-      within(dialog).queryByRole("heading", { level: 3 }),
-    ).not.toBeInTheDocument();
-    expect(within(dialog).getByText(/概均質ベクトル空間/)).toBeInTheDocument();
+      within(dialog).getByText(
+        "数論幾何学と概均質ベクトル空間の研究に従事。修士号を取得。",
+      ),
+    ).toBeVisible();
+    const books = within(dialog).getByRole("heading", { level: 3 });
+    expect(books).toHaveTextContent("主に読んでいた本");
+    expect(
+      within(books.closest("section")!)
+        .getAllByRole("listitem")
+        .map((li) => li.textContent),
+    ).toEqual([
+      "Lei Fu, Etale Cohomology Theory, Nankai Tracts in Mathematics 13, World Scientific, 2011.",
+      "木村達雄『概均質ベクトル空間』岩波書店, 1998.",
+    ]);
+    expect(
+      within(dialog).queryByRole("button", { expanded: false }),
+    ).toBeNull();
   });
 
   it("has carousel controls", () => {
