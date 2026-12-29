@@ -284,34 +284,52 @@ body {
   outline: none;
 }
 
-.retro .retro-disclosure > summary {
+.retro .retro-disclosure > button {
   display: flex;
-  width: fit-content;
   align-items: center;
   gap: 0.25rem;
-  list-style: none;
+  text-align: left;
   cursor: pointer;
   border-radius: 4px;
 }
-.retro .retro-disclosure > summary::-webkit-details-marker {
-  display: none;
-}
-.retro .retro-disclosure > summary:hover {
+.retro .retro-disclosure > button:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.retro .retro-disclosure > summary:focus-visible {
+.retro .retro-disclosure > button:focus-visible {
   outline: 2px solid var(--retro-ink);
   outline-offset: 2px;
 }
-.retro .retro-disclosure > summary svg {
-  transition: transform 150ms ease;
+.retro .retro-disclosure > button svg {
+  transition: transform 250ms ease;
 }
-.retro .retro-disclosure[open] > summary svg {
+.retro .retro-disclosure[data-open] > button svg {
   transform: rotate(90deg);
 }
+/* Rows animate from 0fr to 1fr; visibility flips at the start of opening
+   and the end of closing, so a closed panel is out of the tab order. */
+.retro .retro-disclosure-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 280ms ease,
+    opacity 220ms ease,
+    visibility 280ms;
+}
+.retro .retro-disclosure[data-open] > .retro-disclosure-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+.retro .retro-disclosure-panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
 @media (prefers-reduced-motion: reduce) {
-  .retro .retro-disclosure > summary svg {
+  .retro .retro-disclosure > button svg,
+  .retro .retro-disclosure-panel {
     transition: none;
   }
 }

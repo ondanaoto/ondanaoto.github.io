@@ -39,10 +39,13 @@ describe("Trajectory", () => {
     ).toBeVisible();
 
     const fde = roles[0].closest("section")!;
-    const values = within(fde)
-      .getByText("心がけていること")
-      .closest("details")!;
-    expect(values).not.toHaveAttribute("open");
+    const valuesToggle = within(fde).getByRole("button", {
+      name: "心がけていること",
+    });
+    expect(valuesToggle).toHaveAttribute("aria-expanded", "false");
+    const values = document.getElementById(
+      valuesToggle.getAttribute("aria-controls")!,
+    )!;
     expect(
       within(values)
         .getAllByRole("heading", { level: 4, hidden: true })
@@ -53,10 +56,13 @@ describe("Trajectory", () => {
     ).toHaveTextContent("ORMによる自動コード生成");
 
     const swe = roles[1].closest("section")!;
-    const related = within(swe)
-      .getByText("関連する研究実績（3件）")
-      .closest("details")!;
-    expect(related).not.toHaveAttribute("open");
+    const relatedToggle = within(swe).getByRole("button", {
+      name: "関連する研究実績（3件）",
+    });
+    expect(relatedToggle).toHaveAttribute("aria-expanded", "false");
+    const related = document.getElementById(
+      relatedToggle.getAttribute("aria-controls")!,
+    )!;
     expect(
       within(related).getByRole("link", { name: "NLP2025", hidden: true }),
     ).toHaveAttribute("href", expect.stringContaining("llm-jp.github.io"));
@@ -67,8 +73,11 @@ describe("Trajectory", () => {
       3,
     );
 
-    fireEvent.click(within(related).getByText("関連する研究実績（3件）"));
-    expect(related).toHaveAttribute("open");
+    fireEvent.click(relatedToggle);
+    expect(relatedToggle).toHaveAttribute("aria-expanded", "true");
+    expect(related.closest(".retro-disclosure")).toHaveAttribute("data-open");
+    fireEvent.click(relatedToggle);
+    expect(relatedToggle).toHaveAttribute("aria-expanded", "false");
 
     fireEvent.click(within(dialog).getByRole("button", { name: "閉じる" }));
     expect(dialog).not.toHaveAttribute("open");

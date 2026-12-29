@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import experience from "@/content/experience.json";
 import publications from "@/content/publications.json";
@@ -42,14 +42,26 @@ function Disclosure({
   label: string;
   children: ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
   return (
-    <details className="retro-disclosure mt-3">
-      <summary className="font-mono text-[0.8125rem]">
+    <div className="retro-disclosure mt-3" data-open={open || undefined}>
+      <button
+        type="button"
+        className="font-mono text-[0.8125rem]"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((o) => !o)}
+      >
         <ChevronRight aria-hidden="true" className="size-4 shrink-0" />
         {label}
-      </summary>
-      <div className="mt-3 space-y-4 pb-1">{children}</div>
-    </details>
+      </button>
+      <div id={panelId} className="retro-disclosure-panel">
+        <div>
+          <div className="space-y-4 pt-3 pb-1">{children}</div>
+        </div>
+      </div>
+    </div>
   );
 }
 
