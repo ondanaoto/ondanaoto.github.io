@@ -47,7 +47,36 @@
   {
     "date": "2023.10~2024.07",
     "org": "フリーランス",
-    "note": "フリーランスとして動画広告制作やGo・TypeScript・PostgreSQL・Dockerを用いたシステム開発に従事。"
+    "note": "Lean4とLLMを用いた自動定理証明の研究開発、TypeScript・Go・PostgreSQL・Dockerを用いたシステム開発、Lean4の宣伝活動の業務委託を並行して受けていました。",
+    "roles": [
+      {
+        "title": "自動定理証明の研究開発",
+        "role": "SWE・PM",
+        "summary": "Lean4とLLMを用いた自動定理証明の研究開発の業務委託を受けていました。",
+        "publications": ["AITP2024"]
+      },
+      {
+        "title": "システム開発",
+        "role": "SWE",
+        "summary": "TypeScript・Go・PostgreSQL・Dockerを用いたシステム開発の業務委託を受けていました。ここで学んだ技術構成をもとに Math4X を開発しました。",
+        "links": [
+          {
+            "label": "Math4X を開く",
+            "href": "https://math4x.com/"
+          }
+        ]
+      },
+      {
+        "title": "Lean4の宣伝活動",
+        "summary": "数学の形式検証を行うことのできるプログラミング言語 Lean4 を宣伝する活動の業務委託を受けていました。Lean4に入門する動画は9000回以上再生されています。",
+        "links": [
+          {
+            "label": "入門動画を見る",
+            "href": "https://youtu.be/5wV8qS66piQ"
+          }
+        ]
+      }
+    ]
   },
   {
     "date": "2022.04~2023.09",

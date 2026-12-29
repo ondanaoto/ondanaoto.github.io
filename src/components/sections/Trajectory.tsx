@@ -69,11 +69,19 @@ function Disclosure({
 
 function RoleBlock({ role }: { role: ExperienceRole }) {
   const items = relatedPapers(role.publications ?? []);
+  const meta = [role.period, role.role].filter(Boolean).join(" / ");
   return (
     <section className="border-l-2 border-[var(--retro-ink)] pl-4 md:pl-5">
-      <p className="font-mono text-[0.8125rem] text-mute">{role.period}</p>
+      {meta && <p className="font-mono text-[0.8125rem] text-mute">{meta}</p>}
       <h3 className="text-[1.25rem] font-black leading-snug">{role.title}</h3>
       <p className="mt-1.5 text-[1.0625rem] leading-[1.8]">{role.summary}</p>
+      {role.links?.map((link) => (
+        <p key={link.href} className="mt-1.5 text-[0.9375rem]">
+          <a href={link.href} target="_blank" rel="noopener noreferrer">
+            {link.label} ↗
+          </a>
+        </p>
+      ))}
       {role.values && (
         <Disclosure label="心がけていること">
           <ValueGroupList groups={role.values} level={4} />

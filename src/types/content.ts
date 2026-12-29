@@ -19,8 +19,10 @@ export interface ValueGroup {
 
 export interface ExperienceRole {
   title: string;
-  period: string;
+  period?: string;
+  role?: string;
   summary: string;
+  links?: { label: string; href: string }[];
   values?: ValueGroup[];
   publications?: string[];
 }

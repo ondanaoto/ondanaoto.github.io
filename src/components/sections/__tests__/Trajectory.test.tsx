@@ -86,6 +86,42 @@ describe("Trajectory", () => {
     expect(dialog).not.toHaveAttribute("open");
   });
 
+  it("lists the parallel freelance jobs with their role, papers and links", () => {
+    render(<Trajectory />);
+    fireEvent.click(screen.getByRole("button", { name: "フリーランス" }));
+    const dialog = screen.getByRole("dialog", { name: "フリーランス" });
+    const jobs = within(dialog).getAllByRole("heading", { level: 3 });
+    expect(jobs.map((h) => h.textContent)).toEqual([
+      "自動定理証明の研究開発",
+      "システム開発",
+      "Lean4の宣伝活動",
+    ]);
+    expect(within(dialog).getByText("SWE・PM")).toBeInTheDocument();
+    expect(within(dialog).getByText("SWE")).toBeInTheDocument();
+
+    const research = jobs[0].closest("section")!;
+    const papers = within(research).getByRole("button", {
+      name: "関連する研究実績（1件）",
+    });
+    const panel = document.getElementById(
+      papers.getAttribute("aria-controls")!,
+    )!;
+    expect(
+      within(panel).getByRole("link", { name: "AITP2024", hidden: true }),
+    ).toBeInTheDocument();
+
+    expect(
+      within(jobs[1].closest("section")!).getByRole("link", {
+        name: "Math4X を開く ↗",
+      }),
+    ).toHaveAttribute("href", "https://math4x.com/");
+
+    const lean = jobs[2].closest("section")!;
+    expect(
+      within(lean).getByRole("link", { name: "入門動画を見る ↗" }),
+    ).toHaveAttribute("href", "https://youtu.be/5wV8qS66piQ");
+  });
+
   it("shows the plain description for entries without roles", () => {
     render(<Trajectory />);
     fireEvent.click(
