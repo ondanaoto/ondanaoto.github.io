@@ -4,6 +4,7 @@ import {
   formatYearMonth,
   parsePeriod,
   periodIndexAt,
+  positionAt,
   timeAtPosition,
 } from "../period";
 
@@ -56,5 +57,30 @@ describe("timeAtPosition", () => {
     [0, 1, 2].forEach((i) =>
       expect(periodIndexAt(periods, timeAtPosition(anchors, i))).toBe(i),
     );
+  });
+});
+
+describe("positionAt", () => {
+  const stops = [0, 154, 510, 866, 1024];
+
+  it("is the card index at each stop", () => {
+    expect(stops.map((x) => positionAt(stops, x))).toEqual([0, 1, 2, 3, 4]);
+  });
+
+  it("interpolates between stops and clamps outside them", () => {
+    expect(positionAt(stops, 332)).toBeCloseTo(1.5);
+    expect(positionAt(stops, 945)).toBeCloseTo(3.5);
+    expect(positionAt(stops, -10)).toBe(0);
+    expect(positionAt(stops, 2000)).toBe(4);
+  });
+
+  it("treats a scroll offset within the tolerance as the stop itself", () => {
+    expect(positionAt([0, 251.5, 524], 251, 1)).toBe(1);
+    expect(positionAt([0, 251.5, 524], 251)).toBeLessThan(1);
+  });
+
+  it("does not divide by zero when stops coincide", () => {
+    expect(positionAt([0, 0, 0], 0)).toBe(0);
+    expect(positionAt([0, 100, 100], 100)).toBe(1);
   });
 });

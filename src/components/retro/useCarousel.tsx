@@ -4,10 +4,14 @@ import { prefersReducedMotion } from "@/lib/motion";
 
 const GAP_PX = 20;
 
-export function useCarousel() {
+export function useCarousel(onStep?: (dir: 1 | -1) => void) {
   const trackRef = useRef<HTMLUListElement>(null);
 
   const scroll = (dir: 1 | -1) => {
+    if (onStep) {
+      onStep(dir);
+      return;
+    }
     const el = trackRef.current;
     if (!el?.scrollBy) return;
     const card = el.querySelector("li");

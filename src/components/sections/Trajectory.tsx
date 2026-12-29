@@ -17,9 +17,11 @@ import {
   anchorTimes,
   parsePeriod,
   periodIndexAt,
+  positionAt,
   timeAtPosition,
 } from "@/lib/period";
 import { prefersReducedMotion } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 import Section from "./Section";
 import TimelineBar from "./TimelineBar";
 import { ValueGroupList } from "./ProfileParts";
@@ -118,15 +120,24 @@ function ExperienceDetail({ entry }: { entry: ExperienceEntry }) {
   );
 }
 
-function trackGeometry(el: HTMLUListElement) {
-  const cards = el.querySelectorAll<HTMLLIElement>("li[data-card]");
-  const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0;
-  const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 0;
-  return { pad, step };
+function cardStops(el: HTMLUListElement) {
+  const max = el.scrollWidth - el.clientWidth;
+  const origin =
+    el.getBoundingClientRect().left + el.clientLeft - el.scrollLeft;
+  return [...el.querySelectorAll<HTMLLIElement>("li[data-card]")].map((li) => {
+    const r = li.getBoundingClientRect();
+    const centred = r.left - origin + r.width / 2 - el.clientWidth / 2;
+    return Math.min(Math.max(centred, 0), max);
+  });
 }
 
 export default function Trajectory() {
-  const { trackRef, controls } = useCarousel();
+  const { trackRef, controls } = useCarousel((dir) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const here = Math.round(positionAt(cardStops(el), el.scrollLeft));
+    scrollToEntry(Math.min(Math.max(here + dir, 0), entries.length - 1));
+  });
   const [selected, setSelected] = useState<number | null>(null);
   const [position, setPosition] = useState(0);
   const [highlighted, setHighlighted] = useState<number | null>(null);
@@ -142,18 +153,14 @@ export default function Trajectory() {
   const handleScroll = () => {
     const el = trackRef.current;
     if (!el) return;
-    const { pad, step } = trackGeometry(el);
-    if (step <= 0) return;
-    const p = (el.scrollLeft - pad) / step;
-    setPosition(Math.min(Math.max(p, 0), entries.length - 1));
+    setPosition(positionAt(cardStops(el), el.scrollLeft, 1));
   };
 
   const scrollToEntry = (i: number) => {
     const el = trackRef.current;
     if (!el?.scrollTo) return;
-    const { pad, step } = trackGeometry(el);
     el.scrollTo({
-      left: pad + i * step,
+      left: cardStops(el)[i],
       behavior: prefersReducedMotion() ? "auto" : "smooth",
     });
   };
@@ -179,7 +186,7 @@ export default function Trajectory() {
           <li
             key={e.date}
             data-card
-            className={carouselItemClass}
+            className={cn(carouselItemClass, "snap-center")}
             onMouseEnter={() => setHighlighted(i)}
             onMouseLeave={() => setHighlighted(null)}
           >
@@ -218,10 +225,6 @@ export default function Trajectory() {
             </div>
           </li>
         ))}
-        <li
-          aria-hidden="true"
-          className="w-[calc(15%-1rem)] shrink-0 md:w-[calc(100%-22rem)]"
-        />
       </ul>
       <RetroDialog
         open={entry !== null}

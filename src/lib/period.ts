@@ -53,3 +53,16 @@ export function periodIndexAt(periods: Period[], t: number): number {
   });
   return best;
 }
+
+export function positionAt(stops: number[], x: number, tolerance = 0): number {
+  const near = stops.findIndex((stop) => Math.abs(x - stop) <= tolerance);
+  if (near >= 0) return near;
+  if (stops.length === 0 || x <= stops[0]) return 0;
+  for (let i = 1; i < stops.length; i++) {
+    if (x <= stops[i]) {
+      const span = stops[i] - stops[i - 1];
+      return span > 0 ? i - 1 + (x - stops[i - 1]) / span : i;
+    }
+  }
+  return stops.length - 1;
+}
