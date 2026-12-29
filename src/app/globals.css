@@ -130,9 +130,12 @@ body {
   font-size: 0.75rem;
   letter-spacing: 0.04em;
 }
+/* Whole pixels: with a fractional size the dots land on fractional x
+   positions and pixel snapping draws them 11px or 12px wide. */
 .retro-titlebar .dot {
-  width: 0.7rem;
-  height: 0.7rem;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
   border: 1.5px solid var(--retro-ink);
   border-radius: 9999px;
   background: var(--retro-panel);
