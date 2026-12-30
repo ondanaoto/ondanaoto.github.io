@@ -1,0 +1,108 @@
+{
+  "amazonTag": "ondanaoto-22",
+  "books": [
+    {
+      "isbn": "9784296118977",
+      "title": "ギーク思考",
+      "subtitle": "圧倒的な結果を出す型破りな思考法",
+      "author": "アンドリュー・マカフィー",
+      "translation": "小川敏子訳",
+      "publisher": "日本経済新聞出版",
+      "year": 2025,
+      "cover": "/books/9784296118977.jpg",
+      "obi": "シリコンバレー流「スタートアップ1日目のスピードを保ち、大人数の力を束ね、正しく進む方法」。なるほど、これは真似したい。"
+    },
+    {
+      "isbn": "9784837957461",
+      "title": "GIVE & TAKE",
+      "subtitle": "「与える人」こそ成功する時代",
+      "author": "アダム・グラント",
+      "translation": "楠木建監訳",
+      "publisher": "三笠書房",
+      "year": 2014,
+      "cover": "/books/9784837957461.jpg"
+    },
+    {
+      "isbn": "9784295402121",
+      "title": "最高の体調",
+      "subtitle": "100の科学的メソッドと40の体験的スキルから編み出した",
+      "author": "鈴木祐",
+      "publisher": "クロスメディア・パブリッシング",
+      "year": 2018,
+      "cover": "/books/9784295402121.jpg"
+    },
+    {
+      "isbn": "9784163917689",
+      "title": "世界一流エンジニアの思考法",
+      "author": "牛尾剛",
+      "publisher": "文藝春秋",
+      "year": 2023,
+      "cover": "/books/9784163917689.jpg"
+    },
+    {
+      "isbn": "9784062196338",
+      "title": "イーロン・マスク",
+      "subtitle": "未来を創る男",
+      "author": "アシュリー・バンス",
+      "translation": "斎藤栄一郎訳",
+      "publisher": "講談社",
+      "year": 2015,
+      "cover": "/books/9784062196338.jpg"
+    },
+    {
+      "isbn": "9784106109690",
+      "title": "ドーパミン中毒",
+      "author": "アンナ・レンブケ",
+      "translation": "恩蔵絢子訳",
+      "publisher": "新潮社",
+      "series": "新潮新書",
+      "year": 2022,
+      "cover": "/books/9784106109690.jpg"
+    },
+    {
+      "isbn": "9784865284751",
+      "title": "作り方を作る",
+      "author": "佐藤雅彦",
+      "publisher": "左右社",
+      "year": 2025,
+      "cover": "/books/9784865284751.jpg"
+    },
+    {
+      "isbn": "9784822288778",
+      "title": "RANGE（レンジ）",
+      "subtitle": "知識の「幅」が最強の武器になる",
+      "author": "デイビッド・エプスタイン",
+      "translation": "東方雅美訳",
+      "publisher": "日経BP",
+      "year": 2020,
+      "cover": "/books/9784822288778.jpg"
+    },
+    {
+      "isbn": "9784814920679",
+      "title": "超習慣術",
+      "subtitle": "短期間で〝よい習慣〟が身につき、人生が思い通りになる！",
+      "author": "メンタリストDaiGo",
+      "publisher": "ゴマブックス",
+      "year": 2019,
+      "cover": "/books/9784814920679.jpg"
+    },
+    {
+      "isbn": "9784480093585",
+      "title": "情報理論",
+      "author": "甘利俊一",
+      "publisher": "筑摩書房",
+      "series": "ちくま学芸文庫",
+      "year": 2011,
+      "cover": "/books/9784480093585.jpg"
+    },
+    {
+      "isbn": "9784865014228",
+      "title": "岩田さん",
+      "subtitle": "岩田聡はこんなことを話していた。",
+      "author": "ほぼ日刊イトイ新聞 編",
+      "publisher": "ほぼ日",
+      "year": 2019,
+      "cover": "/books/9784865014228.jpg"
+    }
+  ]
+}

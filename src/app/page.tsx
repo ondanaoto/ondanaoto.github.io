@@ -5,6 +5,7 @@ import Values from "@/components/sections/Values";
 import Trajectory from "@/components/sections/Trajectory";
 import Projects from "@/components/sections/Projects";
 import Research from "@/components/sections/Research";
+import Bookshelf from "@/components/sections/Bookshelf";
 import Footer from "@/components/sections/Footer";
 
 export default function Page() {
@@ -22,6 +23,7 @@ export default function Page() {
         <Trajectory />
         <Projects />
         <Research />
+        <Bookshelf />
       </main>
       <div className="mx-auto max-w-[56rem] px-5 pb-16 md:px-10">
         <Footer />

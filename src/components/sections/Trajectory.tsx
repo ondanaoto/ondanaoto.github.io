@@ -3,7 +3,6 @@ import { ChevronRight } from "lucide-react";
 import experience from "@/content/experience.json";
 import publications from "@/content/publications.json";
 import type {
-  Book,
   ExperienceEntry,
   ExperienceRole,
   PublicationEntry,
@@ -23,6 +22,7 @@ import {
 } from "@/lib/period";
 import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import Citation from "./Citation";
 import Section from "./Section";
 import TimelineBar from "./TimelineBar";
 import { ValueGroupList } from "./ProfileParts";
@@ -36,25 +36,6 @@ function relatedPapers(venues: string[]) {
     const venue = paper?.venues.find((v) => v.label === label);
     return paper && venue ? [{ paper, venue }] : [];
   });
-}
-
-function Citation({ book }: { book: Book }) {
-  if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(book.title)) {
-    return (
-      <>
-        {book.author}『<cite className="not-italic">{book.title}</cite>』
-        {book.publisher}, {book.year}.
-      </>
-    );
-  }
-  return (
-    <>
-      {book.author}, <cite className="italic">{book.title}</cite>,{" "}
-      {book.edition && `${book.edition}, `}
-      {book.series && `${book.series}, `}
-      {book.publisher}, {book.year}.
-    </>
-  );
 }
 
 function Disclosure({

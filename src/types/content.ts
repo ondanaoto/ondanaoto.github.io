@@ -37,6 +37,19 @@ export interface Book {
   year: number;
 }
 
+export interface ShelfBook extends Book {
+  subtitle?: string;
+  translation?: string;
+  isbn: string;
+  obi?: string;
+  cover?: string;
+}
+
+export interface Bookshelf {
+  amazonTag: string;
+  books: ShelfBook[];
+}
+
 export interface ExperienceEntry {
   date: string;
   org: string;

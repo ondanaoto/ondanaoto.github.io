@@ -337,6 +337,105 @@ body {
   }
 }
 
+/* 本棚: covers stand side by side at one height, each as wide as its own
+   proportions make it, so no cover is cropped. Hovering a cover with a mouse, or
+   reaching it from the keyboard, floats its obi comment above it in a
+   speech bubble; a click opens the book's dialog, which ends in the obi.
+   The bubble casts a drop-shadow rather than a box-shadow so that its tail
+   gets the same offset shadow as its body.
+   Each cover is drawn at 2:3 first; once the saved image loads it
+   replaces the drawing at its own proportions, so a missing or slow image
+   never leaves a blank and a loaded one is never cropped. */
+.retro .book-cover {
+  overflow: hidden;
+  background: var(--retro-panel);
+  border: 2px solid var(--retro-ink);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 var(--retro-ink);
+}
+.retro .book-spine {
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+.retro .book-spine:hover,
+.retro .book-spine:focus-visible {
+  transform: translateY(-6px);
+}
+.retro .book-spine:focus-visible {
+  outline: none;
+}
+.retro .book-spine:focus-visible .book-cover {
+  outline: 3px solid var(--retro-ink);
+  outline-offset: 3px;
+}
+.retro .book-drawn {
+  background: var(--retro-ink);
+  color: var(--retro-panel);
+  text-align: left;
+}
+.retro .book-drawn-stripe {
+  display: block;
+  height: 0.5rem;
+  margin-inline: -1rem;
+  background: var(--retro-bg);
+}
+.retro .book-hint {
+  position: absolute;
+  z-index: 20;
+  padding: 0.75rem 0.875rem;
+  background: var(--retro-bg);
+  border: 2px solid var(--retro-ink);
+  border-radius: 8px;
+  filter: drop-shadow(3px 3px 0 var(--retro-ink));
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.75;
+  pointer-events: none;
+  transform: translateY(calc(-100% - 18px));
+  animation: book-hint-in 140ms ease-out;
+}
+.retro .book-hint::after {
+  content: "";
+  position: absolute;
+  left: var(--tail-x);
+  bottom: -8px;
+  width: 14px;
+  height: 14px;
+  background: var(--retro-bg);
+  border-right: 2px solid var(--retro-ink);
+  border-bottom: 2px solid var(--retro-ink);
+  transform: translateX(-50%) rotate(45deg);
+}
+@keyframes book-hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-100% - 10px));
+  }
+}
+.retro .book-obi {
+  margin-inline: -1.5rem;
+  padding: 1rem 1.5rem;
+  background: var(--retro-bg);
+  border-top: 2px solid var(--retro-ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+@media (min-width: 48rem) {
+  .retro .book-obi {
+    margin-inline: -2rem;
+    padding: 1.25rem 2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro .book-spine {
+    transition: none;
+  }
+  .retro .book-hint {
+    animation: none;
+  }
+}
+
 .retro .retro-dialog {
   width: min(44rem, calc(100% - 2rem));
   max-height: calc(100svh - 3rem);

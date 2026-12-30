@@ -14,7 +14,7 @@ describe("Hero", () => {
       ["経歴", "#trajectory"],
       ["個人開発", "#projects"],
       ["研究実績", "#research"],
-      ["スキル", "#skills"],
+      ["本棚", "#bookshelf"],
     ];
     for (const [label, href] of expected) {
       expect(screen.getByRole("link", { name: label })).toHaveAttribute(
