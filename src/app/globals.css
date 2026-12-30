@@ -342,7 +342,13 @@ body {
    reaching it from the keyboard, floats its obi comment above it in a
    speech bubble; a click opens the book's dialog, which ends in the obi.
    The bubble casts a drop-shadow rather than a box-shadow so that its tail
-   gets the same offset shadow as its body.
+   gets the same offset shadow as its body. The tail is two right-angled
+   triangles: an ink one hanging from the bubble's bottom border and, on
+   top of it, a background-coloured one whose tip sits 2√2 ≈ 2.83px higher,
+   which leaves the ink 2px thick across each side. The inner one starts
+   1px inside the bubble so that it cuts the bottom border exactly along
+   the inner edges of the V. Both are placed from the padding box, hence
+   the 2px border taken off --tail-x, which is measured from the border.
    Each cover is drawn at 2:3 first; once the saved image loads it
    replaces the drawing at its own proportions, so a missing or slow image
    never leaves a blank and a loaded one is never cropped. */
@@ -391,25 +397,33 @@ body {
   font-weight: 700;
   line-height: 1.75;
   pointer-events: none;
-  transform: translateY(calc(-100% - 18px));
+  transform: translateY(calc(-100% - 19px));
   animation: book-hint-in 140ms ease-out;
 }
+.retro .book-hint::before,
 .retro .book-hint::after {
   content: "";
   position: absolute;
-  left: var(--tail-x);
-  bottom: -8px;
-  width: 14px;
-  height: 14px;
+  left: calc(var(--tail-x) - 2px);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: translateX(-50%);
+}
+.retro .book-hint::before {
+  top: 100%;
+  width: 24px;
+  height: 12px;
+  background: var(--retro-ink);
+}
+.retro .book-hint::after {
+  top: calc(100% - 1px);
+  width: 20.34px;
+  height: 10.17px;
   background: var(--retro-bg);
-  border-right: 2px solid var(--retro-ink);
-  border-bottom: 2px solid var(--retro-ink);
-  transform: translateX(-50%) rotate(45deg);
 }
 @keyframes book-hint-in {
   from {
     opacity: 0;
-    transform: translateY(calc(-100% - 10px));
+    transform: translateY(calc(-100% - 11px));
   }
 }
 .retro .book-obi {
