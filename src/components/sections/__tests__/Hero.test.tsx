@@ -21,6 +21,5 @@ describe("Hero", () => {
         .getAllByRole("link")
         .map((a) => [a.textContent, a.getAttribute("href")]),
     ).toEqual(expected);
-    expect(screen.queryByRole("link", { name: "Log" })).not.toBeInTheDocument();
   });
 });
