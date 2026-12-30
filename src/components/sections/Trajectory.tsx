@@ -334,7 +334,6 @@ export default function Trajectory() {
             label={(e) => e.org}
             prevLabel="前の経歴"
             nextLabel="次の経歴"
-            overlayControls
             controlsClassName="top-6 right-6 md:top-8 md:right-8"
           >
             {(e, i) => <ExperienceDetail entry={e} index={i} />}

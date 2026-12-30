@@ -498,8 +498,9 @@ body {
    pull springs back, and a pull past either end gives a little before it
    returns. The window keeps its size while the pages turn: it is as tall
    as the tallest page, up to the screen, and each page scrolls on its own
-   below the ‹ › buttons. Only vertical panning is left to the browser, so
-   a page still scrolls up and down. */
+   beneath the ‹ ›, which float where each dialog puts them (flanking the
+   cover on a phone, on the thumbnail, beside the period). Only vertical
+   panning is left to the browser, so a page still scrolls up and down. */
 .retro .retro-dialog-body:has(> .retro-pager) {
   display: flex;
   flex-direction: column;
@@ -522,10 +523,9 @@ body {
   min-height: 0;
   will-change: transform;
 }
-/* The ‹ › can float over the top of the pages (the 個人開発 thumbnails).
-   There a see-through disabled button would let the picture or the text
-   scrolled beneath it show through, so it stays solid and only its arrow
-   fades. */
+/* The ‹ › float over the pages, so a see-through disabled button would
+   let the picture or the text beneath it show through: it stays solid and
+   only its arrow fades. */
 .retro .retro-pager-float .retro-icon-button[aria-disabled="true"] {
   opacity: 1;
 }

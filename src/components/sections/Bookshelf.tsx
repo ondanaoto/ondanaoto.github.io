@@ -128,11 +128,11 @@ function BookPage({ book }: { book: ShelfBook }) {
     <>
       <div
         className={cn(
-          "flex flex-1 flex-col gap-6 px-6 pt-5 pb-6 sm:flex-row sm:items-start md:px-8",
+          "flex flex-1 flex-col gap-6 px-6 pt-5 pb-6 md:flex-row md:items-start md:px-8 md:pt-[5.25rem]",
           !book.obi && "md:pb-8",
         )}
       >
-        <div className="flex h-[18rem] shrink-0 justify-center sm:w-[13.5rem] md:h-[22rem] md:w-[16.5rem]">
+        <div className="flex h-[18rem] shrink-0 justify-center md:h-[22rem] md:w-[16.5rem]">
           <BookCover book={book} large />
         </div>
         <div className="min-w-0">
@@ -259,6 +259,7 @@ export default function Bookshelf() {
             label={fullTitle}
             prevLabel="前の本"
             nextLabel="次の本"
+            controlsClassName="top-[9rem] right-[max(0.5rem,calc(50%_-_10rem))] left-[max(0.5rem,calc(50%_-_10rem))] justify-between md:top-6 md:right-8 md:left-auto"
           >
             {(b) => <BookPage book={b} />}
           </RetroPager>

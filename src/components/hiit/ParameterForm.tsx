@@ -130,7 +130,7 @@ export function ParameterForm({
   };
 
   return (
-    <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3">
+    <div className="grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-3">
       {fields.map(({ key, label, unit, min, color, isTime }) => (
         <div key={key} className="space-y-2">
           <div className="flex items-center gap-2 text-[0.875rem] font-bold">

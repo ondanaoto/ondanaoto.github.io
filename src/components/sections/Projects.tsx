@@ -131,7 +131,6 @@ export default function Projects() {
             label={(p) => p.name}
             prevLabel="前の作品"
             nextLabel="次の作品"
-            overlayControls
           >
             {(p, i) => <ProjectDetail project={p} index={i} />}
           </RetroPager>
