@@ -1,18 +1,16 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import bookshelf from "@/content/bookshelf.json";
 import type { Bookshelf as BookshelfData, ShelfBook } from "@/types/content";
 import RetroDialog from "@/components/retro/RetroDialog";
 import { useCarousel } from "@/components/retro/useCarousel";
-import { usePager } from "@/components/retro/usePager";
+import RetroPager from "@/components/retro/RetroPager";
 import { placeBubble } from "@/lib/bubble";
 import { amazonUrl } from "@/lib/isbn";
 import { cn } from "@/lib/utils";
 import Section from "./Section";
 
 const shelf = bookshelf as BookshelfData;
-const LAST = shelf.books.length - 1;
 const HINT_ID = "bookshelf-hint";
 const HINT_SIZES = { maxWidth: 320, minWidth: 200, margin: 12 };
 
@@ -183,62 +181,6 @@ function BookPage({ book }: { book: ShelfBook }) {
   );
 }
 
-function BookPager({
-  index,
-  onIndex,
-}: {
-  index: number;
-  onIndex: (index: number) => void;
-}) {
-  const { viewportRef, trackRef, turn } = usePager(
-    shelf.books.length,
-    index,
-    onIndex,
-  );
-
-  return (
-    <>
-      <p aria-live="polite" className="sr-only">
-        {fullTitle(shelf.books[index])}
-      </p>
-      <div className="flex justify-end gap-3 px-6 pt-5 md:px-8 md:pt-6">
-        <button
-          type="button"
-          className="retro-icon-button"
-          aria-label="前の本"
-          aria-disabled={index === 0}
-          onClick={() => turn(-1)}
-        >
-          <ChevronLeft className="size-5" strokeWidth={3} aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className="retro-icon-button"
-          aria-label="次の本"
-          aria-disabled={index === LAST}
-          onClick={() => turn(1)}
-        >
-          <ChevronRight className="size-5" strokeWidth={3} aria-hidden="true" />
-        </button>
-      </div>
-      <div ref={viewportRef} className="book-pager overflow-hidden">
-        <div ref={trackRef} className="book-pager-track flex">
-          {shelf.books.map((b, i) => (
-            <div
-              key={b.isbn}
-              className="flex w-full shrink-0 flex-col"
-              inert={i !== index}
-              aria-hidden={i !== index || undefined}
-            >
-              <BookPage book={b} />
-            </div>
-          ))}
-        </div>
-      </div>
-    </>
-  );
-}
-
 export default function Bookshelf() {
   const { trackRef, controls } = useCarousel();
   const shelfRef = useRef<HTMLDivElement>(null);
@@ -311,7 +253,17 @@ export default function Bookshelf() {
         onClose={() => setSelected(null)}
       >
         {selected !== null && (
-          <BookPager index={selected} onIndex={setSelected} />
+          <RetroPager
+            items={shelf.books}
+            index={selected}
+            onIndex={setSelected}
+            itemKey={(b) => b.isbn}
+            label={fullTitle}
+            prevLabel="前の本"
+            nextLabel="次の本"
+          >
+            {(b) => <BookPage book={b} />}
+          </RetroPager>
         )}
       </RetroDialog>
     </Section>

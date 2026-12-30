@@ -12,7 +12,9 @@ const cover = () =>
   });
 
 const shownPage = (dialog: HTMLElement) =>
-  dialog.querySelector<HTMLElement>(".book-pager-track > :not([aria-hidden])")!;
+  dialog.querySelector<HTMLElement>(
+    ".retro-pager-track > :not([aria-hidden])",
+  )!;
 
 const PAGE_PX = 400;
 
@@ -20,8 +22,8 @@ function openPager(name = geek) {
   render(<Bookshelf />);
   fireEvent.click(screen.getByRole("button", { name }));
   const dialog = screen.getByRole("dialog");
-  const view = dialog.querySelector<HTMLElement>(".book-pager")!;
-  const track = dialog.querySelector<HTMLElement>(".book-pager-track")!;
+  const view = dialog.querySelector<HTMLElement>(".retro-pager-view")!;
+  const track = dialog.querySelector<HTMLElement>(".retro-pager-track")!;
   Object.defineProperty(view, "clientWidth", { value: PAGE_PX });
   return { dialog, view, track };
 }
@@ -136,7 +138,7 @@ describe("Bookshelf", () => {
     render(<Bookshelf />);
     fireEvent.click(screen.getByRole("button", { name: "情報理論" }));
     const dialog = screen.getByRole("dialog", { name: "情報理論" });
-    const pages = [...dialog.querySelectorAll(".book-pager-track > *")];
+    const pages = [...dialog.querySelectorAll(".retro-pager-track > *")];
     expect(pages).toHaveLength(11);
     const hidden = pages.filter((p) => p.hasAttribute("inert"));
     expect(hidden).toHaveLength(10);

@@ -432,20 +432,6 @@ body {
     transform: translateY(calc(-100% - 11px));
   }
 }
-/* The 本棚 dialog lays every book side by side on one track and turns
-   pages like an e-reader (usePager): the track follows a finger or a
-   trackpad's two fingers, and once the swipe has gone far or fast enough
-   it slides on to the next book in about 0.2s instead of waiting for the
-   momentum to die down. A short pull springs back, and a pull past either
-   end gives a little before it returns. Only vertical panning is left to
-   the browser, so the dialog still scrolls up and down. The pages are as
-   tall as the tallest one, and the obi band sits at the foot of each. */
-.retro .book-pager {
-  touch-action: pan-y pinch-zoom;
-}
-.retro .book-pager-track {
-  will-change: transform;
-}
 .retro .book-obi {
   padding: 1rem 1.5rem;
   background: var(--retro-bg);
@@ -496,6 +482,61 @@ body {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+/* A dialog that holds a RetroPager (the 本棚 and 個人開発 details) lays
+   its pages side by side on one track and turns them like an e-reader
+   (usePager): the track follows a finger or a trackpad's two fingers, and
+   once the swipe has gone far or fast enough it slides on to the next page
+   in about 0.2s instead of waiting for the momentum to die down. A short
+   pull springs back, and a pull past either end gives a little before it
+   returns. The window keeps its size while the pages turn: it is as tall
+   as the tallest page, up to the screen, and each page scrolls on its own
+   below the ‹ › buttons. Only vertical panning is left to the browser, so
+   a page still scrolls up and down. */
+.retro .retro-dialog-body:has(> .retro-pager) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.retro .retro-pager,
+.retro .retro-pager-view {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+.retro .retro-pager-view {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.retro .retro-pager-track {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  will-change: transform;
+}
+/* The ‹ › can float over the top of the pages (the 個人開発 thumbnails).
+   There a see-through disabled button would let the picture or the text
+   scrolled beneath it show through, so it stays solid and only its arrow
+   fades. */
+.retro .retro-pager-float .retro-icon-button[aria-disabled="true"] {
+  opacity: 1;
+}
+.retro .retro-pager-float .retro-icon-button[aria-disabled="true"] svg {
+  opacity: 0.3;
+}
+.retro .retro-pager-page {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* A long page overflows and scrolls rather than squeezing what is on it:
+   Safari would otherwise shrink a thumbnail below its 16:10 to make room. */
+.retro .retro-pager-page > * {
+  flex-shrink: 0;
 }
 /* The only close control besides Esc and the backdrop: red like a macOS
    close button, with the × on hover, on keyboard focus, and always on

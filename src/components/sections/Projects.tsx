@@ -2,6 +2,7 @@ import { useState } from "react";
 import projects from "@/content/projects.json";
 import type { Project } from "@/types/content";
 import RetroDialog from "@/components/retro/RetroDialog";
+import RetroPager from "@/components/retro/RetroPager";
 import {
   carouselItemClass,
   carouselTrackClass,
@@ -10,6 +11,10 @@ import {
 import Section from "./Section";
 
 const entries = projects as Project[];
+
+function titleId(index: number) {
+  return `project-title-${index}`;
+}
 
 function Detail({ title, items }: { title: string; items: string[] }) {
   const filled = items.filter((s) => s.trim() !== "");
@@ -30,7 +35,13 @@ function Detail({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-function ProjectDetail({ project }: { project: Project }) {
+function ProjectDetail({
+  project,
+  index,
+}: {
+  project: Project;
+  index: number;
+}) {
   return (
     <>
       <img
@@ -41,7 +52,7 @@ function ProjectDetail({ project }: { project: Project }) {
       <div className="flex flex-col gap-5 p-6 md:p-8">
         <div>
           <h2
-            id="project-dialog-title"
+            id={titleId(index)}
             className="text-[1.5rem] md:text-[1.75rem] font-black leading-tight"
           >
             {project.name}
@@ -64,7 +75,6 @@ function ProjectDetail({ project }: { project: Project }) {
 export default function Projects() {
   const { trackRef, controls } = useCarousel();
   const [selected, setSelected] = useState<number | null>(null);
-  const project = selected === null ? null : entries[selected];
 
   return (
     <Section id="projects" title="個人開発" actions={controls} wide>
@@ -108,11 +118,24 @@ export default function Projects() {
         ))}
       </ul>
       <RetroDialog
-        open={project !== null}
-        titleId="project-dialog-title"
+        open={selected !== null}
+        titleId={selected === null ? "" : titleId(selected)}
         onClose={() => setSelected(null)}
       >
-        {project && <ProjectDetail project={project} />}
+        {selected !== null && (
+          <RetroPager
+            items={entries}
+            index={selected}
+            onIndex={setSelected}
+            itemKey={(p) => p.name}
+            label={(p) => p.name}
+            prevLabel="前の作品"
+            nextLabel="次の作品"
+            overlayControls
+          >
+            {(p, i) => <ProjectDetail project={p} index={i} />}
+          </RetroPager>
+        )}
       </RetroDialog>
     </Section>
   );
