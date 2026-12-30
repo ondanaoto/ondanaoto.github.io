@@ -19,11 +19,11 @@ export default function Page() {
       <main className="mx-auto max-w-[56rem] px-5 md:px-10">
         <Hero />
         <Profile />
+        <Bookshelf />
         <Values />
         <Trajectory />
         <Projects />
         <Research />
-        <Bookshelf />
       </main>
       <div className="mx-auto max-w-[56rem] px-5 pb-16 md:px-10">
         <Footer />

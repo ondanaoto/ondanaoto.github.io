@@ -343,7 +343,7 @@ body {
   }
 }
 
-/* 本棚: covers stand side by side at one height, each as wide as its own
+/* 好きな本 (#bookshelf): covers stand side by side at one height, each as wide as its own
    proportions make it, so no cover is cropped. Hovering a cover with a mouse, or
    reaching it from the keyboard, floats its obi comment above it in a
    speech bubble; a click opens the book's dialog, which ends in the obi.
@@ -432,6 +432,13 @@ body {
     transform: translateY(calc(-100% - 11px));
   }
 }
+/* The obi comment, in the bubble and at the foot of the dialog, breaks
+   between phrases rather than inside a word (この本を読め／ば。). */
+.retro .book-hint,
+.retro .book-obi {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
 .retro .book-obi {
   padding: 1rem 1.5rem;
   background: var(--retro-bg);
@@ -483,7 +490,7 @@ body {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-/* A dialog that holds a RetroPager (the 本棚 and 個人開発 details) lays
+/* A dialog that holds a RetroPager (the 好きな本, 個人開発 and 経歴 details) lays
    its pages side by side on one track and turns them like an e-reader
    (usePager): the track follows a finger or a trackpad's two fingers, and
    once the swipe has gone far or fast enough it slides on to the next page

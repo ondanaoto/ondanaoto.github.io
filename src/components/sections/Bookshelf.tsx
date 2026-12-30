@@ -202,11 +202,11 @@ export default function Bookshelf() {
   const hideHint = () => setHint(null);
 
   return (
-    <Section id="bookshelf" title="本棚" actions={controls} wide>
+    <Section id="bookshelf" title="好きな本" actions={controls} wide>
       <div ref={shelfRef} className="relative">
         <ul
           ref={trackRef}
-          aria-label="本棚"
+          aria-label="好きな本"
           className="retro-scroll -mx-1 flex snap-x snap-mandatory items-end gap-5 overflow-x-auto px-1 pt-2 pb-2"
           onScroll={hideHint}
         >

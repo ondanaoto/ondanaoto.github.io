@@ -7,7 +7,7 @@ const obi =
   "シリコンバレー流「スタートアップ1日目のスピードを保ち、大人数の力を束ね、正しく進む方法」。なるほど、これは真似したい。";
 
 const cover = () =>
-  within(screen.getByRole("list", { name: "本棚" })).getByRole("button", {
+  within(screen.getByRole("list", { name: "好きな本" })).getByRole("button", {
     name: geek,
   });
 
@@ -36,7 +36,9 @@ describe("Bookshelf", () => {
 
   it("lines up the covers as buttons on the shelf", () => {
     render(<Bookshelf />);
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("本棚");
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "好きな本",
+    );
     expect(cover().querySelector("img")).toHaveAttribute(
       "src",
       "/books/9784296118977.jpg",
@@ -97,7 +99,9 @@ describe("Bookshelf", () => {
   it("shows every book on the shelf", () => {
     render(<Bookshelf />);
     expect(
-      within(screen.getByRole("list", { name: "本棚" })).getAllByRole("button"),
+      within(screen.getByRole("list", { name: "好きな本" })).getAllByRole(
+        "button",
+      ),
     ).toHaveLength(11);
   });
 

@@ -10,19 +10,17 @@ describe("Hero", () => {
     );
     const expected: [string, string][] = [
       ["プロフィール", "#profile"],
+      ["好きな本", "#bookshelf"],
       ["価値観", "#values"],
       ["経歴", "#trajectory"],
       ["個人開発", "#projects"],
       ["研究実績", "#research"],
-      ["本棚", "#bookshelf"],
     ];
-    for (const [label, href] of expected) {
-      expect(screen.getByRole("link", { name: label })).toHaveAttribute(
-        "href",
-        href,
-      );
-    }
-    expect(screen.getAllByRole("link")).toHaveLength(6);
+    expect(
+      screen
+        .getAllByRole("link")
+        .map((a) => [a.textContent, a.getAttribute("href")]),
+    ).toEqual(expected);
     expect(screen.queryByRole("link", { name: "Log" })).not.toBeInTheDocument();
   });
 });
