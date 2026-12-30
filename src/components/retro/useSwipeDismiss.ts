@@ -112,7 +112,10 @@ export function useSwipeDismiss(
       const dx = t.clientX - drag.x;
       const dy = t.clientY - drag.y;
       if (!drag.axis) {
-        if (Math.max(Math.abs(dx), Math.abs(dy)) < AXIS_LOCK_PX) return;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < AXIS_LOCK_PX) {
+          if (dy !== 0 && canLeave(drag.scroller, dy)) e.preventDefault();
+          return;
+        }
         drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
         if (drag.axis === "x" || !canLeave(drag.scroller, dy)) {
           drag = null;

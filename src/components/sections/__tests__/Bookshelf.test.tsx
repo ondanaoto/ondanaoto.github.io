@@ -330,6 +330,33 @@ describe("Bookshelf", () => {
       expect(dialog).not.toHaveAttribute("open");
     });
 
+    it("holds the browser's own scrolling back from the first pixel, as iOS reports every pixel", () => {
+      const { dialog, view } = openPager();
+      const nudge = (target: HTMLElement, steps: number[]) => {
+        fireEvent.touchStart(target, {
+          touches: [{ clientX: 200, clientY: 300 }],
+        });
+        const passed = steps.map((dy) =>
+          fireEvent.touchMove(target, {
+            touches: [{ clientX: 200, clientY: 300 + dy }],
+          }),
+        );
+        fireEvent.touchEnd(target, { changedTouches: [] });
+        return passed;
+      };
+
+      expect(nudge(view, [2, 5, 9])).toEqual([false, false, false]);
+      expect(nudge(view, [-2, -5, -9])).toEqual([false, false, false]);
+
+      const page = shownPage(dialog);
+      scrolls(page, 200);
+      expect(nudge(page, [2, 5, 9])).toEqual([true, true, true]);
+      scrolls(page, 0);
+      expect(nudge(page, [-2, -5, -9])).toEqual([true, true, true]);
+      expect(nudge(page, [2, 5])).toEqual([false, false]);
+      expect(dialog).toHaveAttribute("open");
+    });
+
     it("closes from the title bar too", () => {
       const { dialog } = openPager();
       const close = within(dialog).getByRole("button", { name: "閉じる" });
