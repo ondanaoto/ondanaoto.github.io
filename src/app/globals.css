@@ -355,6 +355,10 @@ body {
    1px inside the bubble so that it cuts the bottom border exactly along
    the inner edges of the V. Both are placed from the padding box, hence
    the 2px border taken off --tail-x, which is measured from the border.
+   The bubble's drop shadow falls 3px to the right, and its tip is the
+   lowest point of the V, the one the eye reads as where the tail points;
+   so the V sits 3px further left and the shadow's tip meets the book's
+   centre.
    Each cover is drawn at 2:3 first; once the saved image loads it
    replaces the drawing at its own proportions, so a missing or slow image
    never leaves a blank and a loaded one is never cropped. */
@@ -410,7 +414,7 @@ body {
 .retro .book-hint::after {
   content: "";
   position: absolute;
-  left: calc(var(--tail-x) - 2px);
+  left: calc(var(--tail-x) - 2px - 3px);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform: translateX(-50%);
 }
