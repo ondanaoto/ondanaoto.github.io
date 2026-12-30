@@ -214,6 +214,12 @@ body {
   outline: 3px solid var(--retro-ink);
   outline-offset: 2px;
 }
+.retro .retro-icon-button[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+  box-shadow: 3px 3px 0 var(--retro-ink);
+}
 .retro .retro-scroll {
   scrollbar-color: var(--retro-ink) transparent;
   scrollbar-width: thin;
@@ -426,8 +432,20 @@ body {
     transform: translateY(calc(-100% - 11px));
   }
 }
+/* The 本棚 dialog lays every book side by side in one scroll-snapping
+   pager, so a swipe or a trackpad's two-finger swipe follows the fingers
+   and settles on one book at a time; the pager stops at the ends. Its
+   pages are as tall as the tallest one, and the obi band sits at the foot
+   of each. The pager contains its overscroll so that a swipe past either
+   end never turns into the browser's back/forward gesture. */
+.retro .book-pager {
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.retro .book-pager::-webkit-scrollbar {
+  display: none;
+}
 .retro .book-obi {
-  margin-inline: -1.5rem;
   padding: 1rem 1.5rem;
   background: var(--retro-bg);
   border-top: 2px solid var(--retro-ink);
@@ -437,7 +455,6 @@ body {
 }
 @media (min-width: 48rem) {
   .retro .book-obi {
-    margin-inline: -2rem;
     padding: 1.25rem 2rem;
   }
 }

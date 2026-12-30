@@ -1,17 +1,24 @@
-import { useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import bookshelf from "@/content/bookshelf.json";
 import type { Bookshelf as BookshelfData, ShelfBook } from "@/types/content";
 import RetroDialog from "@/components/retro/RetroDialog";
 import { useCarousel } from "@/components/retro/useCarousel";
 import { placeBubble } from "@/lib/bubble";
 import { amazonUrl } from "@/lib/isbn";
+import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import Section from "./Section";
 
 const shelf = bookshelf as BookshelfData;
+const LAST = shelf.books.length - 1;
 const HINT_ID = "bookshelf-hint";
 const HINT_SIZES = { maxWidth: 320, minWidth: 200, margin: 12 };
+
+function titleId(book: ShelfBook) {
+  return `book-title-${book.isbn}`;
+}
 
 interface Hint {
   index: number;
@@ -73,23 +80,25 @@ function BookCover({
 }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+  useLayoutEffect(() => {
+    const img = imgRef.current;
+    if (img?.complete && img.naturalWidth > 0) setLoaded(true);
+  }, []);
   return (
     <div
-      className={cn(
-        "book-cover relative",
-        large ? "w-full" : "h-full",
-        !loaded && "aspect-[2/3]",
-      )}
+      className={cn("book-cover relative h-full", !loaded && "aspect-[2/3]")}
     >
       {!loaded && <DrawnCover book={book} large={large} />}
       {book.cover && !failed && (
         <img
+          ref={imgRef}
           src={book.cover}
           alt=""
-          loading="lazy"
+          loading={large ? "eager" : "lazy"}
           className={cn(
             "block",
-            large ? "h-auto w-full" : "h-full w-auto max-w-none",
+            "h-full w-auto max-w-none",
             !loaded && "absolute inset-0 h-full w-full opacity-0",
           )}
           onLoad={() => setLoaded(true)}
@@ -115,19 +124,22 @@ function ObiHint({ hint }: { hint: Hint }) {
   );
 }
 
-function BookDetail({ book }: { book: ShelfBook }) {
+function BookPage({ book }: { book: ShelfBook }) {
   const url = amazonUrl(book.isbn, shelf.amazonTag);
   return (
-    <div
-      className={cn("px-6 pt-6 md:px-8 md:pt-8", !book.obi && "pb-6 md:pb-8")}
-    >
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-        <div className="mx-auto w-36 shrink-0 sm:mx-0 md:w-40">
+    <>
+      <div
+        className={cn(
+          "flex flex-1 flex-col gap-6 px-6 pt-5 pb-6 sm:flex-row sm:items-start md:px-8",
+          !book.obi && "md:pb-8",
+        )}
+      >
+        <div className="flex h-[12.5rem] shrink-0 justify-center sm:w-[9.375rem] md:h-[15rem] md:w-[11.25rem]">
           <BookCover book={book} large />
         </div>
         <div className="min-w-0">
           <h2
-            id="bookshelf-dialog-title"
+            id={titleId(book)}
             className="text-[1.5rem] md:text-[1.75rem] font-black leading-tight"
           >
             {book.title}
@@ -138,7 +150,11 @@ function BookDetail({ book }: { book: ShelfBook }) {
           <p className="mt-3 text-[0.875rem] leading-[1.7] text-mute">
             <span className="block">
               {book.author}
-              {book.translation && `（${book.translation}）`}
+              {book.translation && (
+                <span className="whitespace-nowrap">
+                  （{book.translation}）
+                </span>
+              )}
             </span>
             <span className="block">
               {[
@@ -162,8 +178,109 @@ function BookDetail({ book }: { book: ShelfBook }) {
           )}
         </div>
       </div>
-      {book.obi && <p className="book-obi mt-6">{book.obi}</p>}
-    </div>
+      {book.obi && <p className="book-obi">{book.obi}</p>}
+    </>
+  );
+}
+
+function BookPager({
+  index,
+  onIndex,
+}: {
+  index: number;
+  onIndex: (index: number) => void;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const shown = useRef(index);
+  useLayoutEffect(() => {
+    shown.current = index;
+  });
+
+  useLayoutEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const place = () => {
+      if (el.clientWidth > 0) el.scrollLeft = shown.current * el.clientWidth;
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const step = (dir: 1 | -1) => {
+    const el = trackRef.current;
+    if (!el?.scrollBy) return;
+    el.scrollBy({
+      left: dir * el.clientWidth,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const dir = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      step(dir);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const onScroll = () => {
+    const el = trackRef.current;
+    if (!el || el.clientWidth === 0) return;
+    const i = Math.min(
+      LAST,
+      Math.max(0, Math.round(el.scrollLeft / el.clientWidth)),
+    );
+    if (i !== shown.current) onIndex(i);
+  };
+
+  return (
+    <>
+      <p aria-live="polite" className="sr-only">
+        {fullTitle(shelf.books[index])}
+      </p>
+      <div className="flex justify-end gap-3 px-6 pt-5 md:px-8 md:pt-6">
+        <button
+          type="button"
+          className="retro-icon-button"
+          aria-label="前の本"
+          aria-disabled={index === 0}
+          onClick={() => step(-1)}
+        >
+          <ChevronLeft className="size-5" strokeWidth={3} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="retro-icon-button"
+          aria-label="次の本"
+          aria-disabled={index === LAST}
+          onClick={() => step(1)}
+        >
+          <ChevronRight className="size-5" strokeWidth={3} aria-hidden="true" />
+        </button>
+      </div>
+      <div
+        ref={trackRef}
+        className="book-pager flex snap-x snap-mandatory overflow-x-auto"
+        onScroll={onScroll}
+      >
+        {shelf.books.map((b, i) => (
+          <div
+            key={b.isbn}
+            className="flex w-full shrink-0 snap-start snap-always flex-col"
+            inert={i !== index}
+            aria-hidden={i !== index || undefined}
+          >
+            <BookPage book={b} />
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -172,7 +289,6 @@ export default function Bookshelf() {
   const shelfRef = useRef<HTMLDivElement>(null);
   const [hint, setHint] = useState<Hint | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
-  const book = selected === null ? null : shelf.books[selected];
 
   const showHint = (index: number, button: HTMLElement) => {
     if (!shelf.books[index].obi) return;
@@ -235,11 +351,13 @@ export default function Bookshelf() {
         </p>
       )}
       <RetroDialog
-        open={book !== null}
-        titleId="bookshelf-dialog-title"
+        open={selected !== null}
+        titleId={selected === null ? "" : titleId(shelf.books[selected])}
         onClose={() => setSelected(null)}
       >
-        {book && <BookDetail book={book} />}
+        {selected !== null && (
+          <BookPager index={selected} onIndex={setSelected} />
+        )}
       </RetroDialog>
     </Section>
   );
