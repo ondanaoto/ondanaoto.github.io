@@ -259,7 +259,7 @@ export default function Bookshelf() {
             label={fullTitle}
             prevLabel="前の本"
             nextLabel="次の本"
-            controlsClassName="top-[9rem] right-[max(0.5rem,calc(50%_-_10rem))] left-[max(0.5rem,calc(50%_-_10rem))] justify-between md:top-6 md:right-8 md:left-auto"
+            controlsClassName="top-[9rem] right-2 left-2 justify-between md:top-6 md:right-8 md:left-auto"
           >
             {(b) => <BookPage book={b} />}
           </RetroPager>
