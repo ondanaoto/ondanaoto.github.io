@@ -242,8 +242,7 @@ export default function Bookshelf() {
       </div>
       {shelf.amazonTag && (
         <p className="mt-5 text-[0.8125rem] leading-[1.7] text-mute">
-          Amazonのアソシエイトとして、Naoto
-          Ondaは適格販売により収入を得ています。
+          Amazonのアソシエイトとして、恩田直登は適格販売により収入を得ています。
         </p>
       )}
       <RetroDialog

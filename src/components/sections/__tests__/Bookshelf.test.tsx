@@ -257,7 +257,7 @@ describe("Bookshelf", () => {
     render(<Bookshelf />);
     expect(
       screen.getByText(
-        "Amazonのアソシエイトとして、Naoto Ondaは適格販売により収入を得ています。",
+        "Amazonのアソシエイトとして、恩田直登は適格販売により収入を得ています。",
       ),
     ).toBeInTheDocument();
   });
