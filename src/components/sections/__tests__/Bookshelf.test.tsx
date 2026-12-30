@@ -1,5 +1,12 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, it, expect, vi } from "vitest";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import Bookshelf from "../Bookshelf";
 
 const geek = "ギーク思考 圧倒的な結果を出す型破りな思考法";
@@ -188,6 +195,7 @@ describe("Bookshelf", () => {
   });
 
   it("follows a finger sideways and turns once it has gone far enough", () => {
+    vi.useFakeTimers();
     const { dialog, view, track } = openPager();
     const drag = (dx: number, dy = 0) => {
       fireEvent.touchStart(view, { touches: [{ clientX: 300, clientY: 300 }] });
@@ -213,10 +221,121 @@ describe("Bookshelf", () => {
     drag(70)();
     expect(dialog).toHaveAccessibleName("ギーク思考");
 
-    lift = drag(-30, -160);
+    lift = drag(-30, -100);
     expect(track.style.transform).toBe("translateX(calc(0% + 0px))");
     lift();
     expect(dialog).toHaveAccessibleName("ギーク思考");
+  });
+
+  describe("swiped up or down", () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+
+    const swipe = (target: HTMLElement, dy: number, dx = 0) => {
+      fireEvent.touchStart(target, {
+        touches: [{ clientX: 200, clientY: 300 }],
+      });
+      const passed = fireEvent.touchMove(target, {
+        touches: [{ clientX: 200 + dx, clientY: 300 + dy }],
+      });
+      return {
+        passed,
+        lift: () => fireEvent.touchEnd(target, { changedTouches: [] }),
+      };
+    };
+    const scrolls = (page: HTMLElement, scrollTop: number) => {
+      for (const [key, value] of Object.entries({
+        scrollHeight: 900,
+        clientHeight: 500,
+        scrollTop,
+      }))
+        Object.defineProperty(page, key, { value, configurable: true });
+    };
+
+    it("follows the finger and springs back after a short swipe", () => {
+      const { dialog, view } = openPager();
+      const { passed, lift } = swipe(view, 100);
+      expect(passed).toBe(false);
+      expect(dialog).toHaveAttribute("data-swipe", "drag");
+      expect(dialog.style.getPropertyValue("--swipe-y")).toBe("100px");
+      expect(Number(dialog.style.getPropertyValue("--swipe-fade"))).toBeCloseTo(
+        100 / (768 * 0.5),
+      );
+      lift();
+      expect(dialog).toHaveAttribute("open");
+      expect(dialog).not.toHaveAttribute("data-swipe");
+      expect(dialog.style.getPropertyValue("--swipe-y")).toBe("");
+    });
+
+    it("closes once it has gone far enough, down or up", () => {
+      let { dialog, view } = openPager();
+      swipe(view, 200).lift();
+      expect(dialog).not.toHaveAttribute("open");
+      expect(dialog).not.toHaveAttribute("data-swipe");
+      cleanup();
+
+      ({ dialog, view } = openPager());
+      swipe(view, -200).lift();
+      expect(dialog).not.toHaveAttribute("open");
+    });
+
+    it("closes on a quick flick", () => {
+      const { dialog, view } = openPager();
+      fireEvent.touchStart(view, { touches: [{ clientX: 200, clientY: 300 }] });
+      vi.advanceTimersByTime(40);
+      fireEvent.touchMove(view, { touches: [{ clientX: 200, clientY: 360 }] });
+      fireEvent.touchEnd(view, { changedTouches: [] });
+      expect(dialog).not.toHaveAttribute("open");
+    });
+
+    it("leaves a sideways swipe to the pages", () => {
+      const { dialog, view } = openPager();
+      const { passed, lift } = swipe(view, 30, -200);
+      expect(passed).toBe(true);
+      expect(dialog).not.toHaveAttribute("data-swipe");
+      lift();
+      expect(dialog).toHaveAttribute("open");
+      expect(dialog).toHaveAccessibleName("GIVE & TAKE");
+    });
+
+    it("scrolls a page that overflows, and closes only past its top or bottom", () => {
+      let { dialog } = openPager();
+      let page = shownPage(dialog);
+      scrolls(page, 200);
+      for (const dy of [200, -200]) {
+        const { passed, lift } = swipe(page, dy);
+        expect(passed).toBe(true);
+        lift();
+        expect(dialog).toHaveAttribute("open");
+      }
+
+      scrolls(page, 0);
+      let { passed, lift } = swipe(page, -200);
+      expect(passed).toBe(true);
+      lift();
+      expect(dialog).toHaveAttribute("open");
+      swipe(page, 200).lift();
+      expect(dialog).not.toHaveAttribute("open");
+      cleanup();
+
+      ({ dialog } = openPager());
+      page = shownPage(dialog);
+      scrolls(page, 400);
+      ({ passed, lift } = swipe(page, 200));
+      expect(passed).toBe(true);
+      lift();
+      expect(dialog).toHaveAttribute("open");
+      swipe(page, -200).lift();
+      expect(dialog).not.toHaveAttribute("open");
+    });
+
+    it("closes from the title bar too", () => {
+      const { dialog } = openPager();
+      const close = within(dialog).getByRole("button", { name: "閉じる" });
+      swipe(close.parentElement!, 200).lift();
+      expect(dialog).not.toHaveAttribute("open");
+    });
   });
 
   describe("with a trackpad", () => {

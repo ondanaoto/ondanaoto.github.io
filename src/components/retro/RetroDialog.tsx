@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
+import { useSwipeDismiss } from "./useSwipeDismiss";
 
 const CLOSE_MS = 160;
 
@@ -18,6 +19,7 @@ export default function RetroDialog({
 }: RetroDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const [closing, setClosing] = useState(false);
+  useSwipeDismiss(ref, onClose);
 
   const requestClose = () => {
     if (closing) return;

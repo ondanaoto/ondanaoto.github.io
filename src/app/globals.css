@@ -625,6 +625,22 @@ body {
   }
 }
 
+/* A vertical swipe drags the dialog (useSwipeDismiss): while the finger
+   is down it follows --swipe-y and the backdrop fades by --swipe-fade; on
+   release, data-swipe="settle" eases it back or away off the screen. */
+.retro .retro-dialog[data-swipe] {
+  translate: 0 var(--swipe-y, 0px);
+}
+.retro .retro-dialog[data-swipe]::backdrop {
+  opacity: calc(1 - var(--swipe-fade, 0));
+}
+.retro .retro-dialog[data-swipe="settle"],
+.retro .retro-dialog[data-swipe="settle"]::backdrop {
+  transition:
+    translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease-out;
+}
+
 html:has(.retro-dialog[open]) {
   overflow: hidden;
 }
