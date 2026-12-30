@@ -12,6 +12,7 @@ interface RetroPagerProps<T> {
   prevLabel: string;
   nextLabel: string;
   overlayControls?: boolean;
+  controlsClassName?: string;
   children: (item: T, index: number) => ReactNode;
 }
 
@@ -24,6 +25,7 @@ export default function RetroPager<T>({
   prevLabel,
   nextLabel,
   overlayControls = false,
+  controlsClassName,
   children,
 }: RetroPagerProps<T>) {
   const { viewportRef, trackRef, turn } = usePager(
@@ -43,6 +45,7 @@ export default function RetroPager<T>({
           overlayControls
             ? "retro-pager-float absolute top-4 right-4 z-10 md:top-5 md:right-5"
             : "px-6 pt-5 md:px-8 md:pt-6",
+          controlsClassName,
         )}
       >
         <button

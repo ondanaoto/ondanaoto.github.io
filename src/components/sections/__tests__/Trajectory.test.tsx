@@ -2,6 +2,11 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import Trajectory from "../Trajectory";
 
+const shownPage = (dialog: HTMLElement) =>
+  dialog.querySelector<HTMLElement>(
+    ".retro-pager-track > :not([aria-hidden])",
+  )!;
+
 describe("Trajectory", () => {
   it("lists the entries as cards, newest first", () => {
     render(<Trajectory />);
@@ -30,9 +35,14 @@ describe("Trajectory", () => {
     });
     expect(dialog).toHaveAttribute("open");
     const roles = within(dialog).getAllByRole("heading", { level: 3 });
-    expect(roles.map((h) => h.textContent)).toEqual(["FDE", "SWE・PM"]);
-    expect(within(dialog).getByText("2026.04~")).toBeInTheDocument();
-    expect(within(dialog).getByText("2024.08~2026.03")).toBeInTheDocument();
+    expect(roles.map((h) => h.textContent)).toEqual([
+      "実験記録システムの開発",
+      "自動定理証明システムの研究開発",
+    ]);
+    expect(within(dialog).getByText("2026.04~ / FDE")).toBeInTheDocument();
+    expect(
+      within(dialog).getByText("2024.08~2026.03 / SWE・PM"),
+    ).toBeInTheDocument();
 
     expect(
       within(dialog).getByText(/^生命科学の実験を行うフィジカルAI/),
@@ -96,8 +106,8 @@ describe("Trajectory", () => {
       "システム開発",
       "Lean4の宣伝活動",
     ]);
-    expect(within(dialog).getByText("SWE・PM")).toBeInTheDocument();
-    expect(within(dialog).getByText("SWE")).toBeInTheDocument();
+    expect(within(shownPage(dialog)).getByText("SWE・PM")).toBeInTheDocument();
+    expect(within(shownPage(dialog)).getByText("SWE")).toBeInTheDocument();
 
     const research = jobs[0].closest("section")!;
     expect(
@@ -149,6 +159,67 @@ describe("Trajectory", () => {
     expect(
       within(dialog).queryByRole("button", { expanded: false }),
     ).toBeNull();
+  });
+
+  it("pages through the entries with ‹ › and the arrow keys, stopping at the ends", () => {
+    render(<Trajectory />);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "オムロンサイニックエックス株式会社",
+      }),
+    );
+    const dialog = screen.getByRole("dialog", {
+      name: "オムロンサイニックエックス株式会社",
+    });
+    const pages = [...dialog.querySelectorAll(".retro-pager-track > *")];
+    expect(pages).toHaveLength(5);
+    expect(pages.filter((p) => p.hasAttribute("inert"))).toHaveLength(4);
+    const prev = within(dialog).getByRole("button", { name: "前の経歴" });
+    const next = within(dialog).getByRole("button", { name: "次の経歴" });
+    expect(prev).toHaveAttribute("aria-disabled", "true");
+
+    fireEvent.click(next);
+    expect(dialog).toHaveAccessibleName("フリーランス");
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    expect(dialog).toHaveAccessibleName("インタープリズム株式会社");
+    fireEvent.click(next);
+    fireEvent.click(next);
+    expect(dialog).toHaveAccessibleName("早稲田大学基幹理工学部数学科");
+    expect(next).toHaveAttribute("aria-disabled", "true");
+    expect(
+      within(shownPage(dialog)).getByText("主に読んでいた本"),
+    ).toBeInTheDocument();
+    fireEvent.click(next);
+    expect(dialog).toHaveAccessibleName("早稲田大学基幹理工学部数学科");
+
+    fireEvent.keyDown(window, { key: "ArrowLeft" });
+    expect(dialog).toHaveAccessibleName("東京大学大学院数理科学研究科");
+  });
+
+  it("rules off each role only when an entry has more than one", () => {
+    render(<Trajectory />);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "オムロンサイニックエックス株式会社",
+      }),
+    );
+    let dialog = screen.getByRole("dialog", {
+      name: "オムロンサイニックエックス株式会社",
+    });
+    for (const h of within(dialog).getAllByRole("heading", { level: 3 })) {
+      expect(h.closest("section")).toHaveClass("border-l-2");
+    }
+    fireEvent.click(within(dialog).getByRole("button", { name: "閉じる" }));
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "インタープリズム株式会社" }),
+    );
+    dialog = screen.getByRole("dialog", { name: "インタープリズム株式会社" });
+    const role = within(dialog).getByRole("heading", {
+      level: 3,
+      name: "顧客情報管理サービスの改修",
+    });
+    expect(role.closest("section")).not.toHaveClass("border-l-2");
   });
 
   it("shows the description and the books read for entries without roles", () => {

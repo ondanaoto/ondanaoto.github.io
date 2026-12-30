@@ -8,6 +8,7 @@ import type {
   PublicationEntry,
 } from "@/types/content";
 import RetroDialog from "@/components/retro/RetroDialog";
+import RetroPager from "@/components/retro/RetroPager";
 import {
   carouselItemClass,
   carouselTrackClass,
@@ -29,6 +30,10 @@ import { ValueGroupList } from "./ProfileParts";
 
 const entries = experience as ExperienceEntry[];
 const papers = publications as PublicationEntry[];
+
+function titleId(index: number) {
+  return `trajectory-title-${index}`;
+}
 
 function relatedPapers(venues: string[]) {
   return venues.flatMap((label) => {
@@ -99,16 +104,24 @@ function Detail({
 function RoleBlock({
   role,
   collapse,
+  ruled,
 }: {
   role: ExperienceRole;
   collapse: boolean;
+  ruled: boolean;
 }) {
   const items = relatedPapers(role.publications ?? []);
   const meta = [role.period, role.role].filter(Boolean).join(" / ");
   return (
-    <section className="border-l-2 border-[var(--retro-ink)] pl-4 md:pl-5">
+    <section
+      className={cn(
+        ruled && "border-l-2 border-[var(--retro-ink)] pl-4 md:pl-5",
+      )}
+    >
       {meta && <p className="font-mono text-[0.8125rem] text-mute">{meta}</p>}
-      <h3 className="text-[1.25rem] font-black leading-snug">{role.title}</h3>
+      <h3 className="text-[1.25rem] font-black leading-snug text-balance [word-break:auto-phrase]">
+        {role.title}
+      </h3>
       <p className="mt-1.5 text-[1.0625rem] leading-[1.8]">{role.summary}</p>
       {role.links?.map((link) => (
         <p key={link.href} className="mt-1.5 text-[0.9375rem]">
@@ -153,16 +166,23 @@ function RoleBlock({
   );
 }
 
-function ExperienceDetail({ entry }: { entry: ExperienceEntry }) {
+function ExperienceDetail({
+  entry,
+  index,
+}: {
+  entry: ExperienceEntry;
+  index: number;
+}) {
+  const ruled = (entry.roles?.length ?? 0) > 1;
   return (
     <div className="flex flex-col gap-7 p-6 md:p-8">
       <div>
-        <p className="flex items-center gap-2 font-mono text-[0.875rem] text-mute">
+        <p className="flex min-h-10 items-center gap-2 pr-[6.5rem] font-mono text-[0.875rem] text-mute">
           {entry.date}
           {entry.current && <span className="retro-badge">現職</span>}
         </p>
         <h2
-          id="trajectory-dialog-title"
+          id={titleId(index)}
           className="mt-1 text-[1.5rem] md:text-[1.75rem] font-black leading-tight"
         >
           {entry.org}
@@ -188,6 +208,7 @@ function ExperienceDetail({ entry }: { entry: ExperienceEntry }) {
           key={role.title}
           role={role}
           collapse={entry.collapseDetails ?? false}
+          ruled={ruled}
         />
       ))}
     </div>
@@ -222,7 +243,6 @@ export default function Trajectory() {
   const anchors = useMemo(() => anchorTimes(periods), [periods]);
   const time = timeAtPosition(anchors, position);
   const active = periodIndexAt(periods, time);
-  const entry = selected === null ? null : entries[selected];
 
   const handleScroll = () => {
     const el = trackRef.current;
@@ -301,11 +321,25 @@ export default function Trajectory() {
         ))}
       </ul>
       <RetroDialog
-        open={entry !== null}
-        titleId="trajectory-dialog-title"
+        open={selected !== null}
+        titleId={selected === null ? "" : titleId(selected)}
         onClose={() => setSelected(null)}
       >
-        {entry && <ExperienceDetail entry={entry} />}
+        {selected !== null && (
+          <RetroPager
+            items={entries}
+            index={selected}
+            onIndex={setSelected}
+            itemKey={(e) => e.date}
+            label={(e) => e.org}
+            prevLabel="前の経歴"
+            nextLabel="次の経歴"
+            overlayControls
+            controlsClassName="top-6 right-6 md:top-8 md:right-8"
+          >
+            {(e, i) => <ExperienceDetail entry={e} index={i} />}
+          </RetroPager>
+        )}
       </RetroDialog>
     </Section>
   );
