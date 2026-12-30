@@ -167,11 +167,10 @@ function BookPage({ book }: { book: ShelfBook }) {
             </span>
           </p>
           {url && (
-            <p className="mt-4 flex items-baseline gap-1.5 text-[0.9375rem]">
+            <p className="mt-4 text-[0.9375rem]">
               <a href={url} target="_blank" rel="sponsored noopener noreferrer">
                 Amazonで見る ↗
               </a>
-              {shelf.amazonTag && <span>（広告）</span>}
             </p>
           )}
         </div>

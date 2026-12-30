@@ -90,9 +90,7 @@ describe("Bookshelf", () => {
       "https://www.amazon.co.jp/dp/4296118978?tag=ondanaoto-22",
     );
     expect(amazon).toHaveAttribute("rel", "sponsored noopener noreferrer");
-    const ad = within(page).getByText("（広告）");
-    expect(ad.previousElementSibling).toBe(amazon);
-    expect(ad).not.toHaveClass("text-mute");
+    expect(within(page).queryByText(/広告/)).toBeNull();
     expect(within(page).getByText(obi)).toHaveClass("book-obi");
   });
 
