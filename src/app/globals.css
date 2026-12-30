@@ -432,18 +432,19 @@ body {
     transform: translateY(calc(-100% - 11px));
   }
 }
-/* The 本棚 dialog lays every book side by side in one scroll-snapping
-   pager, so a swipe or a trackpad's two-finger swipe follows the fingers
-   and settles on one book at a time; the pager stops at the ends. Its
-   pages are as tall as the tallest one, and the obi band sits at the foot
-   of each. The pager contains its overscroll so that a swipe past either
-   end never turns into the browser's back/forward gesture. */
+/* The 本棚 dialog lays every book side by side on one track and turns
+   pages like an e-reader (usePager): the track follows a finger or a
+   trackpad's two fingers, and once the swipe has gone far or fast enough
+   it slides on to the next book in about 0.2s instead of waiting for the
+   momentum to die down. A short pull springs back, and a pull past either
+   end gives a little before it returns. Only vertical panning is left to
+   the browser, so the dialog still scrolls up and down. The pages are as
+   tall as the tallest one, and the obi band sits at the foot of each. */
 .retro .book-pager {
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
+  touch-action: pan-y pinch-zoom;
 }
-.retro .book-pager::-webkit-scrollbar {
-  display: none;
+.retro .book-pager-track {
+  will-change: transform;
 }
 .retro .book-obi {
   padding: 1rem 1.5rem;

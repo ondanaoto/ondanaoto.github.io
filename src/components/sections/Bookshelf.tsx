@@ -1,13 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import bookshelf from "@/content/bookshelf.json";
 import type { Bookshelf as BookshelfData, ShelfBook } from "@/types/content";
 import RetroDialog from "@/components/retro/RetroDialog";
 import { useCarousel } from "@/components/retro/useCarousel";
+import { usePager } from "@/components/retro/usePager";
 import { placeBubble } from "@/lib/bubble";
 import { amazonUrl } from "@/lib/isbn";
-import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import Section from "./Section";
 
@@ -134,13 +134,13 @@ function BookPage({ book }: { book: ShelfBook }) {
           !book.obi && "md:pb-8",
         )}
       >
-        <div className="flex h-[12.5rem] shrink-0 justify-center sm:w-[9.375rem] md:h-[15rem] md:w-[11.25rem]">
+        <div className="flex h-[18rem] shrink-0 justify-center sm:w-[13.5rem] md:h-[22rem] md:w-[16.5rem]">
           <BookCover book={book} large />
         </div>
         <div className="min-w-0">
           <h2
             id={titleId(book)}
-            className="text-[1.5rem] md:text-[1.75rem] font-black leading-tight"
+            className="text-[1.5rem] md:text-[1.75rem] font-black leading-tight text-balance [word-break:auto-phrase]"
           >
             {book.title}
           </h2>
@@ -190,54 +190,11 @@ function BookPager({
   index: number;
   onIndex: (index: number) => void;
 }) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const shown = useRef(index);
-  useLayoutEffect(() => {
-    shown.current = index;
-  });
-
-  useLayoutEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    const place = () => {
-      if (el.clientWidth > 0) el.scrollLeft = shown.current * el.clientWidth;
-    };
-    place();
-    const observer = new ResizeObserver(place);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const step = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el?.scrollBy) return;
-    el.scrollBy({
-      left: dir * el.clientWidth,
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
-    });
-  };
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      const dir = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
-      if (!dir) return;
-      e.preventDefault();
-      step(dir);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  const onScroll = () => {
-    const el = trackRef.current;
-    if (!el || el.clientWidth === 0) return;
-    const i = Math.min(
-      LAST,
-      Math.max(0, Math.round(el.scrollLeft / el.clientWidth)),
-    );
-    if (i !== shown.current) onIndex(i);
-  };
+  const { viewportRef, trackRef, turn } = usePager(
+    shelf.books.length,
+    index,
+    onIndex,
+  );
 
   return (
     <>
@@ -250,7 +207,7 @@ function BookPager({
           className="retro-icon-button"
           aria-label="前の本"
           aria-disabled={index === 0}
-          onClick={() => step(-1)}
+          onClick={() => turn(-1)}
         >
           <ChevronLeft className="size-5" strokeWidth={3} aria-hidden="true" />
         </button>
@@ -259,26 +216,24 @@ function BookPager({
           className="retro-icon-button"
           aria-label="次の本"
           aria-disabled={index === LAST}
-          onClick={() => step(1)}
+          onClick={() => turn(1)}
         >
           <ChevronRight className="size-5" strokeWidth={3} aria-hidden="true" />
         </button>
       </div>
-      <div
-        ref={trackRef}
-        className="book-pager flex snap-x snap-mandatory overflow-x-auto"
-        onScroll={onScroll}
-      >
-        {shelf.books.map((b, i) => (
-          <div
-            key={b.isbn}
-            className="flex w-full shrink-0 snap-start snap-always flex-col"
-            inert={i !== index}
-            aria-hidden={i !== index || undefined}
-          >
-            <BookPage book={b} />
-          </div>
-        ))}
+      <div ref={viewportRef} className="book-pager overflow-hidden">
+        <div ref={trackRef} className="book-pager-track flex">
+          {shelf.books.map((b, i) => (
+            <div
+              key={b.isbn}
+              className="flex w-full shrink-0 flex-col"
+              inert={i !== index}
+              aria-hidden={i !== index || undefined}
+            >
+              <BookPage book={b} />
+            </div>
+          ))}
+        </div>
       </div>
     </>
   );
