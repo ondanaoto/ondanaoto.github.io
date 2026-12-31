@@ -70,6 +70,38 @@ describe("Bookshelf", () => {
     expect(screen.queryByRole("tooltip")).toBeNull();
   });
 
+  it("keeps the bubble on whichever cover the mouse is over while the shelf scrolls", () => {
+    render(<Bookshelf />);
+    const shelfList = screen.getByRole("list", { name: "好きな本" });
+    let hovered: Element | null = cover();
+    const matches = Element.prototype.matches;
+    vi.spyOn(Element.prototype, "matches").mockImplementation(function (
+      this: Element,
+      selector: string,
+    ) {
+      if (selector === ":hover") return this === hovered;
+      return matches.call(this, selector);
+    });
+
+    fireEvent.pointerOver(cover(), { pointerType: "mouse" });
+    fireEvent.scroll(shelfList);
+    expect(screen.getByRole("tooltip")).toHaveTextContent(obi);
+
+    hovered = within(shelfList).getAllByRole("button")[0];
+    fireEvent.scroll(shelfList);
+    expect(screen.getByRole("tooltip")).toHaveTextContent(first.obi!);
+
+    hovered = null;
+    fireEvent.scroll(shelfList);
+    expect(screen.queryByRole("tooltip")).toBeNull();
+
+    hovered = cover();
+    fireEvent.pointerOver(cover(), { pointerType: "touch" });
+    fireEvent.scroll(shelfList);
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    vi.restoreAllMocks();
+  });
+
   it("shows no bubble for a touch, which goes straight to the dialog", () => {
     render(<Bookshelf />);
     fireEvent.pointerOver(cover(), { pointerType: "touch" });

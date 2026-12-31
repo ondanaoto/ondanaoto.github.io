@@ -200,6 +200,20 @@ export default function Bookshelf() {
     });
   };
   const hideHint = () => setHint(null);
+  const pointerType = useRef("");
+
+  const followScroll = () => {
+    const spines = [
+      ...(trackRef.current?.querySelectorAll<HTMLElement>(".book-spine") ?? []),
+    ];
+    const index = spines.findIndex(
+      (el) =>
+        (pointerType.current === "mouse" && el.matches(":hover")) ||
+        (el === document.activeElement && el.matches(":focus-visible")),
+    );
+    if (index < 0) hideHint();
+    else showHint(index, spines[index]);
+  };
 
   return (
     <Section id="bookshelf" title="好きな本" actions={controls} wide>
@@ -208,7 +222,10 @@ export default function Bookshelf() {
           ref={trackRef}
           aria-label="好きな本"
           className="retro-scroll -mx-1 flex snap-x snap-mandatory items-end gap-5 overflow-x-auto px-1 pt-2 pb-2"
-          onScroll={hideHint}
+          onScroll={followScroll}
+          onPointerOver={(e) => {
+            pointerType.current = e.pointerType;
+          }}
         >
           {shelf.books.map((b, i) => (
             <li key={b.isbn} className="shrink-0 snap-start">
