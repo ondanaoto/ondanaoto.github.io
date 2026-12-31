@@ -70,7 +70,8 @@ describe("Bookshelf", () => {
     expect(screen.queryByRole("tooltip")).toBeNull();
   });
 
-  it("keeps the bubble on whichever cover the mouse is over while the shelf scrolls", () => {
+  it("holds the lift and the bubble back while the shelf scrolls, then shows both on the cover under the mouse", () => {
+    vi.useFakeTimers();
     render(<Bookshelf />);
     const shelfList = screen.getByRole("list", { name: "好きな本" });
     let hovered: Element | null = cover();
@@ -82,22 +83,40 @@ describe("Bookshelf", () => {
       if (selector === ":hover") return this === hovered;
       return matches.call(this, selector);
     });
+    const settle = () =>
+      act(() => {
+        vi.advanceTimersByTime(150);
+      });
 
     fireEvent.pointerOver(cover(), { pointerType: "mouse" });
-    fireEvent.scroll(shelfList);
     expect(screen.getByRole("tooltip")).toHaveTextContent(obi);
+    fireEvent.scroll(shelfList);
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    expect(shelfList).toHaveAttribute("data-scrolling");
 
     hovered = within(shelfList).getAllByRole("button")[0];
+    fireEvent.pointerOver(hovered, { pointerType: "mouse" });
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
     fireEvent.scroll(shelfList);
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    settle();
+    expect(shelfList).not.toHaveAttribute("data-scrolling");
     expect(screen.getByRole("tooltip")).toHaveTextContent(first.obi!);
 
     hovered = null;
     fireEvent.scroll(shelfList);
+    settle();
     expect(screen.queryByRole("tooltip")).toBeNull();
 
     hovered = cover();
     fireEvent.pointerOver(cover(), { pointerType: "touch" });
     fireEvent.scroll(shelfList);
+    settle();
     expect(screen.queryByRole("tooltip")).toBeNull();
     vi.restoreAllMocks();
   });

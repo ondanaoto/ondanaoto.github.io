@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import bookshelf from "@/content/bookshelf.json";
 import type { Bookshelf as BookshelfData, ShelfBook } from "@/types/content";
@@ -13,6 +13,7 @@ import Section from "./Section";
 const shelf = bookshelf as BookshelfData;
 const HINT_ID = "bookshelf-hint";
 const HINT_SIZES = { maxWidth: 320, minWidth: 200, margin: 12 };
+const SCROLL_SETTLE_MS = 150;
 
 function titleId(book: ShelfBook) {
   return `book-title-${book.isbn}`;
@@ -186,8 +187,13 @@ export default function Bookshelf() {
   const [hint, setHint] = useState<Hint | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
 
+  const [scrolling, setScrolling] = useState(false);
+  const settleTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(settleTimer.current), []);
+
   const showHint = (index: number, button: HTMLElement) => {
-    if (!shelf.books[index].obi) return;
+    if (settleTimer.current !== undefined || !shelf.books[index].obi) return;
     const wrap = shelfRef.current?.getBoundingClientRect();
     const item = button.closest("li")?.getBoundingClientRect();
     if (!wrap || !item) return;
@@ -202,7 +208,9 @@ export default function Bookshelf() {
   const hideHint = () => setHint(null);
   const pointerType = useRef("");
 
-  const followScroll = () => {
+  const settle = () => {
+    settleTimer.current = undefined;
+    setScrolling(false);
     const spines = [
       ...(trackRef.current?.querySelectorAll<HTMLElement>(".book-spine") ?? []),
     ];
@@ -211,8 +219,14 @@ export default function Bookshelf() {
         (pointerType.current === "mouse" && el.matches(":hover")) ||
         (el === document.activeElement && el.matches(":focus-visible")),
     );
-    if (index < 0) hideHint();
-    else showHint(index, spines[index]);
+    if (index >= 0) showHint(index, spines[index]);
+  };
+
+  const handleScroll = () => {
+    hideHint();
+    setScrolling(true);
+    clearTimeout(settleTimer.current);
+    settleTimer.current = setTimeout(settle, SCROLL_SETTLE_MS);
   };
 
   return (
@@ -222,7 +236,8 @@ export default function Bookshelf() {
           ref={trackRef}
           aria-label="好きな本"
           className="retro-scroll -mx-1 flex snap-x snap-mandatory items-end gap-5 overflow-x-auto px-1 pt-2 pb-2"
-          onScroll={followScroll}
+          data-scrolling={scrolling || undefined}
+          onScroll={handleScroll}
           onPointerOver={(e) => {
             pointerType.current = e.pointerType;
           }}

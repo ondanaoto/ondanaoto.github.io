@@ -344,6 +344,8 @@ body {
    proportions make it, so no cover is cropped. Hovering a cover with a mouse, or
    reaching it from the keyboard, floats its obi comment above it in a
    speech bubble; a click opens the book's dialog, which ends in the obi.
+   While the shelf scrolls (data-scrolling) no cover lifts and no bubble
+   shows; once it has been still for a moment both come back together.
    The bubble casts a drop-shadow rather than a box-shadow so that its tail
    gets the same offset shadow as its body. The tail is two right-angled
    triangles: an ink one hanging from the bubble's bottom border and, on
@@ -373,6 +375,9 @@ body {
 .retro .book-spine:hover,
 .retro .book-spine:focus-visible {
   transform: translateY(-6px);
+}
+.retro [data-scrolling] .book-spine {
+  transform: none;
 }
 .retro .book-spine:focus-visible {
   outline: none;
