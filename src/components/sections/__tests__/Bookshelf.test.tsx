@@ -109,7 +109,7 @@ describe("Bookshelf", () => {
       within(screen.getByRole("list", { name: "好きな本" })).getAllByRole(
         "button",
       ),
-    ).toHaveLength(11);
+    ).toHaveLength(10);
   });
 
   it("shows no bubble and no obi for a book without a comment yet", () => {
@@ -148,9 +148,9 @@ describe("Bookshelf", () => {
     fireEvent.click(screen.getByRole("button", { name: "情報理論" }));
     const dialog = screen.getByRole("dialog", { name: "情報理論" });
     const pages = [...dialog.querySelectorAll(".retro-pager-track > *")];
-    expect(pages).toHaveLength(11);
+    expect(pages).toHaveLength(10);
     const hidden = pages.filter((p) => p.hasAttribute("inert"));
-    expect(hidden).toHaveLength(10);
+    expect(hidden).toHaveLength(9);
     expect(hidden.every((p) => p.getAttribute("aria-hidden") === "true")).toBe(
       true,
     );
