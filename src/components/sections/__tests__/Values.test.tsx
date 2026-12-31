@@ -5,9 +5,7 @@ import Values from "../Values";
 describe("Values", () => {
   it("renders each value group in order with its points", () => {
     render(<Values />);
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-      "価値観",
-    );
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("指針");
     const headings = screen.getAllByRole("heading", { level: 3 });
     expect(headings.map((h) => h.textContent)).toEqual([
       "人生で大切にしていること",

@@ -7,7 +7,7 @@ const a = about as About;
 
 export default function Values() {
   return (
-    <Section id="values" title="価値観">
+    <Section id="values" title="指針">
       <div className="space-y-8">
         <ValueGroupList groups={a.values} />
       </div>
