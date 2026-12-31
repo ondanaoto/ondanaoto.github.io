@@ -117,7 +117,7 @@ describe("Bookshelf", () => {
       within(screen.getByRole("list", { name: "好きな本" })).getAllByRole(
         "button",
       ),
-    ).toHaveLength(9);
+    ).toHaveLength(books.length);
   });
 
   it("names the series after the publisher", () => {
@@ -150,9 +150,9 @@ describe("Bookshelf", () => {
     fireEvent.click(screen.getByRole("button", { name: "ドーパミン中毒" }));
     const dialog = screen.getByRole("dialog", { name: "ドーパミン中毒" });
     const pages = [...dialog.querySelectorAll(".retro-pager-track > *")];
-    expect(pages).toHaveLength(9);
+    expect(pages).toHaveLength(books.length);
     const hidden = pages.filter((p) => p.hasAttribute("inert"));
-    expect(hidden).toHaveLength(8);
+    expect(hidden).toHaveLength(books.length - 1);
     expect(hidden.every((p) => p.getAttribute("aria-hidden") === "true")).toBe(
       true,
     );
