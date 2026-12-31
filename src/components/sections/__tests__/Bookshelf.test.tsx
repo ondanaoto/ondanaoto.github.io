@@ -7,11 +7,19 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
+import bookshelf from "@/content/bookshelf.json";
+import type { Bookshelf as BookshelfData, ShelfBook } from "@/types/content";
 import Bookshelf from "../Bookshelf";
 
 const geek = "ギーク思考 圧倒的な結果を出す型破りな思考法";
 const obi =
   "シリコンバレー流「スタートアップ1日目のスピードを保ち、大人数の力を束ね、正しく進む方法」。なるほど、これは真似したい。";
+
+const { books } = bookshelf as BookshelfData;
+const [first, second] = books;
+const last = books[books.length - 1];
+const label = (b: ShelfBook) =>
+  b.subtitle ? `${b.title} ${b.subtitle}` : b.title;
 
 const cover = () =>
   within(screen.getByRole("list", { name: "好きな本" })).getByRole("button", {
@@ -25,7 +33,7 @@ const shownPage = (dialog: HTMLElement) =>
 
 const PAGE_PX = 400;
 
-function openPager(name = geek) {
+function openPager(name = label(first)) {
   render(<Bookshelf />);
   fireEvent.click(screen.getByRole("button", { name }));
   const dialog = screen.getByRole("dialog");
@@ -161,35 +169,35 @@ describe("Bookshelf", () => {
     const { dialog, track } = openPager();
     const prev = within(dialog).getByRole("button", { name: "前の本" });
     const next = within(dialog).getByRole("button", { name: "次の本" });
-    expect(dialog).toHaveAccessibleName("ギーク思考");
+    expect(dialog).toHaveAccessibleName(first.title);
     expect(track.style.transform).toBe("translateX(calc(0% + 0px))");
     expect(track.style.transition).toBe("none");
     expect(prev).toHaveAttribute("aria-disabled", "true");
 
     fireEvent.click(next);
-    expect(dialog).toHaveAccessibleName("GIVE & TAKE");
+    expect(dialog).toHaveAccessibleName(second.title);
     expect(track.style.transform).toBe("translateX(calc(-100% + 0px))");
     expect(track.style.transition).toMatch(/^transform 220ms /);
     expect(dialog.querySelector("[aria-live]")).toHaveTextContent(
-      "GIVE & TAKE 「与える人」こそ成功する時代",
+      label(second),
     );
     expect(prev).toHaveAttribute("aria-disabled", "false");
 
     expect(fireEvent.keyDown(next, { key: "ArrowLeft" })).toBe(false);
-    expect(dialog).toHaveAccessibleName("ギーク思考");
+    expect(dialog).toHaveAccessibleName(first.title);
     fireEvent.click(prev);
     fireEvent.keyDown(dialog, { key: "ArrowLeft" });
-    expect(dialog).toHaveAccessibleName("ギーク思考");
+    expect(dialog).toHaveAccessibleName(first.title);
     fireEvent.keyDown(dialog, { key: "ArrowRight", metaKey: true });
-    expect(dialog).toHaveAccessibleName("ギーク思考");
+    expect(dialog).toHaveAccessibleName(first.title);
   });
 
   it("stops at the last book too", () => {
-    const { dialog } = openPager("岩田さん 岩田聡はこんなことを話していた。");
+    const { dialog } = openPager(label(last));
     const next = within(dialog).getByRole("button", { name: "次の本" });
     expect(next).toHaveAttribute("aria-disabled", "true");
     fireEvent.click(next);
-    expect(dialog).toHaveAccessibleName("岩田さん");
+    expect(dialog).toHaveAccessibleName(last.title);
   });
 
   it("follows a finger sideways and turns once it has gone far enough", () => {
@@ -206,23 +214,23 @@ describe("Bookshelf", () => {
     let lift = drag(-20);
     expect(track.style.transform).toBe("translateX(calc(0% + -20px))");
     lift();
-    expect(dialog).toHaveAccessibleName("ギーク思考");
+    expect(dialog).toHaveAccessibleName(first.title);
     expect(track.style.transform).toBe("translateX(calc(0% + 0px))");
 
     lift = drag(30);
     expect(track.style.transform).toBe("translateX(calc(0% + 9px))");
     lift();
-    expect(dialog).toHaveAccessibleName("ギーク思考");
+    expect(dialog).toHaveAccessibleName(first.title);
 
     drag(-80)();
-    expect(dialog).toHaveAccessibleName("GIVE & TAKE");
+    expect(dialog).toHaveAccessibleName(second.title);
     drag(70)();
-    expect(dialog).toHaveAccessibleName("ギーク思考");
+    expect(dialog).toHaveAccessibleName(first.title);
 
     lift = drag(-30, -100);
     expect(track.style.transform).toBe("translateX(calc(0% + 0px))");
     lift();
-    expect(dialog).toHaveAccessibleName("ギーク思考");
+    expect(dialog).toHaveAccessibleName(first.title);
   });
 
   describe("swiped up or down", () => {
@@ -294,7 +302,7 @@ describe("Bookshelf", () => {
       expect(dialog).not.toHaveAttribute("data-swipe");
       lift();
       expect(dialog).toHaveAttribute("open");
-      expect(dialog).toHaveAccessibleName("GIVE & TAKE");
+      expect(dialog).toHaveAccessibleName(second.title);
     });
 
     it("scrolls a page that overflows, and closes only past its top or bottom", () => {
@@ -379,11 +387,11 @@ describe("Bookshelf", () => {
       expect(wheel(20)).toBe(false);
       expect(track.style.transform).toBe("translateX(calc(0% + -20px))");
       wheel(20);
-      expect(dialog).toHaveAccessibleName("ギーク思考");
+      expect(dialog).toHaveAccessibleName(first.title);
       wheel(20);
-      expect(dialog).toHaveAccessibleName("GIVE & TAKE");
+      expect(dialog).toHaveAccessibleName(second.title);
       for (const d of [30, 24, 18, 12, 8, 5, 3, 2, 1]) wheel(d);
-      expect(dialog).toHaveAccessibleName("GIVE & TAKE");
+      expect(dialog).toHaveAccessibleName(second.title);
 
       act(() => {
         vi.advanceTimersByTime(200);
@@ -393,11 +401,11 @@ describe("Bookshelf", () => {
       act(() => {
         vi.advanceTimersByTime(200);
       });
-      expect(dialog).toHaveAccessibleName("GIVE & TAKE");
+      expect(dialog).toHaveAccessibleName(second.title);
       expect(track.style.transform).toBe("translateX(calc(-100% + 0px))");
 
       for (const d of [-30, -30, -30]) wheel(d);
-      expect(dialog).toHaveAccessibleName("ギーク思考");
+      expect(dialog).toHaveAccessibleName(first.title);
     });
   });
 
