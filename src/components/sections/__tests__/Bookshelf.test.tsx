@@ -112,19 +112,6 @@ describe("Bookshelf", () => {
     ).toHaveLength(9);
   });
 
-  it("shows no bubble and no obi for a book without a comment yet", () => {
-    render(<Bookshelf />);
-    const iwata = screen.getByRole("button", {
-      name: "岩田さん 岩田聡はこんなことを話していた。",
-    });
-    fireEvent.pointerOver(iwata, { pointerType: "mouse" });
-    expect(screen.queryByRole("tooltip")).toBeNull();
-    expect(iwata).not.toHaveAttribute("aria-describedby");
-    fireEvent.click(iwata);
-    const dialog = screen.getByRole("dialog", { name: "岩田さん" });
-    expect(shownPage(dialog).querySelector(".book-obi")).toBeNull();
-  });
-
   it("names the series after the publisher", () => {
     render(<Bookshelf />);
     fireEvent.click(screen.getByRole("button", { name: "ドーパミン中毒" }));

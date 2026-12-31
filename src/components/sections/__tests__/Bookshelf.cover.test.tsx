@@ -15,6 +15,14 @@ vi.mock("@/content/bookshelf.json", () => ({
         obi: "類体論まで一気に。",
         cover: "/books/9783540653998.jpg",
       },
+      {
+        isbn: "9780387902449",
+        title: "Algebraic Geometry",
+        author: "Robin Hartshorne",
+        publisher: "Springer",
+        year: 1977,
+        cover: "/books/9780387902449.jpg",
+      },
     ],
   },
 }));
@@ -54,5 +62,20 @@ describe("Bookshelf with a saved cover and no tracking ID", () => {
     ).toHaveAttribute("href", "https://www.amazon.co.jp/dp/3540653996");
     expect(within(dialog).queryByText(/広告/)).toBeNull();
     expect(within(dialog).getByText("Springer, 1999")).toBeInTheDocument();
+  });
+
+  it("shows no bubble and no obi for a book without a comment yet", () => {
+    render(<Bookshelf />);
+    const plain = screen.getByRole("button", { name: "Algebraic Geometry" });
+    fireEvent.pointerOver(plain, { pointerType: "mouse" });
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    expect(plain).not.toHaveAttribute("aria-describedby");
+    fireEvent.click(plain);
+    const dialog = screen.getByRole("dialog", { name: "Algebraic Geometry" });
+    const page = dialog.querySelector<HTMLElement>(
+      ".retro-pager-track > :not([aria-hidden])",
+    )!;
+    expect(page).toHaveTextContent("Robin Hartshorne");
+    expect(page.querySelector(".book-obi")).toBeNull();
   });
 });
