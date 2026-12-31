@@ -109,22 +109,29 @@ describe("Bookshelf", () => {
       within(screen.getByRole("list", { name: "好きな本" })).getAllByRole(
         "button",
       ),
-    ).toHaveLength(10);
+    ).toHaveLength(9);
   });
 
   it("shows no bubble and no obi for a book without a comment yet", () => {
     render(<Bookshelf />);
-    const info = screen.getByRole("button", { name: "情報理論" });
-    fireEvent.pointerOver(info, { pointerType: "mouse" });
+    const iwata = screen.getByRole("button", {
+      name: "岩田さん 岩田聡はこんなことを話していた。",
+    });
+    fireEvent.pointerOver(iwata, { pointerType: "mouse" });
     expect(screen.queryByRole("tooltip")).toBeNull();
-    expect(info).not.toHaveAttribute("aria-describedby");
-    fireEvent.click(info);
-    const dialog = screen.getByRole("dialog", { name: "情報理論" });
+    expect(iwata).not.toHaveAttribute("aria-describedby");
+    fireEvent.click(iwata);
+    const dialog = screen.getByRole("dialog", { name: "岩田さん" });
     expect(shownPage(dialog).querySelector(".book-obi")).toBeNull();
+  });
+
+  it("names the series after the publisher", () => {
+    render(<Bookshelf />);
+    fireEvent.click(screen.getByRole("button", { name: "ドーパミン中毒" }));
+    const dialog = screen.getByRole("dialog", { name: "ドーパミン中毒" });
     expect(
-      within(dialog).getByText("筑摩書房（ちくま学芸文庫）, 2011")
-        .parentElement!,
-    ).toHaveTextContent("甘利俊一筑摩書房（ちくま学芸文庫）, 2011");
+      within(dialog).getByText("新潮社（新潮新書）, 2022"),
+    ).toBeInTheDocument();
   });
 
   it("credits a supervising translator as 監訳", () => {
@@ -145,17 +152,21 @@ describe("Bookshelf", () => {
 
   it("lays every book in a pager in the dialog and shows only the chosen one", () => {
     render(<Bookshelf />);
-    fireEvent.click(screen.getByRole("button", { name: "情報理論" }));
-    const dialog = screen.getByRole("dialog", { name: "情報理論" });
+    fireEvent.click(screen.getByRole("button", { name: "ドーパミン中毒" }));
+    const dialog = screen.getByRole("dialog", { name: "ドーパミン中毒" });
     const pages = [...dialog.querySelectorAll(".retro-pager-track > *")];
-    expect(pages).toHaveLength(10);
+    expect(pages).toHaveLength(9);
     const hidden = pages.filter((p) => p.hasAttribute("inert"));
-    expect(hidden).toHaveLength(9);
+    expect(hidden).toHaveLength(8);
     expect(hidden.every((p) => p.getAttribute("aria-hidden") === "true")).toBe(
       true,
     );
-    expect(shownPage(dialog)).toHaveTextContent("情報理論甘利俊一");
-    expect(dialog.querySelector("[aria-live]")).toHaveTextContent("情報理論");
+    expect(shownPage(dialog)).toHaveTextContent(
+      "ドーパミン中毒アンナ・レンブケ",
+    );
+    expect(dialog.querySelector("[aria-live]")).toHaveTextContent(
+      "ドーパミン中毒",
+    );
   });
 
   it("turns one page per ‹ › click or arrow key and stops at the ends", () => {
