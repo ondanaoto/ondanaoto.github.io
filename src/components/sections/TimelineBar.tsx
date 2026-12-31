@@ -7,9 +7,7 @@ interface TimelineBarProps {
   periods: Period[];
   time: number;
   active: number;
-  highlighted: number | null;
   onSelect: (index: number) => void;
-  onHighlight: (index: number | null) => void;
 }
 
 export default function TimelineBar({
@@ -17,9 +15,7 @@ export default function TimelineBar({
   periods,
   time,
   active,
-  highlighted,
   onSelect,
-  onHighlight,
 }: TimelineBarProps) {
   const axisStart = Math.floor(Math.min(...periods.map((p) => p.start)));
   const axisEnd = Math.ceil(Math.max(...periods.map((p) => p.end)));
@@ -45,17 +41,12 @@ export default function TimelineBar({
             className="timeline-segment"
             aria-label={labels[i]}
             aria-current={i === active ? "true" : undefined}
-            data-linked={i === highlighted || undefined}
             style={{
               left: `${x(p.end)}%`,
               width: `${((p.end - p.start) / span) * 100}%`,
               borderLeftWidth: x(p.end) < EDGE_PCT ? 0 : undefined,
             }}
             onClick={() => onSelect(i)}
-            onMouseEnter={() => onHighlight(i)}
-            onMouseLeave={() => onHighlight(null)}
-            onFocus={() => onHighlight(i)}
-            onBlur={() => onHighlight(null)}
           />
         ))}
         <span

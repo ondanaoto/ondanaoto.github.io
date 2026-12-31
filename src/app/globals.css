@@ -269,9 +269,6 @@ body {
   border-bottom: 2px solid var(--retro-ink);
   transition: background-color 150ms ease;
 }
-.retro .retro-card[data-linked] .retro-card-band {
-  background: rgb(244 188 69 / 0.45);
-}
 .retro .retro-card[data-active] .retro-card-band {
   background: var(--retro-bg);
 }
@@ -854,12 +851,6 @@ html:has(.retro-dialog[open]) {
   background: var(--retro-panel);
   cursor: pointer;
   transition: background-color 150ms ease;
-}
-.retro .timeline-segment:hover {
-  background: rgb(244 188 69 / 0.45);
-}
-.retro .timeline-segment[data-linked] {
-  background: rgb(244 188 69 / 0.45);
 }
 .retro .timeline-segment[aria-current="true"] {
   background: var(--retro-bg);

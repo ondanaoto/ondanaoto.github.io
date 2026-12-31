@@ -235,7 +235,6 @@ export default function Trajectory() {
   });
   const [selected, setSelected] = useState<number | null>(null);
   const [position, setPosition] = useState(0);
-  const [highlighted, setHighlighted] = useState<number | null>(null);
   const periods = useMemo(
     () => entries.map((e) => parsePeriod(e.date, new Date())),
     [],
@@ -266,9 +265,7 @@ export default function Trajectory() {
         periods={periods}
         time={time}
         active={active}
-        highlighted={highlighted}
         onSelect={scrollToEntry}
-        onHighlight={setHighlighted}
       />
       <ul
         ref={trackRef}
@@ -281,13 +278,10 @@ export default function Trajectory() {
             key={e.date}
             data-card
             className={cn(carouselItemClass, "snap-center")}
-            onMouseEnter={() => setHighlighted(i)}
-            onMouseLeave={() => setHighlighted(null)}
           >
             <div
               className="retro-card flex h-full flex-col"
               data-active={i === active || undefined}
-              data-linked={i === highlighted || undefined}
             >
               <p className="retro-card-band flex items-center gap-2 font-mono text-[0.8125rem]">
                 {e.date}
@@ -300,8 +294,6 @@ export default function Trajectory() {
                     className="retro-card-trigger"
                     aria-haspopup="dialog"
                     onClick={() => setSelected(i)}
-                    onFocus={() => setHighlighted(i)}
-                    onBlur={() => setHighlighted(null)}
                   >
                     {e.org}
                   </button>
