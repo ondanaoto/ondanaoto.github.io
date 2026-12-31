@@ -13,7 +13,7 @@ import Section from "./Section";
 const shelf = bookshelf as BookshelfData;
 const HINT_ID = "bookshelf-hint";
 const HINT_SIZES = { maxWidth: 320, minWidth: 200, margin: 12 };
-const SCROLL_SETTLE_MS = 150;
+const SCROLL_SETTLE_MS = 80;
 
 function titleId(book: ShelfBook) {
   return `book-title-${book.isbn}`;

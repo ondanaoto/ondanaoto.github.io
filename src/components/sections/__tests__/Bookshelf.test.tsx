@@ -85,7 +85,7 @@ describe("Bookshelf", () => {
     });
     const settle = () =>
       act(() => {
-        vi.advanceTimersByTime(150);
+        vi.advanceTimersByTime(80);
       });
 
     fireEvent.pointerOver(cover(), { pointerType: "mouse" });
@@ -97,11 +97,11 @@ describe("Bookshelf", () => {
     hovered = within(shelfList).getAllByRole("button")[0];
     fireEvent.pointerOver(hovered, { pointerType: "mouse" });
     act(() => {
-      vi.advanceTimersByTime(100);
+      vi.advanceTimersByTime(60);
     });
     fireEvent.scroll(shelfList);
     act(() => {
-      vi.advanceTimersByTime(100);
+      vi.advanceTimersByTime(60);
     });
     expect(screen.queryByRole("tooltip")).toBeNull();
     settle();
